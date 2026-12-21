@@ -15,8 +15,8 @@ and Wiese 1997). Lean proves Gauss's law is preserved everywhere (125), the
 flux stays inside one qubit (125b) and charge is conserved (125c). Tests 126 and 126b extend this
 from a ring to any finite graph, so it runs on the random cell graph itself.
 Tests 127 and 127b give the non-abelian gauge
-invariance for SU(2) and SU(3) links. Open: the finite-dimensional (rishon) form
-of non-abelian links and the continuum limit.
+invariance for SU(2) and SU(3) links. Tests 128 and 128b make non-abelian links
+finite (rishons). Open: the continuum limit.
 -/
 
 namespace EmergentPhysics.QuantumLink
@@ -171,5 +171,36 @@ theorem plaquette_invariant (U₁ U₂ U₃ g₁ g₂ g₃ : Matrix N N ℂ)
   rw [show star g₁ * g₁ = 1 from h₁, Matrix.one_mul]
 
 end NonAbelian
+
+/-! ## Finite non-abelian links: rishons -/
+
+namespace Rishon
+
+/-- A rishon link for SU(N): which colours are occupied at the left and right
+    ends. Finite: 2N fermionic modes in all. -/
+structure Link (N : ℕ) where
+  L : Finset (Fin N)
+  R : Finset (Fin N)
+
+/-- U^{ab}: move a rishon of colour b from the right end to colour a on the left end. -/
+def apply {N : ℕ} (l : Link N) (a b : Fin N) (_hb : b ∈ l.R) (_ha : a ∉ l.L) : Link N :=
+  ⟨insert a l.L, l.R.erase b⟩
+
+/-- Test 128 (GREEN): the link operator U^{ab} = c_a c_b† conserves the number of
+    rishons on the link. Fixing that number makes each non-abelian link a finite
+    quantum system, as rule 2 requires (Brower, Chandrasekharan and Wiese). -/
+theorem rishon_number_conserved {N : ℕ} (l : Link N) (a b : Fin N) (hb : b ∈ l.R) (ha : a ∉ l.L) :
+    (apply l a b hb ha).L.card + (apply l a b hb ha).R.card = l.L.card + l.R.card := by
+  simp only [apply]
+  rw [Finset.card_insert_of_notMem ha, Finset.card_erase_of_mem hb]
+  have := Finset.card_pos.mpr ⟨b, hb⟩
+  omega
+
+/-- Test 128b (GREEN): with N rishons on 2N modes, an SU(3) link has 20 states
+    and an SU(2) link 6, about 4.3 and 2.6 qubits. -/
+theorem link_space_su3 : Nat.choose 6 3 = 20 := by decide
+theorem link_space_su2 : Nat.choose 4 2 = 6 := by decide
+
+end Rishon
 
 end EmergentPhysics.QuantumLink

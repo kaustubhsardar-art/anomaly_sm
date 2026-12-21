@@ -43,3 +43,10 @@ Lean checks that each conclusion follows from its stated hypotheses. It does not
 
 - Weakness 1: SU(2) and SU(3) gauge invariance on cell links, for hopping (127) and Wilson loops (127b), any unitary group. Still missing: the finite-dimensional (rishon) form of non-abelian links and the continuum limit.
 - Weakness 4: the algebraic core of Jacobson's derivation is proved in 3+1D (123b): a symmetric tensor that vanishes on every null vector is a multiple of the metric. Still cited: the Unruh temperature, the Raychaudhuri step, Page's greybody numbers, Cartan's classification. Each needs analysis (Fourier transforms on accelerated paths, wave scattering, Lie theory) on a scale this project cannot reach yet.
+
+## v28
+
+- Non-abelian links made finite with rishons (128, 128b): about 4.3 qubits per SU(3) link and 2.6 per SU(2) link, consistent with the site estimate above.
+- The Raychaudhuri step of Jacobson's argument is integrated (123c); only the linearized Raychaudhuri equation and the Unruh temperature stay cited.
+- Primordial black hole abundance: the cells' own fluctuations make none (D4). D3 now needs an outside input. This weakens the dark matter account; it does not rescue it.
+- Still open: a proof over every gauge group (the 15-state minimum in general), and masses and couplings beyond the few derived. Neither has a route in sight here.

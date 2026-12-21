@@ -76,4 +76,28 @@ theorem null_vanishing_is_metric (S : Fin 4 → Fin 4 → ℝ) (hS : ∀ i j, S 
   intro i j
   fin_cases i <;> fin_cases j <;> simp [eta, a01, a02, a03, d1, d2, d3, a12, a13, a23, hS 1 0, hS 2 0, hS 3 0, hS 2 1, hS 3 1, hS 3 2]
 
+/-- Test 123c (GREEN): the Raychaudhuri step of Jacobson's argument, integrated.
+    Near a local horizon the expansion θ of the light rays obeys dθ/dλ = −R with
+    R = R_ab kᵃkᵇ (the linearized Raychaudhuri equation, cited), starting at 0.
+    Then θ = −Rλ and the area changes by −Rλ²/2, the area change that horizon
+    thermodynamics matches to the heat flow. -/
+theorem raychaudhuri_integrated (θ A : ℝ → ℝ) (R : ℝ)
+    (hθ : ∀ s, HasDerivAt θ (-R) s) (h0 : θ 0 = 0)
+    (hA : ∀ s, HasDerivAt A (θ s) s) (hA0 : A 0 = 0) (s : ℝ) :
+    θ s = -R * s ∧ A s = -R * s ^ 2 / 2 := by
+  have e1 : ∀ s, θ s = -R * s := by
+    intro s
+    have hd : ∀ t, HasDerivAt (fun t => θ t + R * t) 0 t := by
+      intro t; have := (hθ t).add ((hasDerivAt_id t).const_mul R); convert this using 1; all_goals first | (funext y; rfl) | simp
+    have hc := is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt) (fun t => (hd t).deriv) s 0
+    simp only [h0, mul_zero, add_zero] at hc; linarith
+  refine ⟨e1 s, ?_⟩
+  have hd : ∀ t, HasDerivAt (fun t => A t + R * t ^ 2 / 2) 0 t := by
+    intro t
+    have h2 := ((hasDerivAt_pow 2 t).const_mul R).div_const 2
+    have := (hA t).add h2
+    rw [e1 t] at this; convert this using 1; push_cast; ring
+  have hc := is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt) (fun t => (hd t).deriv) s 0
+  simp only [hA0] at hc; norm_num at hc; linarith
+
 end EmergentPhysics.Jacobson

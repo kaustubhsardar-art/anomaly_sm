@@ -316,4 +316,14 @@ theorem pbh_survives :
   rw [lt_div_iff₀ (by positivity)]
   nlinarith
 
+/-- Test D4 (GREEN, a negative result): the cells alone make no primordial black
+    holes. A 10¹⁷ g hole forms from a horizon region of about 7 × 10⁶⁵ cells,
+    where Poisson fluctuations are δ = 1/√N ≈ 10⁻³³. Collapse needs δ ≈ 0.45, and
+    Gaussian odds exp(−δ_c²/(2δ²)) = exp(−δ_c² N/2) have exponent at least 10⁶⁴.
+    So the abundance in D3 needs an outside early-universe input, such as an
+    inflation-like spectrum with large small-scale peaks, which the rules do not
+    supply. -/
+theorem pbh_from_cells_suppressed (N : ℝ) (hN : 10 ^ 65 ≤ N) :
+    10 ^ 64 ≤ (0.45 : ℝ) ^ 2 * N / 2 := by nlinarith
+
 end EmergentPhysics.New
