@@ -341,4 +341,33 @@ theorem area_steps_distinct : 4 * log 2 < 4 * log 3 ∧ 4 * log 3 < 8 * π := by
   · have := Real.log_lt_log (by norm_num : (0:ℝ) < 2) (by norm_num : (2:ℝ) < 3); linarith
   · nlinarith [pi_gt_d2]
 
+/-- Test N1f (GREEN): greybody factors without Page's numerics, at high frequency.
+    A light ray around a black hole of mass M (G = c = 1) with turning radius r
+    has impact parameter b² = r³/(r − 2M). Its minimum over r > 2M is 27M²,
+    since r³ − 27M²(r − 2M) = (r − 3M)²(r + 6M). Rays with smaller b fall in, so
+    the capture cross-section is 27πM². -/
+theorem photon_sphere_min (M r : ℝ) (hM : 0 < M) (hr : 2 * M < r) :
+    27 * M ^ 2 ≤ r ^ 3 / (r - 2 * M) := by
+  have hpos : 0 < r - 2 * M := by linarith
+  rw [le_div_iff₀ hpos]
+  nlinarith [sq_nonneg (r - 3 * M), mul_pos hM hpos]
+
+/-- Test N1g (GREEN): the minimum is reached at the photon sphere r = 3M. -/
+theorem photon_sphere_attained (M : ℝ) (hM : 0 < M) :
+    (3 * M) ^ 3 / (3 * M - 2 * M) = 27 * M ^ 2 := by
+  have : M ≠ 0 := hM.ne'
+  field_simp; ring
+
+/-- Test N1h (GREEN): the capture area 27πM² is 27/16 of the horizon area 16πM²,
+    so geometric optics raises the photon power of N1b by 27/16: about
+    3.5 × 10⁻⁵ ħc⁶/(G²M²), within a few percent of Page's 3.4 × 10⁻⁵. The comb's
+    rate over spacing becomes below 0.3, derived rather than cited. Gravitons, a
+    further tenth or so, still use Page's number (N1d). -/
+theorem geometric_optics_width : (27 / 16 : ℝ) * (π ^ 2 / (120 * (log 2) ^ 2)) < 0.3 := by
+  have hp := pi_lt_d2
+  have hl := log_two_gt_d9
+  have h0 : 0 < log 2 := log_pos (by norm_num)
+  rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
+  nlinarith [pi_pos]
+
 end EmergentPhysics.New
