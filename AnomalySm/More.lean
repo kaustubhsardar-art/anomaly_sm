@@ -27,11 +27,18 @@ theorem oscillator_energy (A ω t : ℝ) :
   have := Real.sin_sq_add_cos_sq (ω * t)
   linear_combination (1/2) * A^2 * ω^2 * this
 
-/-- Test 27 (GREEN): elastic collision of equal masses swaps velocities and
-    conserves both momentum and kinetic energy. -/
-theorem equal_mass_collision (u1 u2 : ℝ) :
-    u2 + u1 = u1 + u2 ∧ u2^2 + u1^2 = u1^2 + u2^2 := by
-  constructor <;> ring
+/-- Test 27 (GREEN): elastic collision of equal masses. Conservation of
+    momentum and kinetic energy alone force the bodies either to pass through
+    unchanged or to swap velocities. -/
+theorem equal_mass_collision (u1 u2 w1 w2 : ℝ)
+    (hp : w1 + w2 = u1 + u2) (hE : w1 ^ 2 + w2 ^ 2 = u1 ^ 2 + u2 ^ 2) :
+    (w1 = u1 ∧ w2 = u2) ∨ (w1 = u2 ∧ w2 = u1) := by
+  have h2 : w2 = u1 + u2 - w1 := by linarith
+  subst h2
+  have key : (w1 - u1) * (w1 - u2) = 0 := by nlinarith
+  rcases mul_eq_zero.mp key with h | h
+  · left; constructor <;> linarith
+  · right; constructor <;> linarith
 
 /-- Test 28 (GREEN): Kirchhoff's voltage law for a single loop. A battery V
     driving current I = V / (R1 + R2) through two resistors: the voltage drops
@@ -39,5 +46,14 @@ theorem equal_mass_collision (u1 u2 : ℝ) :
 theorem kirchhoff_voltage (V R1 R2 : ℝ) (h : R1 + R2 ≠ 0) :
     (V / (R1 + R2)) * R1 + (V / (R1 + R2)) * R2 = V := by
   field_simp
+
+/-- Test 0 (GREEN): 1 + 1 = 2 for natural numbers. Lean's ℕ is built from
+    zero and successor (Peano), and both sides compute to `succ (succ zero)`,
+    so the proof is `rfl`. Whitehead and Russell needed hundreds of pages in
+    Principia Mathematica to reach this. -/
+theorem one_plus_one : (1 : ℕ) + 1 = 2 := rfl
+
+/-- Test 0b (GREEN): 1 + 1 = 2 also holds in the real numbers. -/
+theorem one_plus_one_real : (1 : ℝ) + 1 = 2 := by norm_num
 
 end AnomalySm.More

@@ -2,7 +2,7 @@
 
 Each test is a Lean theorem. SUPERSEDED = an earlier theory version that Lean disproved (the counterexample is a proved theorem). Each one is fixed by the GREEN row after it and stays as a regression test.
 
-Status: every test passes; nothing is failing. `Model.v4_consistent` builds a universe where all v4 axioms hold at once, so the theory is consistent.
+Status: every test passes; nothing is failing. GREEN (weak) marks tests that check a near-trivial identity; see the skeptic review. `Model.v4_consistent` builds a universe where all v4 axioms hold at once, so the theory is consistent.
 GREEN = proved and part of the current theory.
 
 ## The theory explained
@@ -40,6 +40,17 @@ The rules above describe the deep level. The usual laws of physics are tested as
 
 `Model.v4_consistent` builds one complete toy universe (4 cells in a ring, 2 bridges, 1 unit of moving charge, 1 particle generation) and proves that every rule holds in it at once. If the rules contradicted each other, no such universe could exist.
 
+### Skeptic review
+
+An honest audit of what the proofs do and do not show.
+
+- **Most physics tests are independent of the axioms.** Tests 8–11, 25–53 check laws the theory must reproduce, but they do not use rules 1–6. They show the laws are mathematically sound, not that the theory derives them.
+- **Some tests are near-trivial identities**, marked GREEN (weak): for example series resistors, Planck's E = hν, Hubble homogeneity, vertex charge sums, and the electroweak ρ = 1, which assumes m_W = m_Z cos θ_W, its own conclusion.
+- **No-signaling through bridges is true by construction.** Rule 2 keeps bridges out of the update rule, so `er_no_signaling` restates the light cone. The content is in test 4a, which shows the alternative fails.
+- **Monogamy makes the qubit bound short.** Test 7b follows quickly once bridges are a matching; the real content is 7a.
+- **The model is tiny.** `Model.v4_consistent` proves the rules can hold together, but in a 4-cell universe. Its bridges, charge and particle content are not coupled to each other.
+- **Fixed in this review:** the light cone now has real dynamics behind it (3b, causality); the black-hole test no longer assumes no mass is radiated (51); the collision test derives the velocity swap instead of checking commutativity (27); the pendulum test states its small-angle assumption (33).
+
 ### What the theory does not explain yet
 
 - **Gravity's dynamics.** Bridges shape distance, but we have not derived Einstein's equations.
@@ -64,18 +75,20 @@ Lean guarantees the reasoning is correct. Only experiments can decide whether th
 | 1 | One SM generation is anomaly free | GREEN | `Basic.sm_generation_anomaly_free` |
 | 2a | Anomaly freedom alone fixes the hypercharges | SUPERSEDED by 2b: q=0, u=1, d=-1, l=0, e=0 | `Hypercharge.v1_fails` |
 | 2b | Anomaly freedom + charged electron fixes all ratios (up to u ↔ d) | GREEN | `Hypercharge.v2_charges_unique` |
+| 0 | 1 + 1 = 2 (ℕ by computation, ℝ by norm_num) | GREEN | `More.one_plus_one`, `one_plus_one_real` |
 | 3 | Locality implies a light cone (max 1 hop per tick) | GREEN | `Emergent.light_cone` |
+| 3b | Causality: under any local update rule, a cell's future depends only on starting values inside its light cone | GREEN | `Emergent.causality` |
 | 4a | ER bridge as a causal link | SUPERSEDED by 4b: signals with no causal path | `Emergent.naiveER_signals` |
-| 4b | ER bridge as geometry only: no signaling | GREEN | `Emergent.er_no_signaling` |
+| 4b | ER bridge as geometry only: no signaling (true by construction once 4a is ruled out) | GREEN | `Emergent.er_no_signaling` |
 | 4c | Bridges only shorten geometric distance | GREEN | `Emergent.causal_implies_geometric` |
 | 5 | Pure state: S(A) = S(Aᶜ) | GREEN | `Entropy.S_compl` |
 | 6 | Subadditivity: S(A ∪ B) ≤ S(A) + S(B); S(∅) = 0 | GREEN | `Entropy.S_subadditive`, `S_empty` |
 | 7a | Any bridge graph respects the qubit bound S({c}) ≤ 1 | SUPERSEDED by 7b: cell 0 bridged to 1 and 2 gives S = 2 | `Entropy.v2_monogamy_fails` |
 | 7b | Monogamous bridges ⇒ S({c}) ≤ 1 | GREEN | `Entropy.v3_qubit_bound` |
-| 8 | Special relativity: interval invariant, velocity addition stays below c, c invariant | GREEN | `Classical.interval_invariant`, `velocity_addition_subluminal`, `light_speed_invariant` |
-| 9 | Newton: third law conserves momentum; constant force gives v = v₀ + at | GREEN | `Classical.momentum_conserved`, `constant_force` |
-| 10 | Electricity: Coulomb forces equal and opposite; series and parallel resistors | GREEN | `Classical.coulomb_third_law`, `parallel_resistors`, `series_resistors` |
-| 11 | Weak decay: charges u = 2/3, d = −1/3, e = −1, ν = 0, W = −1 from derived hypercharges; beta decay conserves charge and lepton number; decay law and half-life | GREEN | `Classical.charges`, `beta_decay_charge`, `beta_decay_lepton`, `decay_law`, `half_life` |
+| 8 | Special relativity (8c weak): interval invariant, velocity addition stays below c, c invariant | GREEN | `Classical.interval_invariant`, `velocity_addition_subluminal`, `light_speed_invariant` |
+| 9 | Newton: third law conserves momentum; constant force gives v = v₀ + at | GREEN (weak) | `Classical.momentum_conserved`, `constant_force` |
+| 10 | Electricity: Coulomb forces equal and opposite; series and parallel resistors | GREEN (weak) | `Classical.coulomb_third_law`, `parallel_resistors`, `series_resistors` |
+| 11 | Weak decay (11c weak): charges u = 2/3, d = −1/3, e = −1, ν = 0, W = −1 from derived hypercharges; beta decay conserves charge and lepton number; decay law and half-life | GREEN | `Classical.charges`, `beta_decay_charge`, `beta_decay_lepton`, `decay_law`, `half_life` |
 | 12a | Preprint [1]: 1/α = 503846395469/3676744786 lies in the CODATA 2022 band | GREEN | `Zenodo.sft_alpha_in_band` |
 | 12b | A 5-digit-denominator fraction 11320955/82613 also lies in the band, so a band match alone is not evidence | GREEN | `Zenodo.small_fraction_in_band` |
 | 13a | Preprint [1] claim adopted: exact local conservation on the lattice (antisymmetric flux conserves total charge) | GREEN | `Zenodo.charge_conserved` |
@@ -85,7 +98,7 @@ Lean guarantees the reasoning is correct. Only experiments can decide whether th
 | 16 | Kirchhoff current law: total divergence is zero | GREEN | `Flux.netIn_sum_zero` |
 | 17 | One tick conserves total charge | GREEN | `Flux.step_conserves` |
 | 18 | Conservation over any number of ticks, flux may change each tick | GREEN | `Flux.run_conserves` |
-| 19 | Zero flux changes nothing | GREEN | `Flux.zero_flux` |
+| 19 | Zero flux changes nothing | GREEN (weak) | `Flux.zero_flux` |
 | 20 | Superposition: physical fluxes add, inflows add | GREEN | `Flux.superposition` |
 | 21 | Time reversal: the reversed flux undoes a tick | GREEN | `Flux.time_reversal` |
 | 22 | A sealed region keeps its charge | GREEN | `Flux.sealed_region` |
@@ -94,28 +107,28 @@ Lean guarantees the reasoning is correct. Only experiments can decide whether th
 | 24b | Outflow ≤ charge held ⇒ charge stays ≥ 0 | GREEN | `Flux.nonneg_preserved` |
 | 25 | Mass–energy: E² − p² = m² (rest: E = mc²) | GREEN | `More.energy_momentum` |
 | 26 | Harmonic oscillator energy is constant | GREEN | `More.oscillator_energy` |
-| 27 | Equal-mass elastic collision conserves momentum and energy | GREEN | `More.equal_mass_collision` |
+| 27 | Equal-mass elastic collision: conservation of momentum and energy forces pass-through or velocity swap | GREEN | `More.equal_mass_collision` |
 | 28 | Kirchhoff voltage law for one loop | GREEN | `More.kirchhoff_voltage` |
 | 29–30 | Optics: crossed polarizers block light; Malus intensity ≤ input | GREEN | `Topics.malus_crossed`, `malus_bound` |
 | 31 | Orbits: Kepler's third law for a circular orbit | GREEN | `Topics.kepler_third` |
 | 32 | Damped oscillator: damping never speeds a body up | GREEN | `Topics.damping_slows` |
-| 33 | Pendulum: θ = A cos(√(g/L) t) solves m L θ'' = −m g θ for every mass, and repeats after 2π√(L/g); mass drops out of the derivation | GREEN | `Topics.pendulum_solves`, `pendulum_period` |
+| 33 | Pendulum (small-angle, sin θ ≈ θ): θ = A cos(√(g/L) t) solves m L θ'' = −m g θ for every mass, and repeats after 2π√(L/g); mass drops out of the derivation | GREEN | `Topics.pendulum_solves`, `pendulum_period` |
 | 34 | Tight-binding chain: band energy lies in [−2t, 2t] | GREEN | `Topics.band_width` |
-| 35 | FLRW cosmology: Hubble's law looks the same from every galaxy | GREEN | `Topics.hubble_homogeneous` |
+| 35 | FLRW cosmology: Hubble's law looks the same from every galaxy | GREEN (weak) | `Topics.hubble_homogeneous` |
 | 36 | Wave equation (d'Alembert): for any twice-differentiable f, u = f(x − t) satisfies u_tt = u_xx | GREEN | `Topics.wave_dalembert` |
-| 37 | Probability: splitting a probability conserves it | GREEN | `Topics.probability_split` |
-| 38 | Nobel 1918, Planck: E = hν | GREEN | `Nobel.planck` |
-| 39 | Nobel 1921, Einstein: no photoelectrons below threshold | GREEN | `Nobel.photoelectric_threshold` |
+| 37 | Probability: splitting a probability conserves it | GREEN (weak) | `Topics.probability_split` |
+| 38 | Nobel 1918, Planck: E = hν | GREEN (weak) | `Nobel.planck` |
+| 39 | Nobel 1921, Einstein: no photoelectrons below threshold | GREEN (weak) | `Nobel.photoelectric_threshold` |
 | 40 | Nobel 1922, Bohr: downward transitions emit positive energy | GREEN | `Nobel.bohr_emission` |
 | 41 | Nobel 1927, Compton: shift in [0, 2k] | GREEN | `Nobel.compton_shift` |
-| 42 | Nobel 1929, de Broglie: λ = h/p | GREEN | `Nobel.de_broglie` |
-| 43 | Nobel 1933, Dirac: negative-energy root (antimatter) | GREEN | `Nobel.dirac_negative_energy` |
+| 42 | Nobel 1929, de Broglie: λ = h/p | GREEN (weak) | `Nobel.de_broglie` |
+| 43 | Nobel 1933, Dirac: negative-energy root (antimatter) | GREEN (weak) | `Nobel.dirac_negative_energy` |
 | 44–46 | Nobel 1965, Feynman et al. (QED): sum over paths with interference, dark fringe, charge conserved at vertices | GREEN | `Nobel.feynman_two_paths`, `feynman_dark_fringe`, `feynman_vertex_charge` |
-| 47 | Nobel 1979, Glashow–Salam–Weinberg: ρ = 1 | GREEN | `Nobel.electroweak_rho` |
+| 47 | Nobel 1979, Glashow–Salam–Weinberg: ρ = 1 | GREEN (weak) | `Nobel.electroweak_rho` |
 | 48 | Nobel 2004, Gross–Politzer–Wilczek: asymptotic freedom with 6 quarks, lost at 17 | GREEN | `Nobel.asymptotic_freedom` |
 | 49 | Nobel 2013, Englert–Higgs: Higgs vacuum is a flat point of the potential | GREEN | `Nobel.higgs_vacuum` |
 | 50 | Nobel 2015, Kajita–McDonald: oscillation probability in [0, 1] | GREEN | `Nobel.neutrino_oscillation` |
-| 51 | Nobel 2017, LIGO: merging black holes do not lose horizon area | GREEN | `Nobel.black_hole_area` |
+| 51 | Nobel 2017, LIGO + Hawking area theorem: two equal black holes can radiate at most (2 − √2)M ≈ 29% | GREEN | `Nobel.hawking_radiation_bound` |
 | 52–53 | Nobel 2022, Aspect–Clauser–Zeilinger: local models obey CHSH ≤ 2; quantum reaches 2√2 | GREEN | `Nobel.chsh_local`, `chsh_quantum_violates` |
 | M | **Consistency: one concrete universe satisfies every v4 axiom** (4-cell ring, 2 bridges, 1 unit of flowing charge, 1 SM generation) | GREEN | `Model.v4_consistent` |
 

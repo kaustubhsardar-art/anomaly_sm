@@ -6,6 +6,10 @@ Scientists have rules for how things work. One set of rules covers tiny things l
 
 Nobody has found it yet. This project is a way to *build* rulebooks carefully and check them.
 
+## Even 1 + 1 = 2
+
+We asked the robot to check 1 + 1 = 2. It took one step, because the robot builds numbers by counting: 1 is "one after zero", and 2 is "one after one after zero". About 100 years ago, two famous thinkers needed hundreds of pages to prove the same thing by hand.
+
 ## Our idea, as a story
 
 Imagine the universe is made of tiny boxes, too small to ever see. Each box can hold one little secret.
@@ -82,6 +86,10 @@ The robot also checked the math behind discoveries that won the Nobel Prize:
 ## One universe where everything works
 
 Rules can fight each other. If they do, no universe could follow all of them. So we built a tiny toy universe (4 squares, 2 tunnels, 1 marble and the real particle charges), and the robot checked that it follows **every** rule at once. That proves our rules don't fight.
+
+## Being our own toughest critic
+
+We also checked our own work like a strict teacher would. We found some tests were too easy, like checking that 2 + 3 = 3 + 2 and calling it physics. We fixed the worst ones, marked the easy ones "weak", and wrote down honestly which big things our idea doesn't explain yet.
 
 ## The most important lesson
 

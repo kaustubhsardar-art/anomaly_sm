@@ -105,11 +105,16 @@ theorem neutrino_oscillation (θ x : ℝ) :
   · positivity
   · nlinarith [sq_nonneg (sin (2 * θ)), sq_nonneg (sin x)]
 
-/-- Test 51 (GREEN), Weiss–Barish–Thorne 2017 (LIGO): when two black holes
-    merge, horizon area (∝ r²) does not decrease. -/
-theorem black_hole_area (r1 r2 : ℝ) (h1 : 0 ≤ r1) (h2 : 0 ≤ r2) :
-    r1 ^ 2 + r2 ^ 2 ≤ (r1 + r2) ^ 2 := by
-  nlinarith [mul_nonneg h1 h2]
+/-- Test 51 (GREEN), Weiss–Barish–Thorne 2017 (LIGO) with Hawking's area
+    theorem: horizon area (∝ M²) cannot shrink, so when two equal black holes
+    of mass M merge (M_f² ≥ 2M²), at most (2 − √2)M, about 29%, can be
+    radiated as gravitational waves. -/
+theorem hawking_radiation_bound (M Mf : ℝ) (hMf : 0 ≤ Mf) (hM : 0 ≤ M)
+    (harea : 2 * M ^ 2 ≤ Mf ^ 2) :
+    2 * M - Mf ≤ (2 - sqrt 2) * M := by
+  have h1 : sqrt (2 * M ^ 2) ≤ sqrt (Mf ^ 2) := sqrt_le_sqrt harea
+  rw [sqrt_mul (by norm_num), sqrt_sq hM, sqrt_sq hMf] at h1
+  linarith
 
 /-- Test 52 (GREEN), Aspect–Clauser–Zeilinger 2022: any local hidden-variable
     model obeys the CHSH bound |S| ≤ 2. -/

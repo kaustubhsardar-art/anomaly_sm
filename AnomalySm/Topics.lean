@@ -42,8 +42,8 @@ theorem damping_slows (v k : ℝ) (h0 : 0 ≤ k) (h1 : k ≤ 1) :
   rw [this, abs_mul, abs_of_nonneg (by linarith)]
   nlinarith [abs_nonneg v]
 
-/-- Test 33a (GREEN), Pendulum: θ(t) = A cos(ωt) with ω = √(g/L) solves
-    Newton's equation m L θ'' = −m g θ for every mass m. -/
+/-- Test 33a (GREEN), Pendulum (small-angle, sin θ ≈ θ): θ(t) = A cos(ωt)
+    with ω = √(g/L) solves m L θ'' = −m g θ for every mass m. -/
 theorem pendulum_solves (A m L g t : ℝ) (hL : 0 < L) (hg : 0 < g) :
     let ω := sqrt (g / L)
     HasDerivAt (fun t => A * cos (ω * t)) (-A * ω * sin (ω * t)) t ∧

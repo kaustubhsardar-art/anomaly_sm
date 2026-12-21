@@ -49,6 +49,37 @@ theorem light_cone (S : Substrate) (hL : Local S) :
       · exact Reach.stay (ih _ _ hc')
       · exact Reach.hop hadj (ih _ _ hc')
 
+/-- Dynamics on the substrate: each cell's next value is computed by a rule
+    that only looks at the cells it depends on. -/
+structure Dyn (S : Substrate) (V : Type) where
+  rule     : S.Cell → (S.Cell → V) → V
+  respects : ∀ c (s s' : S.Cell → V), (∀ c' ∈ S.dependsOn c, s c' = s' c') →
+    rule c s = rule c s'
+
+/-- Evolve a state for n ticks. -/
+def Dyn.evolve {S : Substrate} {V : Type} (D : Dyn S V) : ℕ → (S.Cell → V) → (S.Cell → V)
+  | 0,     s => s
+  | n + 1, s => fun c => D.rule c (D.evolve n s)
+
+/-- Test 3b (GREEN): causality. After n ticks, a cell's value depends only on
+    the starting values inside its light cone. Changing anything outside
+    cannot change it. -/
+theorem causality {S : Substrate} {V : Type} (D : Dyn S V) :
+    ∀ n c (s s' : S.Cell → V), (∀ c' ∈ influence S n c, s c' = s' c') →
+      D.evolve n s c = D.evolve n s' c := by
+  intro n
+  induction n with
+  | zero =>
+      intro c s s' h
+      exact h c (by simp [influence])
+  | succ n ih =>
+      intro c s s' h
+      apply D.respects
+      intro c' hc'
+      apply ih
+      intro c'' hc''
+      exact h c'' (Set.mem_biUnion hc' hc'')
+
 /-! ## ER = EPR
 
 Entangled pairs are joined by an Einstein–Rosen bridge.
