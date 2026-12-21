@@ -44,9 +44,11 @@ The rules force all of these together, while rivals each disagree with at least 
 - Λ is predicted only to within a factor of 3 (P2b, using the Hubble volume). Lean proves Lorentz invariance of Poisson count statistics only in 1+1D (C2); the general result (Bombelli, Henson and Sorkin 2009) is cited, not proved in Lean. The per-step cell update does not need an external clock: the step is the reading of an internal Page-Wootters clock, and causality holds relative to it (test 120). Still open: showing that different choices of clock subsystem give consistent slicings.
 - The neutrino, proton, Higgs and generation results depend on minimality. If nature adds particles that are not forced, they fail.
 - The theory does not predict masses or couplings, so it gives no rates.
-- Dark matter is not explained. Sterile keV neutrino dark matter is strongly constrained by X-ray and Lyman-alpha data, and minimality adds no sterile neutrino anyway.
+- Dark matter has a candidate, not an explanation: following Verlinde (2016), the entropic step plus de Sitter entropy give a₀ = cH₀/2π, within about 15% of the fitted 1.2 × 10⁻¹⁰ m/s² (D1), and flat rotation curves with v⁴ = GMa₀ (D2). It does not explain galaxy clusters or the CMB peaks. One-bit black hole relics were checked and rejected (N2b). Sterile keV neutrino dark matter is strongly constrained by X-ray and Lyman-alpha data, and minimality adds no sterile neutrino anyway.
 
 ## What would rule the theory out
+
+- Dark matter candidate (D1, D2): a rotation-curve a₀ that differs from cH₀/2π by more than its error once H₀ is settled, or weak lensing around isolated galaxies that visible mass plus the a₀ law cannot produce.
 
 - No comb near the N1 spacing in a high signal-to-noise ringdown, but only if the lines are narrower than their spacing: Γ < Δf, i.e. Q > f/Δf. The line width is now computed (N1b, N1c): the emission rate divided by the spacing is π²/(120 ln² 2) ≈ 0.17 for every mass, so the lines stay separate (about 0.33 once Page's greybody factors for photons and gravitons are included, N1d).
 - Any confirmed energy dependence of the speed of light.

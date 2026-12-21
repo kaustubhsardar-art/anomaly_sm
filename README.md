@@ -3,13 +3,13 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-252-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-254-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
 This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of everything can be run through. `EmergentPhysics` is one candidate, an experiment: start from three short rules about a universe made of qubits, plus one stated assumption about each cell's algebra, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
 
-It has 252 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
+It has 254 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
 
 ## Starting assumptions
 
@@ -36,7 +36,7 @@ The question behind each rule is the same: what is the least you have to assume 
 - H, now derived (test 116): an equilibrium horizon has maximum entropy, rule 2 caps n cells at n ln 2, so every horizon cell is full and one bit takes 4 ln 2 Planck areas. The premise used is the second law.
 - A4 partly reduced. Proved from scratch inside the SU(n) family (tests 118 to 118g): SU(1) is trivial, SU(2) is the smallest non-abelian SU(n) and has only real traces (pseudo-real), and SU(n) has a complex fundamental representation exactly when n ≥ 3, so SU(3) is the smallest that can carry chiral quarks. The orthogonal and symplectic families are handled too (119 to 119c): their defining representations have real traces, and the only orthogonal algebras with complex spinors have dimension at least 15, more than SU(3)'s 8. Still cited: that these families plus five exceptional algebras are the complete list, and that among the exceptional ones only E6 (dimension 78) has complex representations. Still assumed: one gauge factor of each of three kinds. A grand unified group such as SU(5) is also consistent, so minimality by total dimension (12 for the Standard Model against 24 for SU(5)) is what picks the product; why the factors are of those three kinds is open.
 
-What the rules do not give (full list under Open research problems in THEORY.md): the gauge group (A4), the masses and couplings beyond the few listed below, dark matter, and why the cell algebra is that algebra.
+What the rules do not give (full list under Open research problems in THEORY.md): the gauge group (A4), the masses and couplings beyond the few listed below, dark matter (only a candidate, D1 and D2: a₀ = cH₀/2π and flat rotation curves, failing on clusters), and why the cell algebra is that algebra.
 
 ```mermaid
 flowchart LR

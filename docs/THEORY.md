@@ -84,7 +84,7 @@ See [PREDICTIONS.md](PREDICTIONS.md). The new ones (N1 to N4) are Rules + physic
 | Avogadro's number | Check | Exact by definition since 2019; checked against the atomic mass unit | `avogadro_from_amu` |
 | Particle masses | Open | m = y·v/√2 with v = 246 GeV; the top quark's y is about 1. The other y are not predicted | 102 |
 | Fine-structure constant | Open | Fixed by the two electroweak couplings, whose values are not predicted | 12a, 12b, 103 |
-| Dark matter | Open | Not explained. If a right-handed neutrino were added it would have Y = 0, but minimality adds none. Sterile keV dark matter is in any case strongly constrained by X-ray and Lyman-alpha data | 65, 104 (conditional) |
+| Dark matter | Candidate | Not explained. If a right-handed neutrino were added it would have Y = 0, but minimality adds none. Sterile keV dark matter is in any case strongly constrained by X-ray and Lyman-alpha data | 65, 104 (conditional) |
 | Dark energy | Rules + physics | Cell-number fluctuations give Λ ~ 1/√V, within a factor of 3 (P2b, using the Hubble volume) of the measured value | 105, P2, P2b |
 | Einstein's field equations | Open | Newton's law and the Friedmann equation are derived; the full tensor equations are not formalized | 71, 106 |
 
@@ -185,6 +185,7 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 - v14 to v15: rule 1 restated as an interaction graph (no space or time assumed); U(3) to SU(3) derived from anomaly freedom (115, 115b); input H derived from rule 2 and the second law (116); A4 partly reduced to a minimality check against Cartan's classification (117, 117b). Remaining assumption: one gauge factor of each of three kinds.
 - v15 to v16: within the SU(n) family, the minimality of SU(2) and SU(3) is proved from scratch (118 to 118g); only the cross-family comparison still cites Cartan.
 - v16 to v17: orthogonal and symplectic families handled (119 to 119c). Cited: completeness of the classification and the exceptional algebras. Open: why one gauge factor of each of three kinds.
+- v18 to v19: Λ within a factor of 3 (P2b); one-bit relics rejected (N2b); dark matter candidate from entropic gravity (D1, D2).
 - v17 to v18: comb line width computed (N1b, N1c); the lines are resolvable at every mass. The step clock is placed inside the timeless state (120).
 - v12 to v13: the first moment follows from clock capacity alone; P8 and P14 corrected from nats to bits; predictions split into reproduced results and four new ones; Bernoulli, atomic weights, Avogadro and Moore's limit added.
 - v11 to v12: equipartition holds on every holographic screen, and the unit quaternions are proved isomorphic to SU(2).
@@ -217,6 +218,6 @@ Unsolved in the field, or needing a formalization effort far larger than this pr
 | Cartan classification in Lean | SU, SO, Sp facts proved (118 to 119c); completeness and exceptional algebras cited |
 | 3+1D space from a random graph | C2 assumes a flat background, 1+1D only |
 | Different clocks agreeing | Causality relative to one clock proved (120) |
-| Dark matter | Not predicted. Checked and rejected (N2b): a one-bit black hole decays, with Boltzmann factor exactly 1/4, greybody suppression about 10⁻⁴ and lifetime near 10⁻³⁹ s; unitarity also needs the last bit out. No relic follows, and forcing one would be a fit. Asteroid-mass primordial black holes remain allowed, not predicted |
+| Dark matter | Candidate (D1, D2): as in Verlinde's emergent gravity, a₀ = cH₀/2π ≈ 1.0 to 1.2 × 10⁻¹⁰ m/s² and flat rotation curves with v⁴ = GMa₀; clusters and CMB peaks not explained. Relics checked and rejected (N2b) |
 | Size of Λ | Within a factor of 3 (P2b) |
 | Comb with all species and greybody | Rate over spacing about 0.33 with Page's greybody data (N1d, coefficient cited) |

@@ -243,4 +243,41 @@ theorem last_bit_boltzmann (G ħ c M : ℝ) (hG : 0 < G) (hħ : 0 < ħ) (hc : 0 
     exp_log (by positivity)]
   norm_num
 
+/-! ## Dark matter as an entropy effect (candidate)
+
+Rules + physics, a candidate, not a derivation. Verlinde (2016,
+arXiv:1611.02269) argues that in a de Sitter universe the entropy of the
+horizon is displaced by matter, and below an acceleration a₀ = cH₀/(2π) gravity
+becomes g = √(a₀ g_N) instead of g_N. This theory already uses an entropic step
+for gravity and gets Λ, hence H₀, from cell fluctuations, so a₀ comes with no
+new constant. Known problems, listed as falsifiers: galaxy clusters (the Bullet
+Cluster) and the CMB peak heights are not explained by this alone. -/
+
+/-- Test D1 (prediction, GREEN): for H₀ between 67 and 69 km/s/Mpc
+    (2.17 to 2.24 × 10⁻¹⁸ s⁻¹), a₀ = cH₀/(2π) lies between 1.0 and
+    1.2 × 10⁻¹⁰ m/s². The value fitted to galaxy rotation curves is about
+    1.2 × 10⁻¹⁰ (McGaugh, Lelli and Schombert 2016), so the match is within
+    about 15%. -/
+theorem a0_from_hubble (H : ℝ) (h1 : 2.17e-18 ≤ H) (h2 : H ≤ 2.24e-18) :
+    1.0e-10 < 299792458 * H / (2 * π) ∧ 299792458 * H / (2 * π) < 1.2e-10 := by
+  have hp1 := pi_gt_d2
+  have hp2 := pi_lt_d2
+  have hp := pi_pos
+  constructor
+  · rw [lt_div_iff₀ (by positivity)]; nlinarith
+  · rw [div_lt_iff₀ (by positivity)]; nlinarith
+
+/-- Test D2 (GREEN): in the regime g = √(a₀ g_N), a star in a circular orbit
+    around mass M has v⁴ = G M a₀ at every radius. Rotation curves go flat, and
+    the flat speed is fixed by the visible mass alone: the baryonic
+    Tully-Fisher relation, observed with small scatter. -/
+theorem flat_rotation (G M a0 r v : ℝ) (hr : 0 < r) (hG : 0 < G) (hM : 0 < M) (ha : 0 < a0)
+    (hcirc : v ^ 2 / r = Real.sqrt (a0 * (G * M / r ^ 2))) :
+    v ^ 4 = G * M * a0 := by
+  have hx : 0 ≤ a0 * (G * M / r ^ 2) := by positivity
+  have h := congrArg (· ^ 2) hcirc
+  simp only [Real.sq_sqrt hx] at h
+  field_simp at h
+  nlinarith [h]
+
 end EmergentPhysics.New
