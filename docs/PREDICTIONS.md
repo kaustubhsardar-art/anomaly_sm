@@ -25,7 +25,31 @@ Each follows from the axioms in a few steps, with a Lean check in [`Predictions/
 | P12 | **Dark energy has always been comparable to matter**, which answers "why is it about the same as matter *now*?" | Λ ~ 1/√V with spacetime volume V ~ t⁴ gives Λ ~ 1/t², the same scaling as H² | Measure dark energy's history (DESI, Euclid). Early-universe data limit how big it could have been, so this is a real risk |
 | P13 | **The whole observable universe holds at most about 10¹²³ bits** | The bit count on the cosmic horizon | A cap on the information content of everything we can ever see |
 
-## New: the black-hole frequency comb
+## Honest scorecard: who predicted these first
+
+Fair criticism: none of P1–P15 is new on its own. Each was predicted before by an existing idea (Hawking radiation, the Standard Model, holography, causal sets). Here is the source of each:
+
+| # | Already predicted by |
+|---|---|
+| P1 | Special relativity (Einstein 1905); causal sets (Bombelli, Lee, Meyer, Sorkin 1987) |
+| P2 | Sorkin, "everpresent Λ" (1990s) |
+| P3 | Weinberg operator (1979); a common expectation |
+| P4 | The Standard Model without grand unification |
+| P5 | The Standard Model (one Higgs doublet) |
+| P6 | The Standard Model fits; LEP measurement |
+| P7 | General relativity |
+| P8 | Bekenstein-style Planck remnants |
+| P9 | Hawking (1974) |
+| P10 | Bekenstein bound (1981), holography ('t Hooft, Susskind) |
+| P11 | Margolus–Levitin (1998), Lloyd (2000) |
+| P12 | Sorkin (1990s) |
+| P13 | Holographic bound (Bousso 1999) |
+| P14 | Bekenstein–Mukhanov area quantization (1995) |
+| P15 | Page (1993) |
+
+What this theory adds is not a new number but a **package**. Its three axioms force all fifteen at once, and they cannot be split. Rival theories each break at least one row: most grand unified theories predict proton decay (P4) and extra Higgs bosons (P5); many quantum-gravity models with a regular lattice predict an energy-dependent light speed (P1); a fixed cosmological constant predicts no Λ fluctuation (P2, P12); a right-handed neutrino with only Dirac mass predicts no neutrinoless double-beta decay (P3). So any one of those observations would rule this theory out, while none of them alone would rule out its rivals. A truly new, unique number is still an open goal; until one exists, read P1–P15 as tests the theory can fail, not as discoveries.
+
+## The black-hole frequency comb
 
 | # | Prediction | Reasoning | How to test |
 |---|---|---|---|

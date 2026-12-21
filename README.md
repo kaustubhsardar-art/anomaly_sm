@@ -49,9 +49,9 @@ A theory that only explains the past can't lose. This one sticks its neck out, w
 - **Light speed is the same at every energy.** Our first version said otherwise. Lean and gamma-ray-burst data showed it was wrong, and the fix (randomly scattered cells) led to the dark-energy prediction above.
 - Already confirmed: no fourth generation of matter (LEP), and gravity is no faster than light (GW170817).
 
-Bolder ones:
+Bolder ones (each was predicted before by an existing idea; see the [honest scorecard](docs/PREDICTIONS.md#honest-scorecard-who-predicted-these-first) for who, and what the package adds):
 
-- **New: black holes ring like a comb.** Horizons are made of whole bits, so a merger's ringdown should carry evenly spaced lines, about 21 Hz apart for a LIGO-sized black hole, right in the band LIGO can hear.
+- **Black holes ring like a comb** (an old idea from Bekenstein and Mukhanov, which the bit rule forces). Horizons are made of whole bits, so a merger's ringdown should carry evenly spaced lines, about 21 Hz apart for a LIGO-sized black hole, right in the band LIGO can hear.
 - **Black holes born in the Big Bang, weighing about as much as a mountain, should be exploding right now.**
 - **Black holes can't fade away smoothly.** The last one leaves as a single quantum.
 - **No 1-metre device can ever store more than about 10⁷⁰ bits, and 1 kg can compute at most about 5 × 10⁵⁰ operations per second.**
