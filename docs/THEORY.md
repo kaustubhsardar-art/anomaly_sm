@@ -39,7 +39,7 @@ Earlier versions of the theory had nine rules. Each is now an axiom or a theorem
 | 2 | ER = EPR: entanglement shapes geometry but cannot signal | Derived from A1 | `Coupling.bob_cannot_signal` (78): under any local rule, a cell outside the light cone cannot be influenced. 4a shows that letting entanglement carry signals breaks causality |
 | 3 | Matter comes in minimal anomaly-free generations, three of them | A3 | minimal generation (G-min), CP violation needs at least 3 (90, 91), at most 8 (92), 3 is smallest (93), sterile neutrino (65) |
 | 4 | Higgs masses and a neutral vacuum fix all charges | A3 | 81 to 84 |
-| 5 | Monogamy: a cell's entanglement with all others adds up to at most one bit | Derived from A2 | `Axioms.monogamy_from_capacity` (94), equivalent to A2 (95) |
+| 5 | Monogamy: a cell's entanglement with all others adds up to at most one bit | Derived from A2 | `Axioms.monogamy_from_capacity` (94) for whole bridges, equivalent to A2 (95); `fractional_monogamy` (95b) for entanglement split between several cells |
 | 6 | Conservation: particle counts move only by transfers between neighbors | Derived from A1 | the net transfer is antisymmetric (96), local (97) and within budget (98), so each count is conserved and stays non-negative (99). Charge is the difference of the plus and minus counts, so it is conserved and can be negative |
 | 7 | Entropic gravity | A2 + physics | A2 gives a finite bit count per region; with the Unruh step and equipartition, Newton's law follows (71) |
 | 8 | Three colors, the smallest consistent number | A3 | 85 to 89 |
@@ -130,14 +130,14 @@ The gap sizes are measured properties of the molecules, not predictions.
 | `StrongDerivations` | only invariant speed; N-body momentum; resistor bounds; allowed decays; μ → eγ forbidden; QED charge conservation; steady iff; Hubble's law forced; Markov probability; Planck below classical; Millikan; Bohr from de Broglie; Dirac mass gap; W mass from Higgs; 67 gravity weak; 68 Earth as a black hole; 69 time dilation; 70 Hubble age |
 | `Gravity` | 71 Newton from entropic gravity; 72 weakness via Planck mass; 73 SUPERSEDED (circular); 74 up-quark charge; 75, 76 continuum limit |
 | `Colors` | 85 charges for any N; five colors consistent (superseded claim that consistency alone fixes N); 86 five-color hydrogen is neutral; 87 Witten anomaly makes N odd; 88 asymptotic freedom makes N ≥ 2; 89 N = 3 smallest; 90, 91 CP violation needs 3 generations; 92 at most 8; 93 3 is smallest |
-| `Axioms` | 94 monogamy from capacity; 95 capacity iff monogamy; 96 to 98 local transfers are antisymmetric, local and within budget; 99 rule 6 follows |
+| `Axioms` | 94 monogamy from capacity; 95 capacity iff monogamy; 95b monogamy with shared entanglement; 96 to 98 local transfers are antisymmetric, local and within budget; 99 rule 6 follows |
 | `Time` | 100 spacelike events commute; 101 causally connected events do not |
 | `Clock` | 112 evolution from a timeless state; 113 whole history from one reading; 114 a timeless universe exists for any law |
 | `GapFixes` | R1 continuum limit for every differentiable function; R2 boosts preserve volume; R3 12 force carriers from the cell algebra; R4 Hawking temperature; R5 entropy step equals the Unruh effect |
 | `Closures` | C2 random sprinkling is exactly Lorentz invariant; C3 cell-algebra symmetries are U(1) × Sp(1) × U(3); C5 equipartition from the first law |
 | `Closures2` | C6 equipartition and Newton's law on every screen; C7 unit quaternions ≅ SU(2) |
 | `Bold` | P8 SUPERSEDED (area, not bits); P9 primordial black holes exploding now; P10 memory limit of a 1 m sphere; P11 computing limit; P12 dark energy tracks expansion; P13 bits in the observable universe |
-| `New` | one-nat comb SUPERSEDED (21 Hz); N1 one-bit comb, 14 to 16 Hz; g = 2 against g = 3; N2 lightest black hole 0.235 Planck masses; N3 mass ladder; N4 fourth line brightest; Page point at 29.3% of the mass and 64.6% of the lifetime |
+| `New` | one-nat comb SUPERSEDED (21 Hz); N1 one-bit comb, 14 to 16 Hz; g = 2 against g = 3; N2 lightest black hole 0.235 Planck masses; N3 mass ladder; N4 fourth line nearest the thermal peak, against every other line; Page point at 29.3% of the mass and 64.6% of the lifetime |
 | `Higgs` | 81 charges from Higgs masses and a neutral vacuum; 82 the solution exists; free scale without a neutral vacuum (superseded); 83 electron charge; 84 proton and electron exactly opposite |
 | `Model` | a concrete universe satisfying rules 1 to 6 |
 | `Coupling` | 77 Newton's third law from rule 6; 78 no signaling from causality; 79 locality on rings of every size; 80 conserved circulating flux on rings of every size |
@@ -151,6 +151,8 @@ The gap sizes are measured properties of the molecules, not predictions.
 | The model was a single 4-cell universe | Rules 1 and 6 hold on rings of every size (79, 80) |
 | Many physics tests do not use the rules | Partly fixed: electricity (55), charges (56, 57), Newton's third law (77) and gravity (71) now follow from the rules. Areas marked Check are still consistency checks |
 | Old test 73 assumed three colors to derive three colors | Superseded by 85 to 89 |
+| Docs said entanglement could be split between cells, but Lean only covered whole bridges | Fixed by 95b |
+| Line N4 was compared only with lines 3 and 5 | Now proved against every n |
 | "Earlier means fewer records" was assumed | Replaced by 107d, which uses only clock capacity |
 | P14 and P8 confused nats with bits | Both corrected and the old versions kept as superseded |
 | The predictions were made by others first | They are now listed as reproduced results; only N1 to N4 are presented as new |

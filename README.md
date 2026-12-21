@@ -1,15 +1,15 @@
-# A theory of everything in Lean 4, written test-first
+# A Lean 4 benchmark for theories of everything, and one candidate that passes it
 
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-229-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-230-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
-This repo is an experiment: start from three short rules about a universe made of qubits, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
+This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of everything can be run through. `EmergentPhysics` is one candidate, an experiment: start from three short rules about a universe made of qubits, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
 
-It has 229 theorems, no `sorry`, and only Lean's standard axioms.
+It has 230 theorems, no `sorry`, and only Lean's standard axioms.
 
 ## The three rules
 
@@ -116,6 +116,10 @@ docs/
 ## Contributing
 
 The most useful contributions move a result from "with standard physics added" or "open" to "derived from the rules alone", or find a test the theory fails. CI re-checks every pull request.
+
+## How this was made
+
+The Lean code and docs were written with heavy help from an AI assistant (Claude), directed and reviewed by the author. Lean checks every proof, so the AI cannot slip in a false theorem. It can still misstate what a theorem means physically, as the nats-for-bits errors in the superseded tests show, so read the statements, not just the green check.
 
 ## License
 

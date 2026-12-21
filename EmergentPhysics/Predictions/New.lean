@@ -148,21 +148,25 @@ theorem lightest_black_hole :
   · rw [lt_div_iff₀ hp]; nlinarith
   · rw [div_lt_iff₀ hp]; nlinarith
 
-/-- N2, the mass ladder: a black hole holding n bits has mass √n times the
+/-- N3, the mass ladder (a one-line consequence of S ∝ M²): a black hole holding n bits has mass √n times the
     lightest one, so the allowed masses are M₁, √2 M₁, √3 M₁, … -/
 theorem mass_ladder (M₁ M : ℝ) (n : ℕ) (h₁ : 0 < M₁) (hM : 0 ≤ M) (h : M ^ 2 = n * M₁ ^ 2) :
     M = sqrt n * M₁ := by
   rw [← sqrt_sq hM, h, sqrt_mul (Nat.cast_nonneg n), sqrt_sq h₁.le]
 
-/-- N3, the brightest line: lines sit at ħω = n · ln 2 · kT. A thermal
-    (Hawking) spectrum peaks at ħω ≈ 2.821 kT, and of all lines n = 4
-    (2.77 kT) is nearest. So the strongest line is the fourth. -/
-theorem fourth_line_brightest :
-    |4 * log 2 - 2821 / 1000| < |3 * log 2 - 2821 / 1000| ∧
-      |4 * log 2 - 2821 / 1000| < |5 * log 2 - 2821 / 1000| := by
+/-- N4, the brightest line: lines sit at ħω = n · ln 2 · kT. A thermal
+    (Hawking) spectrum peaks near ħω ≈ 2.821 kT, and line n = 4 (2.77 kT) is
+    closer to that peak than every other line. Nearest-to-peak is used as the
+    measure of brightness, and greybody factors are ignored. -/
+theorem fourth_line_brightest (n : ℕ) (hn : n ≠ 4) :
+    |4 * log 2 - 2821 / 1000| < |(n : ℝ) * log 2 - 2821 / 1000| := by
   have l1 := log_two_gt_d9
   have l2 := log_two_lt_d9
-  rw [abs_of_neg (by linarith), abs_of_neg (by linarith), abs_of_pos (by linarith : (0:ℝ) < 5 * log 2 - 2821 / 1000)]
-  constructor <;> linarith
+  rw [abs_of_neg (by linarith)]
+  rcases Nat.lt_or_gt_of_ne hn with h | h
+  · have : (n : ℝ) ≤ 3 := by exact_mod_cast Nat.lt_succ_iff.mp h
+    rw [abs_of_neg (by nlinarith)]; nlinarith
+  · have : (5 : ℝ) ≤ n := by exact_mod_cast h
+    rw [abs_of_pos (by nlinarith)]; nlinarith
 
 end EmergentPhysics.New

@@ -92,8 +92,9 @@ theorem transfers_outflow (T : α → α → ℤ) (ρ : α → ℤ) (hT : ∀ a 
   le_trans (sum_le_sum fun b _ =>
     max_le (by unfold ofTransfers; linarith [hT b a]) (hT a b)) (hbudget a)
 
-/-- Test 99 (GREEN): everything rule 6 gave, from A1 alone: charge is conserved
-    and never negative. -/
+/-- Test 99 (GREEN): everything rule 6 gave, from A1 alone: the count of each
+    kind of particle is conserved and never negative. Charge is the plus count
+    minus the minus count, so it is conserved too and can be negative. -/
 theorem rule6_emerges (T : α → α → ℤ) (ρ : α → ℤ) (hT : ∀ a b, 0 ≤ T a b)
     (hbudget : ∀ a, ∑ b, T a b ≤ ρ a) :
     Flux.total (Flux.step ρ (ofTransfers T)) = Flux.total ρ ∧
@@ -102,5 +103,18 @@ theorem rule6_emerges (T : α → α → ℤ) (ρ : α → ℤ) (hT : ∀ a b, 0
     Flux.nonneg_preserved (transfers_antisymm T) ρ (transfers_outflow T ρ hT hbudget)⟩
 
 end transfers
+
+/-- Test 95b (GREEN): monogamy with shared entanglement. A cell's entanglement
+    weights with the other cells are non-negative and, by A2, add up to at most
+    one bit. They can be split between several cells, but if one partner takes
+    the full bit, every other partner gets nothing. -/
+theorem fractional_monogamy {ι : Type*} [Fintype ι] [DecidableEq ι] (w : ι → ℝ)
+    (hw : ∀ e, 0 ≤ w e) (hcap : ∑ e, w e ≤ 1) (d : ι) (hd : w d = 1) :
+    ∀ e, e ≠ d → w e = 0 := by
+  intro e he
+  have hsplit := Finset.add_sum_erase Finset.univ w (Finset.mem_univ d)
+  have hle : w e ≤ ∑ x ∈ Finset.univ.erase d, w x :=
+    Finset.single_le_sum (fun x _ => hw x) (Finset.mem_erase.mpr ⟨he, Finset.mem_univ e⟩)
+  linarith [hw e]
 
 end EmergentPhysics.Axioms
