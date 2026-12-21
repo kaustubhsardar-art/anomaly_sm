@@ -68,7 +68,7 @@ theorem hawking_temperature_bits (G M c ħ k : ℝ) (hG : G ≠ 0) (hM : M ≠ 0
   field_simp
   ring
 
-/-- Round 5 (consistent with entropic gravity): Verlinde's entropy step
+/-- SUPERSEDED as the gravity route by test 123 (Jacobson). Round 5 (consistent with entropic gravity): Verlinde's entropy step
     ΔS/Δx = 2πkmc/ħ is a stated hypothesis here, not derived. Taking it as
     given, Newton's F = ma forces the temperature seen by an accelerated
     observer to be T = ħa/(2πck), the Unruh effect. So the step is consistent

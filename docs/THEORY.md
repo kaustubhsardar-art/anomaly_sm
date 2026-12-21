@@ -17,11 +17,13 @@ The universe is a network of quantum cells, each affected only by its neighbors.
 | A1 Locality | The universe is a set of cells, each interacting directly with only a few others. No space or time is assumed: neighbors are defined by direct interaction, distance is hop count on the interaction graph, and space is that graph at large scales. A cell's state is constrained only by itself and its neighbors. The Lorentz result (C2) additionally takes the graph to be a Poisson sprinkling into a flat background, proved in 1+1D; deriving dimension and smoothness from the graph alone is open. There is no external clock: the universe is one timeless state, and time emerges inside it. |
 | A2 Finite capacity | Each cell is a qubit, so it shares at most one bit of entanglement. |
 | A3 Consistency and minimality | The gauge theory on the cells has no anomalies, masses come from one Higgs field, the vacuum is electrically neutral, and nature uses the smallest content consistent with these. |
-| A4 Cell algebra (assumed) | Each cell's internal algebra is ℂ ⊕ ℍ ⊕ M₃(ℂ). This is an assumption, not derived from A1 to A3. |
+| A4 Cell algebra (no longer an input, v23) | ℂ ⊕ ℍ ⊕ M₃(ℂ) was assumed up to v22. Now the gauge group is picked by rule 3's fewest-states principle (121, 121b) within U(1) × SU(2) × SU(N) and SU(5), and this algebra is a check: its symmetries, cut by anomaly freedom (C3, 115), give that group. |
+| Premise: second law | Equilibrium horizons maximize entropy (116, 123). |
+| Scale: cell area ℓ² | The only dimensionful input. Fixes G by ℓ² = 4 ln 2 · Għ/c³ (123). |
 
 Assumption H (used by R4b and N1 to N4): each horizon cell holds one full bit, so A2 is saturated on a horizon, at one bit per 4 ln 2 Planck areas. This matches the Bekenstein-Hawking entropy S = A/4 in nats.
 
-Gravity is consistent with entropic gravity (Verlinde). The entropy step is a stated hypothesis, not derived: R5 shows that, taken as given, it reproduces the Unruh temperature. Equipartition follows from the first law with entropy proportional to area (C5, C6). These take standard quantum field theory and thermodynamics as given.
+Gravity follows Jacobson (1995): δQ = T dS on local horizons, with the Unruh temperature and full horizon cells, gives Einstein's equations and fixes G by the cell area (123). The Jacobson step and the Unruh temperature are cited inputs. The earlier entropic step (Verlinde, R5) is superseded. Equipartition follows from the first law with entropy proportional to area (C5, C6). These take standard quantum field theory and thermodynamics as given.
 
 ## How strong each result is
 
@@ -45,7 +47,7 @@ Earlier versions of the theory had nine rules. Each is now an axiom or a theorem
 | 4 | Higgs masses and a neutral vacuum fix all charges | A3 | 81 to 84 |
 | 5 | Monogamy: a cell's entanglement with all others adds up to at most one bit | Reformulation of A2 (95 is an iff) | `Axioms.monogamy_from_capacity` (94) for whole bridges, equivalent to A2 (95); `fractional_monogamy` (95b) for entanglement split between several cells |
 | 6 | Conservation: particle counts move only by transfers between neighbors | Derived from A1 | the net transfer is antisymmetric (96), local (97) and within budget (98), so each count is conserved and stays non-negative (99). Charge is the difference of the plus and minus counts, so it is conserved and can be negative |
-| 7 | Entropic gravity | A2 + physics + stated hypothesis | A2 gives a finite bit count per region; with Verlinde's entropy step (assumed) and equipartition, Newton's law follows (71) |
+| 7 | Gravity from horizon thermodynamics | A2 + second law + physics (Unruh, Jacobson) | Einstein's equations with G set by the cell area (123). Superseded route: Verlinde's entropy step and equipartition (71) |
 | 8 | Three colors, the smallest consistent number | A3 | 85 to 89 |
 | 9 | Continuum limit | Definition | names the large-scale behavior of the cells; checked in 75, 76, R1 |
 
@@ -128,6 +130,7 @@ The gap sizes are measured properties of the molecules, not predictions.
 | `MinimalGroup` | 117, 117b (check, cited Cartan classification) SU(2) is the smallest simple algebra, SU(3) the smallest with complex representations; 118 to 118g (proved) SU(2) traces are real, SU(n) has a complex fundamental iff n ≥ 3, SU(1) trivial, SU(2) non-abelian; 119 to 119c (proved) SO and Sp defining representations have real trace, complex SO spinors need dimension at least 15 |
 | `ClockCausality` | 120 causality holds relative to an internal clock; the step count is a clock reading |
 | `Dimension` | 122 half of all 2D orders relate a given pair; 122b, 122c Myrheim-Meyer fraction 1/2 in 2D, 1/10 in 4D |
+| `Jacobson` | 123 Einstein's equations from horizon thermodynamics, G fixed by the cell area |
 | `Unimodular` | 115 with minimal content only hypercharge is an anomaly-free U(1), so rule 3 turns U(3) into SU(3); 115b hypercharge itself passes |
 | `OpenProblems` | 102 top Yukawa near 1; 103 α from electroweak couplings; 104 a right-handed neutrino, if added, has Y = 0 (conditional); 105 vacuum energy accelerates expansion; 106 Friedmann equation; 107 a finite past has a first event; 107b SUPERSEDED (records-based); 107c first moment for record-ordered sets; 107d first moment from clock capacity |
 | `OLED` | 108 red, green and blue emitters are visible; 109 gap window; 110 recombination conserves charge; 111 wider gap is bluer |
@@ -186,6 +189,7 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 - v14 to v15: rule 1 restated as an interaction graph (no space or time assumed); U(3) to SU(3) derived from anomaly freedom (115, 115b); input H derived from rule 2 and the second law (116); A4 partly reduced to a minimality check against Cartan's classification (117, 117b). Remaining assumption: one gauge factor of each of three kinds.
 - v15 to v16: within the SU(n) family, the minimality of SU(2) and SU(3) is proved from scratch (118 to 118g); only the cross-family comparison still cites Cartan.
 - v16 to v17: orthogonal and symplectic families handled (119 to 119c). Cited: completeness of the classification and the exceptional algebras. Open: why one gauge factor of each of three kinds.
+- v22 to v23: gravity via Jacobson, G from the cell area (123); A4 dropped as an input, the gauge group picked by fewest states within the searched family; second law and the cell area stated as the only premise and scale.
 - v21 to v22: dark matter changed to primordial black holes (D3); D1, D2 superseded; gravity back to the standard entropic limit.
 - v20 to v21: the graph measures its own dimension (122 to 122c); abelian search; 16-state bound extended to SU(2) × U(1)ᵏ.
 - v19 to v20: colour from fewest states (121, 121b, search script); GUP relics ruled out, lattice gives β < 0 (N2c).
@@ -208,6 +212,7 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 
 [2] PhysLean, github.com/HEPLean/PhysLean. Its module tree supplied topics for tests 29 to 37; the proofs here are independent.
 
+[3a] T. Jacobson, "Thermodynamics of Spacetime: The Einstein Equation of State", Phys. Rev. Lett. 75 (1995) 1260, arXiv:gr-qc/9504004.
 [3] E. Verlinde, "On the Origin of Gravity and the Laws of Newton", JHEP 04 (2011) 029, arXiv:1001.0785.
 
 [4] J. D. Bekenstein and V. F. Mukhanov, "Spectroscopy of the quantum black hole", Phys. Lett. B 360 (1995) 7.

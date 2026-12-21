@@ -19,12 +19,13 @@ It even checks 1 + 1 = 2. For Lean that takes one step, because it builds number
 
 ## The idea
 
-Imagine the universe is made of boxes far too small to see. They are scattered around like grains of sand, not lined up in rows. We start with three rules, plus one guess about what is inside each box:
+Imagine the universe is made of boxes far too small to see. They are scattered around like grains of sand, not lined up in rows. We start with three rules:
 
 1. **A box is only affected by the boxes next to it.** News has to hop from box to box, which is why nothing travels faster than light.
 2. **Each box holds one bit**, the smallest piece of information there is: a yes or a no.
-3. **Nature uses the simplest set of particles whose math doesn't break.**
-4. **The guess:** each box has a particular inner pattern (mathematicians write it ℂ ⊕ ℍ ⊕ M₃(ℂ)). We did not prove this; we assume it, and the three kinds of non-gravity forces come from it.
+3. **Nature uses the simplest set of particles whose math doesn't break.** "Simplest" means the fewest kinds of particle. That choice picks the three non-gravity forces we see. We used to assume them; now the rule picks them, though we have only checked the most likely candidates, not every possible one.
+
+We also use one fact everyone already trusts: things settle into their most mixed-up state (the second law). And one size: how big a box is. The size of a box sets how strong gravity is.
 
 Lean showed that these follow:
 
