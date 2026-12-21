@@ -1,0 +1,14 @@
+name = "anomaly_sm"
+version = "0.1.0"
+defaultTargets = ["anomaly_sm"]
+
+[[lean_lib]]
+name = "AnomalySm"
+
+[[lean_exe]]
+name = "anomaly_sm"
+root = "Main"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
