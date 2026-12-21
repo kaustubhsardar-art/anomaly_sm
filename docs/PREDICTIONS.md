@@ -4,17 +4,27 @@ A theory that only explains what we already know can't lose. These predictions f
 
 | # | Prediction | Follows from | Experiment that could refute it | Status (Dec 2026) |
 |---|---|---|---|---|
-| P1 | Light speed depends very slightly on energy: higher-energy photons are slower, by a quadratic amount 1 − v ≤ (E/E_Planck)²/8 | A1: space is a lattice of cells | Arrival times of gamma rays from distant bursts (Fermi, CTA); a *linear* effect would refute the lattice form | Not yet measurable: a 100 GeV photon from 1 Gpc is delayed < 10⁻¹⁸ s (P1c) |
-| P2 | Dark energy is exactly constant: equation of state w = −1, forever | Constant vacuum energy in the cells | DESI, Euclid and Rubin measuring w(z) | **At risk:** DESI data hint at w ≠ −1. If that firms up, this theory is wrong as stated |
+| P1 | Light speed does **not** depend on energy, at any energy | A1 with randomly sprinkled cells: no preferred frame, so exact Lorentz symmetry | Gamma-ray burst timing (Fermi, LHAASO, CTA): any confirmed energy-dependent delay refutes the theory | Consistent: no delay seen; LHAASO's GRB 221009A pushes linear effects beyond 10× the Planck energy |
+| P2 | Dark energy is set by cell-count fluctuations: Λ ~ 1/√V ≈ 10⁻¹²⁰ in Planck units, and it slowly fluctuates instead of being exactly constant | Random sprinkling: N cells fluctuate by √N (Sorkin's "everpresent Λ") | DESI, Euclid and Rubin measuring w(z); a precise w = −1 with no drift at all would count against it | Matches the measured 2.9 × 10⁻¹²² within a factor of 1000 (naive QFT is off by 10¹²⁰); the DESI hints of a drifting w fit this picture |
 | P3 | Neutrinos are their own antiparticles, so neutrinoless double-beta decay happens | A3 minimality: no right-handed neutrino, so mass comes from the Weinberg term, which violates lepton number by 2 | LEGEND-1000, nEXO, KamLAND-Zen | Pending: not yet seen; a definitive null at the inverted-hierarchy scale and beyond would be strong evidence against |
 | P4 | Protons do not decay through new gauge bosons | A3 minimality: no grand-unification bosons, and every allowed mass term conserves baryon number | Hyper-Kamiokande, DUNE searching for p → e⁺π⁰ | Pending: never seen so far, as predicted |
 | P5 | No charged Higgs bosons exist | A3: exactly one Higgs doublet leaves one neutral Higgs and nothing else | LHC searches for H± | Pending: none found so far, as predicted |
 | P6 | No fourth generation of matter | 3 is the smallest number with CP violation (minimality) | Z-boson width (counts light neutrinos), LHC | Confirmed: LEP measured 2.98 ± 0.01 light neutrino types |
 | P7 | Gravity travels no faster than light | A1: causality holds for every field on the cells (3b) | Gravitational waves vs light from the same source | Confirmed: GW170817, speeds agree to 1 part in 10¹⁵ |
 
+## Correction: the first version of P1 was wrong
+
+The first P1 said high-energy photons are slightly slower, from a regular grid of cells. That fails for two reasons:
+
+- **Gamma-ray bursts:** Fermi (GRB 090510) and LHAASO (GRB 221009A) see no energy-dependent delay, pushing linear effects past the Planck scale.
+- **Relativity:** a regular grid picks out a preferred frame. Lean proves it can't give every photon speed c (`regular_lattice_breaks_relativity`), and quantum corrections carry that violation down to low energies, where it is ruled out to extreme precision.
+
+The fix: cells are sprinkled at **random** (Poisson), as in causal set theory. A random sprinkling has no preferred frame, so Lorentz symmetry holds exactly. The same randomness then predicts the size of dark energy (new P2). The old version stays in the code as a superseded regression test.
+
 ## What would kill the theory
 
-- A measured w ≠ −1 for dark energy at high confidence (P2).
+- Any confirmed energy-dependent speed of light (P1).
+- Dark energy measured as exactly constant (w = −1, no drift) to very high precision, or a Λ far from 1/√V (P2).
 - Proton decay via p → e⁺π⁰ at Hyper-K rates expected for grand unification (P4).
 - A charged Higgs boson (P5) or a fourth generation (P6).
 - Faster-than-light signaling of any kind (P7, and the causality theorems).
@@ -22,6 +32,6 @@ A theory that only explains what we already know can't lose. These predictions f
 
 ## Honest limits
 
-- P1's effect is far below any current instrument. It is a sharp prediction, but not one we can test soon.
+- P2 predicts the size of Λ only to an order of magnitude, and the claim that a random sprinkling stays Lorentz invariant is a published theorem (Bombelli, Henson and Sorkin, 2009) cited here, not proved in Lean.
 - P3–P6 come from the *minimality* part of A3. A theory that adds particles only when forced makes these predictions; that principle itself could be wrong.
 - The theory still does not predict masses or coupling strengths, so it cannot yet predict, for example, the neutrinoless double-beta rate.

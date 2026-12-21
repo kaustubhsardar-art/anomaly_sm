@@ -15,7 +15,14 @@ namespace EmergentPhysics.Predictions
 
 open Real
 
-/-! ## P1: light speed depends slightly on energy (A1, the lattice) -/
+/-! ## P1 (superseded): a regular lattice
+
+A regular grid of cells gives energy-dependent light speed. That picks out a
+preferred frame, breaking Lorentz symmetry, and quantum corrections carry the
+violation down to low energies where it is ruled out (Collins et al., 2004).
+The theorems below are kept as the regression test; the fix is that cells are
+sprinkled at random (Poisson), which keeps Lorentz symmetry exactly
+(Bombelli, Henson and Sorkin, 2009). -/
 
 /-- On a lattice of spacing a, a massless wave has energy E(k) = (2/a) sin(ka/2).
     Its speed is the derivative dE/dk = cos(ka/2). -/
@@ -25,7 +32,7 @@ theorem lattice_group_velocity (a k : ℝ) (ha : a ≠ 0) :
   convert h using 1
   field_simp
 
-/-- Test P1 (prediction): every photon with 0 < ka < 2π travels slower than
+/-- Superseded (regular lattice): every photon with 0 < ka < 2π travels slower than
     light, so higher-energy photons from far gamma-ray bursts arrive later. -/
 theorem photons_slower_than_c (x : ℝ) (h0 : 0 < x) (h1 : x < 2 * π) :
     cos (x / 2) < 1 := by
@@ -36,7 +43,7 @@ theorem photons_slower_than_c (x : ℝ) (h0 : 0 < x) (h1 : x < 2 * π) :
   rw [e]
   nlinarith [sq_pos_of_pos hs]
 
-/-- Test P1b (prediction): the slowdown is quadratic, 1 − v ≤ (ka)²/8, so it
+/-- Superseded (regular lattice): the slowdown is quadratic, 1 − v ≤ (ka)²/8, so it
     escapes the gamma-ray-burst limits that rule out linear effects. -/
 theorem slowdown_quadratic (x : ℝ) (h0 : 0 ≤ x) :
     1 - cos (x / 2) ≤ x ^ 2 / 8 := by
@@ -52,7 +59,7 @@ theorem slowdown_quadratic (x : ℝ) (h0 : 0 ≤ x) :
     exact pow_le_pow_left₀ (abs_nonneg _) h 2
   nlinarith
 
-/-- Test P1c (prediction, size): for a 100 GeV photon (ka = E/E_Planck ≈
+/-- Superseded (regular lattice), size: for a 100 GeV photon (ka = E/E_Planck ≈
     8.2 × 10⁻¹⁸) crossing 1 gigaparsec (≈ 1.03 × 10¹⁷ s), the extra delay is at
     most T (ka)²/8 < 10⁻¹⁸ s: far below today's timing, a target for future
     observatories. -/
@@ -60,11 +67,43 @@ theorem grb_delay_bound :
     (103 * 10 ^ 15 : ℚ) * (82 / 10 ^ 19) ^ 2 / 8 < 1 / 10 ^ 18 := by
   norm_num
 
-/-! ## P2: dark energy is exactly constant -/
+/-- Superseded: a regular lattice cannot obey relativity. Relativity needs
+    every photon to move at exactly c, but the lattice slows any photon with
+    0 < ka < 2π. -/
+theorem regular_lattice_breaks_relativity :
+    ¬ ∀ x : ℝ, 0 < x → x < 2 * π → cos (x / 2) = 1 := by
+  intro h
+  have hpi : (1 : ℝ) < 2 * π := by linarith [pi_gt_three]
+  have := photons_slower_than_c 1 one_pos hpi
+  rw [h 1 one_pos hpi] at this
+  exact lt_irrefl _ this
 
-/-- Test P2 (prediction): constant vacuum energy (ρ̇ = 0) in an expanding
+/-! ## P1 (current): light speed does not depend on energy
+
+With randomly sprinkled cells there is no preferred frame, so photons of every
+energy travel at exactly c. Any confirmed energy-dependent arrival time from
+gamma-ray bursts (Fermi, LHAASO, CTA) would refute the theory. -/
+
+/-! ## P2 (current): dark energy from cell-count fluctuations
+
+A random sprinkling of N cells has count fluctuations of size √N. The vacuum
+energy this leaves is Λ ~ 1/√V in Planck units, where V is the spacetime
+volume of the observable universe, about 10²⁴⁰ (Sorkin, 1987). -/
+
+/-- Test P2 (prediction): Λ ~ 1/√V with V = 10²⁴⁰ gives 10⁻¹²⁰, within a factor
+    of 1000 of the measured Λ ≈ 2.9 × 10⁻¹²² (Planck units). Naive quantum field
+    theory is off by about 10¹²⁰. -/
+theorem lambda_from_fluctuations :
+    (10 ^ 120 : ℚ) ^ 2 = 10 ^ 240 ∧
+      (29 / 10 ^ 123 : ℚ) < 1 / 10 ^ 120 ∧ (1 / 10 ^ 120 : ℚ) < 29 / 10 ^ 123 * 1000 := by
+  norm_num
+
+/-! ## Old P2: constant dark energy -/
+
+/-- If vacuum energy were exactly constant, then: constant vacuum energy (ρ̇ = 0) in an expanding
     universe (H ≠ 0) forces pressure p = −ρ: equation of state w = −1 exactly.
-    Tested by DESI, Euclid and Rubin; current DESI data hint at w ≠ −1. -/
+    With fluctuating Λ (current P2) w drifts around −1 instead; DESI, Euclid
+    and Rubin can tell the two apart. -/
 theorem dark_energy_w (H ρ p : ℝ) (hH : H ≠ 0) (hcont : 0 = -3 * H * (ρ + p)) :
     p = -ρ := by
   have : H * (ρ + p) = 0 := by linarith

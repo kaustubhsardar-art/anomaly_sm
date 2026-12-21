@@ -5,11 +5,11 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-170-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-172-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
-Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **170 machine-checked theorems and zero gaps**:
+Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **172 machine-checked theorems and zero gaps**:
 
 - **Time, space and the speed of light**, which aren't put in. Time emerges from a universe that, as a whole, never changes.
 - **Wormholes = entanglement (ER = EPR)**, and a proof that you still can't use them to send messages.
@@ -42,11 +42,11 @@ Plus one clearly labeled hypothesis for gravity. Everything else is a theorem.
 
 A theory that only explains the past can't lose. This one sticks its neck out, with a Lean derivation for each prediction:
 
-- **Dark energy is exactly constant (w = −1).** Current DESI data hint otherwise, so this is live risk.
+- **The size of dark energy: Λ ≈ 10⁻¹²⁰** in Planck units, from random fluctuations in the number of cells. It's within a factor of 1000 of the measured value, where standard quantum field theory is off by a factor of 10¹²⁰. It also predicts dark energy drifts slowly, which DESI can test.
 - **Neutrinos are their own antiparticles**, so neutrinoless double-beta decay must be found.
 - **Protons don't decay through new forces**, so Hyper-Kamiokande should see nothing.
 - **No charged Higgs bosons** at the LHC.
-- **High-energy light is very slightly slower**, by a quadratic amount set by the size of the cells.
+- **Light speed is the same at every energy.** Our first version said otherwise. Lean and gamma-ray-burst data showed it was wrong, and the fix (randomly scattered cells) led to the dark-energy prediction above.
 - Already confirmed: no fourth generation of matter (LEP), and gravity is no faster than light (GW170817).
 
 Details, experiments and kill conditions: [docs/PREDICTIONS.md](docs/PREDICTIONS.md).

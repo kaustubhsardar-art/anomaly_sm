@@ -1,4 +1,4 @@
-# Theory v8 and test ledger
+# Theory v9 and test ledger
 
 Every claim is a Lean theorem. GREEN = proved. SUPERSEDED = an earlier version Lean disproved (the counterexample is itself a proved theorem, kept as a regression test). Nothing is failing.
 
@@ -14,7 +14,7 @@ The universe is a network of tiny quantum cells that only talk to their neighbor
 
 | Axiom | Statement |
 |---|---|
-| **A1 Locality** | The universe is cells on a graph, and a cell's state is constrained only by itself and its linked neighbors. There is no external clock: the universe is one timeless pattern of correlations, and time emerges inside it (see below). |
+| **A1 Locality** | The universe is cells scattered at random (a Poisson sprinkling, so there is no preferred frame) and connected in a graph, and a cell's state is constrained only by itself and its linked neighbors. There is no external clock: the universe is one timeless pattern of correlations, and time emerges inside it (see below). |
 | **A2 Finite capacity** | Each cell is a qubit, so it holds at most one bit of entanglement. |
 | **A3 Consistency and minimality** | The quantum gauge theory on the cells is anomaly free, masses come from one Higgs field, the vacuum is electrically neutral, and nature uses the smallest content that is consistent. |
 | *H Entropic gravity* (hypothesis) | Energy in a region is shared by equipartition over its bits, and moving a mass by Δx changes entropy by 2πkmcΔx/ħ. Not yet derived from A1–A3. |
@@ -152,6 +152,7 @@ Lean proves the reasoning. Only experiment decides whether the rules describe ou
 - v1 → v2: unit charge added (2a); bridges taken out of causation (4a).
 - v2 → v3: monogamy (7a).
 - v3 → v4: flux outflow bound (24a); conservation adopted from [1].
+- v8 → v9: cells are sprinkled at random, not on a regular grid. A regular grid breaks Lorentz symmetry (Lean: `regular_lattice_breaks_relativity`; data: gamma-ray bursts). Random sprinkling keeps it and predicts the size of dark energy, Λ ~ 1/√V.
 - v7 → v8: time is emergent (Page–Wootters): no global clock; the universe is one timeless state and dynamics appears relative to a clock subsystem. Open items now have mechanisms and tests; OLED screens are explained from the axioms.
 - v6 → v7: nine rules reduced to three axioms (A1 locality, A2 finite capacity, A3 consistency and minimality) and one hypothesis (H). Rule 2 and rule 6 are now derived from A1, rule 5 from A2, and rule 9 is a definition.
 - v5 → v6: rule 3 now explains why matter comes in generations and why there are 3; rule 8 no longer assumes the proton has three quarks (old test 73 was circular). Both still choose the smallest consistent number, which is a minimality principle, not a derivation.
