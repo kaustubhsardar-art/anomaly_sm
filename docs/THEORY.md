@@ -55,7 +55,7 @@ Rule 5 assumes no cell is entangled with itself. Rule 6 assumes transfers are no
 
 ## Predictions
 
-See [PREDICTIONS.md](PREDICTIONS.md). The new ones (N1 to N4) are Rules + physics: inputs are Bekenstein-Mukhanov area quantization, H, the Hawking spectrum and ω = ΔM/ħ. They give g = 2 given H.
+See [PREDICTIONS.md](PREDICTIONS.md). The new ones (N1 to N4) are Rules + physics: inputs are Bekenstein-Mukhanov area quantization, full horizon cells (test 116, from the second law), the Hawking spectrum and ω = ΔM/ħ. They give g = 2.
 
 ## Coverage map: how each area of physics fits
 
@@ -124,6 +124,8 @@ The gap sizes are measured properties of the molecules, not predictions.
 | `Substrate` | 3 light cone; 3b causality; 4a SUPERSEDED; 4b no signaling; 4c geometry |
 | `Entropy` | 5 S(A) = S(Aᶜ); 6 subadditivity, S(∅) = 0; 7a SUPERSEDED; 7b qubit bound |
 | `Classical` | 8a interval; 8b velocity addition; 9b constant force; 10a Coulomb third law; 11a charges; 11b beta-decay charge; 11d decay law; 11e half-life |
+| `Saturation` | 116 horizon cells are full: rule 2 plus the second law replace input H |
+| `MinimalGroup` | 117, 117b (check, cited Cartan classification) SU(2) is the smallest simple algebra, SU(3) the smallest with complex representations |
 | `Unimodular` | 115 with minimal content only hypercharge is an anomaly-free U(1), so rule 3 turns U(3) into SU(3); 115b hypercharge itself passes |
 | `OpenProblems` | 102 top Yukawa near 1; 103 α from electroweak couplings; 104 a right-handed neutrino, if added, has Y = 0 (conditional); 105 vacuum energy accelerates expansion; 106 Friedmann equation; 107 a finite past has a first event; 107b SUPERSEDED (records-based); 107c first moment for record-ordered sets; 107d first moment from clock capacity |
 | `OLED` | 108 red, green and blue emitters are visible; 109 gap window; 110 recombination conserves charge; 111 wider gap is bluer |
@@ -179,6 +181,7 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 ## Revisions
 
 - v13 to v14: cell algebra made explicit as axiom A4 and gauge results relabeled Rules + A4; entropic step stated as a hypothesis; one bit density chosen (H: one bit per 4 ln 2 Planck areas), R4 superseded by R4b; N1 to N4 inputs listed and "forces g = 2" replaced by "gives g = 2 given H"; neutrinos Majorana, tests 65 and 104 conditional, dark matter Open; C2 limited to 1+1D Poisson counts; 107d assumptions stated; rules 2 and 5 relabeled; N4 is nearest the Wien peak; falsifiers for the comb and Λ made precise; Λ accuracy stated as a factor of 1000; Moore's limit linked to the chip bound; N2 proved from P8; theorem count script added.
+- v14 to v15: rule 1 restated as an interaction graph (no space or time assumed); U(3) to SU(3) derived from anomaly freedom (115, 115b); input H derived from rule 2 and the second law (116); A4 partly reduced to a minimality check against Cartan's classification (117, 117b). Remaining assumption: one gauge factor of each of three kinds.
 - v12 to v13: the first moment follows from clock capacity alone; P8 and P14 corrected from nats to bits; predictions split into reproduced results and four new ones; Bernoulli, atomic weights, Avogadro and Moore's limit added.
 - v11 to v12: equipartition holds on every holographic screen, and the unit quaternions are proved isomorphic to SU(2).
 - v10 to v11: sprinkling invariance proved for all count statistics, the cell-algebra symmetry group identified, and equipartition derived from the first law, so entropic gravity is no longer a separate hypothesis.

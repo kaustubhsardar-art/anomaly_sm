@@ -6,7 +6,7 @@ Lean checks are in [`EmergentPhysics/Predictions/`](../EmergentPhysics/Predictio
 
 ## New predictions
 
-All four are Rules + physics. Inputs: Bekenstein-Mukhanov area quantization, assumption H (each horizon cell holds one full bit, A2 saturated, one bit per 4 ln 2 Planck areas), the Hawking spectrum, and ω = ΔM/ħ. Given H, a black hole's entropy is a whole number of bits, S = n ln 2. Bekenstein and Mukhanov (1995) proposed that horizon area comes in steps, with a degeneracy g they left free. Hod and some loop-gravity work use g = 3. This theory gives g = 2 given H.
+All four are Rules + physics. Inputs: Bekenstein-Mukhanov area quantization, full horizon cells (derived in test 116 from rule 2 and the second law: one bit per 4 ln 2 Planck areas), the Hawking spectrum, and ω = ΔM/ħ. So a black hole's entropy is a whole number of bits, S = n ln 2. Bekenstein and Mukhanov (1995) proposed that horizon area comes in steps, with a degeneracy g they left free. Hod and some loop-gravity work use g = 3. This theory gives g = 2.
 
 | # | Prediction | Lean | Rival value | Test |
 |---|---|---|---|---|

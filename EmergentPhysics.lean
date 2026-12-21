@@ -29,3 +29,5 @@ import EmergentPhysics.Predictions.Bold
 import EmergentPhysics.Predictions.New
 import EmergentPhysics.KnownPhysics.Everyday
 import EmergentPhysics.Derivations.Unimodular
+import EmergentPhysics.Derivations.Saturation
+import EmergentPhysics.Derivations.MinimalGroup

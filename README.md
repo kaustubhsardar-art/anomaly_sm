@@ -3,13 +3,13 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-232-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-235-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
 This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of everything can be run through. `EmergentPhysics` is one candidate, an experiment: start from three short rules about a universe made of qubits, plus one stated assumption about each cell's algebra, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
 
-It has 232 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
+It has 235 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
 
 ## Starting assumptions
 
@@ -24,7 +24,7 @@ The question behind each rule is the same: what is the least you have to assume 
 **Rule 2. Finite capacity.** A finite region holds finite information.
 - Why: infinite information in a box would collapse into a black hole, and black hole entropy is finite (Bekenstein). The smallest unit that can hold information and be quantum is one qubit.
 - Form: each cell is one qubit, so it can share at most one bit of entanglement.
-- Gives: limits on entanglement, the area law, and with input H, black-hole thermodynamics.
+- Gives: limits on entanglement, the area law, and with the second law, black-hole thermodynamics.
 
 **Rule 3. Consistency, then economy.** The theory must not contradict itself, and among consistent options it takes the smallest.
 - Why: a gauge anomaly breaks the symmetry that removes unphysical states, so the theory gives negative probabilities. Choosing the smallest content is what makes the theory predict rather than fit.
@@ -33,7 +33,8 @@ The question behind each rule is the same: what is the least you have to assume 
 
 **Extra inputs, not derived:**
 - A4: each cell's internal algebra is ℂ ⊕ ℍ ⊕ M₃(ℂ). Its symmetries are U(1) × SU(2) × U(3), which Lean proves (C3). The extra U(1) in U(3) is then removed by rule 3: with minimal content, any U(1) other than hypercharge is anomalous (test 115). This replaces the unimodularity assumption of Connes' approach. Rule 3 only says which charges are consistent once the group is given.
-- H: each horizon cell holds one full bit (rule 2 at its limit), one bit per 4 ln 2 Planck areas, which matches S = A/4 in nats. Rule 2 alone allows less.
+- H, now derived (test 116): an equilibrium horizon has maximum entropy, rule 2 caps n cells at n ln 2, so every horizon cell is full and one bit takes 4 ln 2 Planck areas. The premise used is the second law.
+- A4 partly reduced (tests 117, 117b, a check against Cartan's cited classification): U(1) is the smallest group, SU(2) the smallest simple one, SU(3) the smallest simple one with the complex representations chiral quarks need. Still assumed: one factor of each of these three kinds.
 
 What the rules do not give: the gauge group (A4), the masses and couplings beyond the few listed below, dark matter, and why the cell algebra is that algebra.
 
@@ -41,7 +42,7 @@ What the rules do not give: the gauge group (A4), the masses and couplings beyon
 flowchart LR
   A1["Rule 1: Locality<br/>(interaction graph)"] --> T["distance, time, causal order,<br/>conservation laws"]
   A2["Rule 2: Finite capacity"] --> E["entanglement limits,<br/>area law"]
-  A2 --> H["+ H"] --> G["black holes"]
+  A2 --> H["+ second law"] --> G["black holes"]
   A4["Input A4: cell algebra"] --> GG["gauge group"]
   GG --> A3["Rule 3: Consistency"]
   A3 --> P["charges, 3 colors,<br/>3 generations"]
@@ -64,7 +65,7 @@ The results are not all equally strong, and it matters which is which.
 
 ### New predictions
 
-These use the rules plus physics: Bekenstein-Mukhanov area quantization, assumption H (each horizon cell holds one full bit), the Hawking spectrum, and ω = ΔM/ħ. Given H, a black hole's entropy is a whole number of bits. Bekenstein and Mukhanov proposed in 1995 that horizon area comes in steps of a size they left open; H fixes the size (g = 2).
+These use the rules plus physics: Bekenstein-Mukhanov area quantization, full horizon cells (derived from rule 2 and the second law, test 116), the Hawking spectrum, and ω = ΔM/ħ. So a black hole's entropy is a whole number of bits. Bekenstein and Mukhanov proposed in 1995 that horizon area comes in steps of a size they left open; full cells fix the size (g = 2).
 
 1. Black holes ring at evenly spaced frequencies, 14 to 16 Hz apart for a 60-solar-mass remnant. Three-state horizon cells, as in some loop-gravity work, would give 23 to 24 Hz. Classical general relativity gives no comb.
 2. The lightest possible black hole is 0.235 Planck masses, about 5 micrograms.
