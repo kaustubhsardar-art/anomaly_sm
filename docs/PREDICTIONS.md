@@ -21,7 +21,7 @@ Two earlier versions were wrong. The first comb used one nat of entropy per step
 
 ## What the theory reproduces
 
-These follow from the three rules. Each was predicted earlier by the source listed, so passing them shows consistency, not discovery.
+These follow from the rules and the inputs A4 and H, as marked in the README. Each was predicted earlier by the source listed, so passing them shows consistency, not discovery.
 
 | Result | Why it follows here | Predicted earlier by | Status (Dec 2026) |
 |---|---|---|---|

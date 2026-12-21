@@ -11,21 +11,39 @@ This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of e
 
 It has 230 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
 
-## The three rules
+## Starting assumptions
 
-1. **Locality.** Space is made of cells scattered at random, and a cell is only affected by its neighbors. The universe as a whole is in one timeless state.
-2. **Finite capacity.** Each cell is one qubit, so it can share at most one bit of entanglement.
-3. **Consistency.** The quantum field theory on the cells has no gauge anomalies, one Higgs field and a neutral vacuum, and uses the smallest particle content that satisfies these.
+The question behind each rule is the same: what is the least you have to assume to get any physics at all? Three rules answer it, and two extra inputs are listed separately because they are not forced by anything deeper.
 
-A4, an assumption rather than a rule: each cell's internal algebra is ℂ ⊕ ℍ ⊕ M₃(ℂ). The gauge group U(1) × SU(2) × U(3) comes from A4, not from the three rules. Black-hole results also use assumption H: each horizon cell holds one full bit (A2 saturated), one bit per 4 ln 2 Planck areas, which matches S = A/4 in nats.
+**Rule 1. Locality.** A thing can only be affected by what is next to it.
+- Why: without it there is no causality, and any part of the universe could change any other instantly.
+- Form: space is a set of cells sprinkled at random. A regular grid would pick out preferred directions and a preferred frame; a random sprinkle does not (Bombelli, Henson and Sorkin). The universe as a whole is one timeless state, because there is no outside clock to measure it against. Time is read off from correlations inside it (Page and Wootters).
+- Gives: a speed limit, causal order, conservation laws, emergent time.
+
+**Rule 2. Finite capacity.** A finite region holds finite information.
+- Why: infinite information in a box would collapse into a black hole, and black hole entropy is finite (Bekenstein). The smallest unit that can hold information and be quantum is one qubit.
+- Form: each cell is one qubit, so it can share at most one bit of entanglement.
+- Gives: limits on entanglement, the area law, and with input H, black-hole thermodynamics.
+
+**Rule 3. Consistency, then economy.** The theory must not contradict itself, and among consistent options it takes the smallest.
+- Why: a gauge anomaly breaks the symmetry that removes unphysical states, so the theory gives negative probabilities. Choosing the smallest content is what makes the theory predict rather than fit.
+- Form: no gauge anomalies, one Higgs field, a neutral vacuum, minimal particle content.
+- Gives, with input A4: particle charges, 3 colors, 3 generations, Majorana neutrinos.
+
+**Extra inputs, not derived:**
+- A4: each cell's internal algebra is ℂ ⊕ ℍ ⊕ M₃(ℂ). Its symmetries are U(1) × SU(2) × U(3), which Lean proves (C3). The Standard Model's U(1) × SU(2) × SU(3) needs one more step that removes the extra U(1) in U(3) (unimodularity, in Connes' approach), and that step is assumed, not proved here. Rule 3 only says which charges are consistent once the group is given.
+- H: each horizon cell holds one full bit (rule 2 at its limit), one bit per 4 ln 2 Planck areas, which matches S = A/4 in nats. Rule 2 alone allows less.
+
+What the rules do not give: the gauge group (A4), the masses and couplings beyond the few listed below, dark matter, and why the cell algebra is that algebra.
 
 ```mermaid
 flowchart LR
-  A1["1. Locality"] --> T["time, space, causality"]
-  A1 --> F["conservation laws"]
-  A2["2. Finite capacity"] --> E["entanglement limits"]
-  A2 --> G["gravity, black holes"]
-  A3["3. Consistency"] --> P["particle charges,<br/>3 colors, 3 generations"]
+  A1["Rule 1: Locality"] --> T["time, causal order,<br/>conservation laws"]
+  A2["Rule 2: Finite capacity"] --> E["entanglement limits,<br/>area law"]
+  A2 --> H["+ H"] --> G["black holes"]
+  A4["Input A4: cell algebra"] --> GG["gauge group"]
+  GG --> A3["Rule 3: Consistency"]
+  A3 --> P["charges, 3 colors,<br/>3 generations"]
 ```
 
 ## What is derived, and how strongly
