@@ -14,7 +14,7 @@ The universe is a network of quantum cells, each affected only by its neighbors.
 
 | Axiom | Statement |
 |---|---|
-| A1 Locality | Cells are scattered at random (a Poisson sprinkling, so no frame is preferred) and linked in a graph. A cell's state is constrained only by itself and its neighbors. There is no external clock: the universe is one timeless state, and time emerges inside it. |
+| A1 Locality | The universe is a set of cells, each interacting directly with only a few others. No space or time is assumed: neighbors are defined by direct interaction, distance is hop count on the interaction graph, and space is that graph at large scales. A cell's state is constrained only by itself and its neighbors. The Lorentz result (C2) additionally takes the graph to be a Poisson sprinkling into a flat background, proved in 1+1D; deriving dimension and smoothness from the graph alone is open. There is no external clock: the universe is one timeless state, and time emerges inside it. |
 | A2 Finite capacity | Each cell is a qubit, so it shares at most one bit of entanglement. |
 | A3 Consistency and minimality | The gauge theory on the cells has no anomalies, masses come from one Higgs field, the vacuum is electrically neutral, and nature uses the smallest content consistent with these. |
 | A4 Cell algebra (assumed) | Each cell's internal algebra is ℂ ⊕ ℍ ⊕ M₃(ℂ). This is an assumption, not derived from A1 to A3. |
@@ -124,6 +124,7 @@ The gap sizes are measured properties of the molecules, not predictions.
 | `Substrate` | 3 light cone; 3b causality; 4a SUPERSEDED; 4b no signaling; 4c geometry |
 | `Entropy` | 5 S(A) = S(Aᶜ); 6 subadditivity, S(∅) = 0; 7a SUPERSEDED; 7b qubit bound |
 | `Classical` | 8a interval; 8b velocity addition; 9b constant force; 10a Coulomb third law; 11a charges; 11b beta-decay charge; 11d decay law; 11e half-life |
+| `Unimodular` | 115 with minimal content only hypercharge is an anomaly-free U(1), so rule 3 turns U(3) into SU(3); 115b hypercharge itself passes |
 | `OpenProblems` | 102 top Yukawa near 1; 103 α from electroweak couplings; 104 a right-handed neutrino, if added, has Y = 0 (conditional); 105 vacuum energy accelerates expansion; 106 Friedmann equation; 107 a finite past has a first event; 107b SUPERSEDED (records-based); 107c first moment for record-ordered sets; 107d first moment from clock capacity |
 | `OLED` | 108 red, green and blue emitters are visible; 109 gap window; 110 recombination conserves charge; 111 wider gap is bluer |
 | `Everyday` | Bernoulli from Euler's equation; faster flow means lower pressure; Avogadro from the atomic mass unit; helium-4 near a whole number; water molar mass; chlorine average; A2 bit limit for a 1 cm² chip; 10⁶⁶ < 10¹¹ · 2²⁰⁰ (arithmetic); Moore's limit from the chip bound; valley of stability; gold's proton number; iron-56 atomic weight |

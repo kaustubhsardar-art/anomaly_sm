@@ -3,22 +3,23 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-230-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-232-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
 This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of everything can be run through. `EmergentPhysics` is one candidate, an experiment: start from three short rules about a universe made of qubits, plus one stated assumption about each cell's algebra, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
 
-It has 230 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
+It has 232 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
 
 ## Starting assumptions
 
 The question behind each rule is the same: what is the least you have to assume to get any physics at all? Three rules answer it, and two extra inputs are listed separately because they are not forced by anything deeper.
 
-**Rule 1. Locality.** A thing can only be affected by what is next to it.
-- Why: without it there is no causality, and any part of the universe could change any other instantly.
-- Form: space is a set of cells sprinkled at random. A regular grid would pick out preferred directions and a preferred frame; a random sprinkle does not (Bombelli, Henson and Sorkin). The universe as a whole is one timeless state, because there is no outside clock to measure it against. Time is read off from correlations inside it (Page and Wootters).
-- Gives: a speed limit, causal order, conservation laws, emergent time.
+**Rule 1. Locality.** The universe is a collection of small quantum systems (cells), and each cell interacts directly with only a few others.
+- Why: if everything interacted with everything, nothing could be separated from anything else, and there would be no causes and effects to speak of.
+- Form: no space and no time are assumed. "Neighbor" means "interacts directly", so the cells and their interactions form a graph, and distance is the number of hops between two cells. Space is that graph seen from far away. The universe as a whole is one timeless state, because there is no outside clock to measure it against; time is read off from correlations inside it (Page and Wootters).
+- Gives: a speed limit (one hop at a time), causal order, conservation laws, emergent time.
+- Open: a random graph does not have to look like smooth 3+1 dimensional space from far away. The Lorentz result here (C2) assumes the cells are sprinkled into a flat background, as in causal set theory (Bombelli, Henson and Sorkin), and is proved only in 1+1D. Getting the dimension and smoothness out of the graph itself is not done.
 
 **Rule 2. Finite capacity.** A finite region holds finite information.
 - Why: infinite information in a box would collapse into a black hole, and black hole entropy is finite (Bekenstein). The smallest unit that can hold information and be quantum is one qubit.
@@ -31,14 +32,14 @@ The question behind each rule is the same: what is the least you have to assume 
 - Gives, with input A4: particle charges, 3 colors, 3 generations, Majorana neutrinos.
 
 **Extra inputs, not derived:**
-- A4: each cell's internal algebra is ℂ ⊕ ℍ ⊕ M₃(ℂ). Its symmetries are U(1) × SU(2) × U(3), which Lean proves (C3). The Standard Model's U(1) × SU(2) × SU(3) needs one more step that removes the extra U(1) in U(3) (unimodularity, in Connes' approach), and that step is assumed, not proved here. Rule 3 only says which charges are consistent once the group is given.
+- A4: each cell's internal algebra is ℂ ⊕ ℍ ⊕ M₃(ℂ). Its symmetries are U(1) × SU(2) × U(3), which Lean proves (C3). The extra U(1) in U(3) is then removed by rule 3: with minimal content, any U(1) other than hypercharge is anomalous (test 115). This replaces the unimodularity assumption of Connes' approach. Rule 3 only says which charges are consistent once the group is given.
 - H: each horizon cell holds one full bit (rule 2 at its limit), one bit per 4 ln 2 Planck areas, which matches S = A/4 in nats. Rule 2 alone allows less.
 
 What the rules do not give: the gauge group (A4), the masses and couplings beyond the few listed below, dark matter, and why the cell algebra is that algebra.
 
 ```mermaid
 flowchart LR
-  A1["Rule 1: Locality"] --> T["time, causal order,<br/>conservation laws"]
+  A1["Rule 1: Locality<br/>(interaction graph)"] --> T["distance, time, causal order,<br/>conservation laws"]
   A2["Rule 2: Finite capacity"] --> E["entanglement limits,<br/>area law"]
   A2 --> H["+ H"] --> G["black holes"]
   A4["Input A4: cell algebra"] --> GG["gauge group"]
@@ -51,7 +52,7 @@ flowchart LR
 The results are not all equally strong, and it matters which is which.
 
 - **Derived from the rules alone.** Particle charges (+2/3, −1/3, −1, 0) follow from anomaly cancellation plus the Higgs couplings. Three colors and three generations are the smallest numbers that pass the consistency and CP-violation tests. Entanglement links cannot carry messages (no-signalling only; the ER = EPR geometry picture is not derived). The one-bit sharing limit is a reformulation of A2 (test 95 proves they are equivalent). Charge is conserved on any network of cells.
-- **Derived from the rules plus A4.** The gauge group U(1) × SU(2) × U(3) and the 12 force carriers.
+- **Derived from the rules plus A4.** The gauge group U(1) × SU(2) × SU(3) and the 12 force carriers. A4 gives U(1) × SU(2) × U(3); rule 3 removes the extra U(1), because with minimal content it would be anomalous (test 115).
 - **Derived with an extra assumption.** A first moment follows if the clock is a bounded, injective record of moments, which goes beyond A2; the result is a minimal moment, not a unique one.
 - **Derived with standard physics added.** Newton's law, Hawking's black-hole temperature and the Friedmann equation use the qubit rule together with ordinary thermodynamics and quantum field theory results, which are taken as given. Gravity is consistent with entropic gravity: Verlinde's entropy step is a stated hypothesis, not derived.
 - **Checks of known formulas.** Many theorems confirm textbook results (relativity, Nobel Prize results, why an OLED screen needs three colors) hold as stated. They show the theory is consistent with known physics, not that it predicts it.
