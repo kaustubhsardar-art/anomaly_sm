@@ -127,6 +127,7 @@ The gap sizes are measured properties of the molecules, not predictions.
 | `Saturation` | 116 horizon cells are full: rule 2 plus the second law replace input H |
 | `MinimalGroup` | 117, 117b (check, cited Cartan classification) SU(2) is the smallest simple algebra, SU(3) the smallest with complex representations; 118 to 118g (proved) SU(2) traces are real, SU(n) has a complex fundamental iff n ≥ 3, SU(1) trivial, SU(2) non-abelian; 119 to 119c (proved) SO and Sp defining representations have real trace, complex SO spinors need dimension at least 15 |
 | `ClockCausality` | 120 causality holds relative to an internal clock; the step count is a clock reading |
+| `Dimension` | 122 half of all 2D orders relate a given pair; 122b, 122c Myrheim-Meyer fraction 1/2 in 2D, 1/10 in 4D |
 | `Unimodular` | 115 with minimal content only hypercharge is an anomaly-free U(1), so rule 3 turns U(3) into SU(3); 115b hypercharge itself passes |
 | `OpenProblems` | 102 top Yukawa near 1; 103 α from electroweak couplings; 104 a right-handed neutrino, if added, has Y = 0 (conditional); 105 vacuum energy accelerates expansion; 106 Friedmann equation; 107 a finite past has a first event; 107b SUPERSEDED (records-based); 107c first moment for record-ordered sets; 107d first moment from clock capacity |
 | `OLED` | 108 red, green and blue emitters are visible; 109 gap window; 110 recombination conserves charge; 111 wider gap is bluer |
@@ -185,6 +186,7 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 - v14 to v15: rule 1 restated as an interaction graph (no space or time assumed); U(3) to SU(3) derived from anomaly freedom (115, 115b); input H derived from rule 2 and the second law (116); A4 partly reduced to a minimality check against Cartan's classification (117, 117b). Remaining assumption: one gauge factor of each of three kinds.
 - v15 to v16: within the SU(n) family, the minimality of SU(2) and SU(3) is proved from scratch (118 to 118g); only the cross-family comparison still cites Cartan.
 - v16 to v17: orthogonal and symplectic families handled (119 to 119c). Cited: completeness of the classification and the exceptional algebras. Open: why one gauge factor of each of three kinds.
+- v20 to v21: the graph measures its own dimension (122 to 122c); abelian search; 16-state bound extended to SU(2) × U(1)ᵏ.
 - v19 to v20: colour from fewest states (121, 121b, search script); GUP relics ruled out, lattice gives β < 0 (N2c).
 - v18 to v19: Λ within a factor of 3 (P2b); one-bit relics rejected (N2b); dark matter candidate from entropic gravity (D1, D2).
 - v17 to v18: comb line width computed (N1b, N1c); the lines are resolvable at every mass. The step clock is placed inside the timeless state (120).
@@ -215,9 +217,9 @@ Unsolved in the field, or needing a formalization effort far larger than this pr
 
 | Problem | Where it stands here |
 |---|---|
-| Why three gauge factors | Fewest states, then smallest group, picks the SM within U(1) × SU(2) × SU(N) and SU(5) (121, 121b: colourless needs ≥ 16 states, SM 15). Other groups not searched |
+| Why three gauge factors | Fewest states, then smallest group, picks the SM within U(1) × SU(2) × SU(N) and SU(5) (121, 121b: colourless needs ≥ 16 states, SM 15). Bound extends to SU(2) × U(1)ᵏ; U(1)² search (charges ≤ 4, ≤ 8 states) finds none; no proof for all groups |
 | Cartan classification in Lean | SU, SO, Sp facts proved (118 to 119c); completeness and exceptional algebras cited |
-| 3+1D space from a random graph | C2 assumes a flat background, 1+1D only |
+| 3+1D space from a random graph | The graph measures its dimension: related-pair fraction is 1/2 in 1+1D, proved for random orders (122); Myrheim-Meyer gives 1/10 in 4D (122c). Open: that the rules' graph has the 4D value |
 | Different clocks agreeing | Causality relative to one clock proved (120) |
 | Dark matter | Candidate (D1, D2): as in Verlinde's emergent gravity, a₀ = cH₀/2π ≈ 1.0 to 1.2 × 10⁻¹⁰ m/s² and flat rotation curves with v⁴ = GMa₀; clusters and CMB peaks not explained. Relics checked and rejected (N2b, N2c) |
 | Size of Λ | Within a factor of 3 (P2b) |
