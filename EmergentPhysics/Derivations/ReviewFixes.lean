@@ -177,8 +177,9 @@ theorem chsh_quantum_explicit :
     rw [show π / 2 - -(π / 4) = π - π / 4 by ring, cos_pi_sub, cos_pi_div_four]
   rw [h1, h2, h3, h4]; ring
 
-/-- Fix 12, test 65 (GREEN): a right-handed neutrino can join the generation
-    only with zero hypercharge, so it is sterile. -/
+/-- Fix 12, test 65 (GREEN, conditional): IF a right-handed neutrino is
+    added, it can join the generation only with zero hypercharge, so it is
+    sterile. Minimality (A3) adds none, so neutrinos are Majorana. -/
 theorem sterile_neutrino (y : ℤ) (h : 6 * 1 + 3 * (-4) + 3 * 2 + 2 * (-3) + 6 + y = 0) :
     y = 0 := by
   omega

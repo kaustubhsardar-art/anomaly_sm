@@ -7,15 +7,17 @@
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
-This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of everything can be run through. `EmergentPhysics` is one candidate, an experiment: start from three short rules about a universe made of qubits, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
+This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of everything can be run through. `EmergentPhysics` is one candidate, an experiment: start from three short rules about a universe made of qubits, plus one stated assumption about each cell's algebra, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
 
-It has 230 theorems, no `sorry`, and only Lean's standard axioms.
+It has 230 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
 
 ## The three rules
 
 1. **Locality.** Space is made of cells scattered at random, and a cell is only affected by its neighbors. The universe as a whole is in one timeless state.
 2. **Finite capacity.** Each cell is one qubit, so it can share at most one bit of entanglement.
 3. **Consistency.** The quantum field theory on the cells has no gauge anomalies, one Higgs field and a neutral vacuum, and uses the smallest particle content that satisfies these.
+
+A4, an assumption rather than a rule: each cell's internal algebra is ℂ ⊕ ℍ ⊕ M₃(ℂ). The gauge group U(1) × SU(2) × U(3) comes from A4, not from the three rules. Black-hole results also use assumption H: each horizon cell holds one full bit (A2 saturated), one bit per 4 ln 2 Planck areas, which matches S = A/4 in nats.
 
 ```mermaid
 flowchart LR
@@ -30,10 +32,12 @@ flowchart LR
 
 The results are not all equally strong, and it matters which is which.
 
-- **Derived from the rules alone.** Particle charges (+2/3, −1/3, −1, 0) follow from anomaly cancellation plus the Higgs couplings. Three colors and three generations are the smallest numbers that pass the consistency and CP-violation tests. Wormhole-style entanglement (ER = EPR) cannot carry messages. A cell can't be fully entangled with two others. Charge is conserved on any network of cells. A finite clock forces a first moment.
-- **Derived with standard physics added.** Newton's law, Hawking's black-hole temperature and the Friedmann equation use the qubit rule together with ordinary thermodynamics and quantum field theory results, which are taken as given.
+- **Derived from the rules alone.** Particle charges (+2/3, −1/3, −1, 0) follow from anomaly cancellation plus the Higgs couplings. Three colors and three generations are the smallest numbers that pass the consistency and CP-violation tests. Entanglement links cannot carry messages (no-signalling only; the ER = EPR geometry picture is not derived). The one-bit sharing limit is a reformulation of A2 (test 95 proves they are equivalent). Charge is conserved on any network of cells.
+- **Derived from the rules plus A4.** The gauge group U(1) × SU(2) × U(3) and the 12 force carriers.
+- **Derived with an extra assumption.** A first moment follows if the clock is a bounded, injective record of moments, which goes beyond A2; the result is a minimal moment, not a unique one.
+- **Derived with standard physics added.** Newton's law, Hawking's black-hole temperature and the Friedmann equation use the qubit rule together with ordinary thermodynamics and quantum field theory results, which are taken as given. Gravity is consistent with entropic gravity: Verlinde's entropy step is a stated hypothesis, not derived.
 - **Checks of known formulas.** Many theorems confirm textbook results (relativity, Nobel Prize results, why an OLED screen needs three colors) hold as stated. They show the theory is consistent with known physics, not that it predicts it.
-- **Open.** Particle masses, the fine-structure constant (about 1/137), the amount of dark matter, and Einstein's full field equations. The theory has a mechanism for each and no number for any of them.
+- **Open.** Particle masses, the fine-structure constant (about 1/137), dark matter (what it is and how much), and Einstein's full field equations. The theory has a mechanism for each and no number for any of them.
 
 [docs/THEORY.md](docs/THEORY.md) labels every result this way.
 
@@ -41,20 +45,20 @@ The results are not all equally strong, and it matters which is which.
 
 ### New predictions
 
-These come from one fact: each horizon cell is a qubit, so a black hole's entropy is a whole number of bits. Bekenstein and Mukhanov proposed in 1995 that horizon area comes in steps of a size they left open; this theory fixes the size.
+These use the rules plus physics: Bekenstein-Mukhanov area quantization, assumption H (each horizon cell holds one full bit), the Hawking spectrum, and ω = ΔM/ħ. Given H, a black hole's entropy is a whole number of bits. Bekenstein and Mukhanov proposed in 1995 that horizon area comes in steps of a size they left open; H fixes the size (g = 2).
 
-1. Black holes ring at evenly spaced frequencies, 14 to 16 Hz apart for a 60-solar-mass remnant. Three-state horizon cells, as in some loop-gravity work, would give about 23 Hz. Classical general relativity gives no comb.
+1. Black holes ring at evenly spaced frequencies, 14 to 16 Hz apart for a 60-solar-mass remnant. Three-state horizon cells, as in some loop-gravity work, would give 23 to 24 Hz. Classical general relativity gives no comb.
 2. The lightest possible black hole is 0.235 Planck masses, about 5 micrograms.
 3. Black-hole masses come in a ladder: M₁, √2 M₁, √3 M₁, …
-4. The fourth line of a black hole's emission spectrum is the brightest.
+4. The fourth line of a black hole's emission spectrum is the one nearest the 2.821 kT Wien peak (line strengths are not computed).
 
 ### Results the theory reproduces
 
 Others predicted these first, so they are tests the theory must pass rather than discoveries.
 
-- Light travels at the same speed at every energy.
-- Dark energy is about 10⁻¹²⁰ in Planck units and drifts slowly.
-- Neutrinos are their own antiparticles, so neutrinoless double-beta decay happens.
+- Light travels at the same speed at every energy (frame independence proved only in 1+1D, for Poisson count statistics).
+- Dark energy is about 10⁻¹²⁰ in Planck units, within a factor of 1000 of the measured value, and drifts slowly.
+- Neutrinos are their own antiparticles (Majorana): minimality adds no right-handed neutrino, so masses come from the Weinberg operator, and neutrinoless double-beta decay happens.
 - Protons do not decay through new forces.
 - There are no charged Higgs bosons and no fourth generation of matter (the second is confirmed).
 - Gravity travels no faster than light (confirmed by GW170817).
@@ -63,9 +67,9 @@ Others predicted these first, so they are tests the theory must pass rather than
 
 ### What would rule it out
 
-- A smooth, high-quality black-hole ringdown with no comb near the predicted spacing.
+- No comb near the predicted spacing in a high-quality ringdown, but only if the lines are narrower than their spacing (Γ < Δf, i.e. Q > f/Δf). The line width is not computed, so this falsifier is conditional.
 - Light speed that depends on energy.
-- Dark energy that is exactly constant.
+- Dark energy: a bound |w + 1| < 0.05 is consistent. DESI-style w0wa evidence for a drift larger than the fluctuation size, at more than 5σ, would rule it out.
 - Proton decay at grand-unification rates, a charged Higgs boson, or a fourth generation.
 - Any faster-than-light signal.
 - Neutrinos shown to be Dirac particles.

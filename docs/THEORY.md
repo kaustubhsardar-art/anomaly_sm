@@ -1,4 +1,4 @@
-# Theory v13 and test ledger
+# Theory v14 and test ledger
 
 Every claim here is a Lean theorem. GREEN means proved. SUPERSEDED means an earlier version that Lean showed was wrong; the counterexample is itself a proved theorem and stays in the repo as a regression test. No test is failing.
 
@@ -17,14 +17,18 @@ The universe is a network of quantum cells, each affected only by its neighbors.
 | A1 Locality | Cells are scattered at random (a Poisson sprinkling, so no frame is preferred) and linked in a graph. A cell's state is constrained only by itself and its neighbors. There is no external clock: the universe is one timeless state, and time emerges inside it. |
 | A2 Finite capacity | Each cell is a qubit, so it shares at most one bit of entanglement. |
 | A3 Consistency and minimality | The gauge theory on the cells has no anomalies, masses come from one Higgs field, the vacuum is electrically neutral, and nature uses the smallest content consistent with these. |
+| A4 Cell algebra (assumed) | Each cell's internal algebra is ℂ ⊕ ℍ ⊕ M₃(ℂ). This is an assumption, not derived from A1 to A3. |
 
-Gravity used to need a fourth hypothesis (Verlinde's entropic gravity). Its two ingredients are now derived: the entropy step is the Unruh effect (R5), and equipartition follows from the first law with entropy proportional to area (C5, C6). Those derivations take standard quantum field theory and thermodynamics as given.
+Assumption H (used by R4b and N1 to N4): each horizon cell holds one full bit, so A2 is saturated on a horizon, at one bit per 4 ln 2 Planck areas. This matches the Bekenstein-Hawking entropy S = A/4 in nats.
+
+Gravity is consistent with entropic gravity (Verlinde). The entropy step is a stated hypothesis, not derived: R5 shows that, taken as given, it reproduces the Unruh temperature. Equipartition follows from the first law with entropy proportional to area (C5, C6). These take standard quantum field theory and thermodynamics as given.
 
 ## How strong each result is
 
 Results fall into four kinds, and the coverage map below labels each area with one.
 
 - Rules: follows from A1 to A3 and mathematics alone.
+- Rules + A4: also uses the assumed cell algebra.
 - Rules + physics: follows from the axioms together with standard results (thermodynamics, quantum field theory, Hawking's formula) taken as given.
 - Check: Lean confirms a textbook formula holds as stated. This shows the theory is consistent with known physics, not that it predicts it.
 - Open: the theory has a mechanism but no derivation or number.
@@ -36,12 +40,12 @@ Earlier versions of the theory had nine rules. Each is now an axiom or a theorem
 | # | Rule | Source | Proof |
 |---|---|---|---|
 | 1 | Signals move at most one hop per step | A1 | light cone (3), causality (3b), speed reached (54), rings of every size (79) |
-| 2 | ER = EPR: entanglement shapes geometry but cannot signal | Derived from A1 | `Coupling.bob_cannot_signal` (78): under any local rule, a cell outside the light cone cannot be influenced. 4a shows that letting entanglement carry signals breaks causality |
-| 3 | Matter comes in minimal anomaly-free generations, three of them | A3 | minimal generation (G-min), CP violation needs at least 3 (90, 91), at most 8 (92), 3 is smallest (93), sterile neutrino (65) |
+| 2 | No-signalling only: entanglement cannot signal (the ER = EPR geometry picture is not derived) | Derived from A1 | `Coupling.bob_cannot_signal` (78): under any local rule, a cell outside the light cone cannot be influenced. 4a shows that letting entanglement carry signals breaks causality |
+| 3 | Matter comes in minimal anomaly-free generations, three of them | A3 | minimal generation (G-min), CP violation needs at least 3 (90, 91), at most 8 (92), 3 is smallest (93), a right-handed neutrino, if added, must have Y = 0 (65, conditional) |
 | 4 | Higgs masses and a neutral vacuum fix all charges | A3 | 81 to 84 |
-| 5 | Monogamy: a cell's entanglement with all others adds up to at most one bit | Derived from A2 | `Axioms.monogamy_from_capacity` (94) for whole bridges, equivalent to A2 (95); `fractional_monogamy` (95b) for entanglement split between several cells |
+| 5 | Monogamy: a cell's entanglement with all others adds up to at most one bit | Reformulation of A2 (95 is an iff) | `Axioms.monogamy_from_capacity` (94) for whole bridges, equivalent to A2 (95); `fractional_monogamy` (95b) for entanglement split between several cells |
 | 6 | Conservation: particle counts move only by transfers between neighbors | Derived from A1 | the net transfer is antisymmetric (96), local (97) and within budget (98), so each count is conserved and stays non-negative (99). Charge is the difference of the plus and minus counts, so it is conserved and can be negative |
-| 7 | Entropic gravity | A2 + physics | A2 gives a finite bit count per region; with the Unruh step and equipartition, Newton's law follows (71) |
+| 7 | Entropic gravity | A2 + physics + stated hypothesis | A2 gives a finite bit count per region; with Verlinde's entropy step (assumed) and equipartition, Newton's law follows (71) |
 | 8 | Three colors, the smallest consistent number | A3 | 85 to 89 |
 | 9 | Continuum limit | Definition | names the large-scale behavior of the cells; checked in 75, 76, R1 |
 
@@ -51,7 +55,7 @@ Rule 5 assumes no cell is entangled with itself. Rule 6 assumes transfers are no
 
 ## Predictions
 
-See [PREDICTIONS.md](PREDICTIONS.md). The new ones (N1 to N4) all come from A2 fixing the horizon degeneracy at g = 2.
+See [PREDICTIONS.md](PREDICTIONS.md). The new ones (N1 to N4) are Rules + physics: inputs are Bekenstein-Mukhanov area quantization, H, the Hawking spectrum and ω = ΔM/ħ. They give g = 2 given H.
 
 ## Coverage map: how each area of physics fits
 
@@ -59,18 +63,18 @@ See [PREDICTIONS.md](PREDICTIONS.md). The new ones (N1 to N4) all come from A2 f
 |---|---|---|---|
 | Space | Rules | Distance is the number of links between cells; entanglement shortens it without carrying signals | 3, 4c |
 | Time | Rules | The universe is one static state. A clock subsystem's readings are correlated with the rest, and relative to them the rest obeys an exact evolution law. Events that cannot affect each other have no order | 3b, 100, 101, 112 to 114 |
-| The first moment | Rules | A moment is a clock reading; A2 limits the clock to 2^N readings; a finite causal order has a first element | 107, 107d |
+| The first moment | Rules + assumption | A moment is a clock reading; assuming the clock is bounded and injective (beyond A2), there are at most 2^N readings, and a finite causal order has a minimal (not unique) element | 107, 107d |
 | Speed of light | Rules | One hop per step is the most any local rule allows, and it is reached | 3, 3b, 54 |
-| Special relativity | Rules | Boosts preserve volume, so random sprinkling looks the same in every frame | 8, 25, 60, R2, C2 |
+| Special relativity | Rules (1+1D only) | Boosts preserve volume, so Poisson cell counts look the same in every frame; C2 is proved only in 1+1D for Poisson count statistics | 8, 25, 60, R2, C2 |
 | Newton's third law | Rules | Rule 6's antisymmetric transfer applied to momentum | 77, S-Nbody |
 | Newton's second law, orbits, waves, Bernoulli | Check | Textbook results; Bernoulli is derived from Euler's equation, which is Newton's second law for a fluid and is taken as given | 9b, 26, 31 to 33, 36, `bernoulli` |
 | Electric current | Rules | Charge flow is rule 6; Kirchhoff's current law follows | 10a, 28, 55 |
-| Electromagnetism | Rules + physics | The U(1) factor of the gauge group; Coulomb's law is the continuum force | 10a |
-| Weak force | Rules + physics | Charges from rules 3 and 4; beta decay conserves charge and lepton number; the W mass from the Higgs | 11a, 11b, S-decays, S-W-mass |
-| Strong force | Rules + physics | Three colors (rule 8); asymptotic freedom with six quarks | 48, 74, 85 to 89 |
+| Electromagnetism | Rules + A4 + physics | The U(1) factor of the gauge group; Coulomb's law is the continuum force | 10a |
+| Weak force | Rules + A4 + physics | Charges from rules 3 and 4; beta decay conserves charge and lepton number; the W mass from the Higgs | 11a, 11b, S-decays, S-W-mass |
+| Strong force | Rules + A4 + physics | Three colors (rule 8); asymptotic freedom with six quarks | 48, 74, 85 to 89 |
 | Gravity | Rules + physics | Rule 7 gives Newton's law | 71, C6 |
 | Why gravity is weak | Check | Its strength is (m/m_Planck)², and particles are about 10¹⁹ times lighter than the Planck mass. Why they are that light is open | 67, 72 |
-| Black holes | Rules + physics | A region whose surface bits are full. Hawking's temperature follows from the bit count and equipartition | 51, 68, 69, R4 |
+| Black holes | Rules + physics | A region whose surface bits are full. Given H, Hawking's temperature follows from the bit count and the first law | 51, 68, 69, R4b |
 | Big Bang | Check | Hubble's law is the only expansion law that looks the same from every galaxy; running it back gives about 14 billion years | 70, S-Hubble |
 | Quantum mechanics | Check | Unitarity, interference, Pauli exclusion and the Bell violation hold as stated | 44, 45, 52, 53, 61, 62, 64 |
 | Thermodynamics | Rules + physics | Entropy is entanglement counting (rule 5); Planck's law | 5 to 7b, 58, 59, S-Planck |
@@ -80,24 +84,26 @@ See [PREDICTIONS.md](PREDICTIONS.md). The new ones (N1 to N4) all come from A2 f
 | Avogadro's number | Check | Exact by definition since 2019; checked against the atomic mass unit | `avogadro_from_amu` |
 | Particle masses | Open | m = y·v/√2 with v = 246 GeV; the top quark's y is about 1. The other y are not predicted | 102 |
 | Fine-structure constant | Open | Fixed by the two electroweak couplings, whose values are not predicted | 12a, 12b, 103 |
-| Dark matter | Open | Rule 3 makes the right-handed neutrino sterile, with no gauge charge, so it is invisible. Its amount is not predicted | 65, 104 |
-| Dark energy | Rules + physics | Cell-number fluctuations give Λ ~ 1/√V, right to an order of magnitude | 105, P2 |
+| Dark matter | Open | Not explained. If a right-handed neutrino were added it would have Y = 0, but minimality adds none. Sterile keV dark matter is in any case strongly constrained by X-ray and Lyman-alpha data | 65, 104 (conditional) |
+| Dark energy | Rules + physics | Cell-number fluctuations give Λ ~ 1/√V, within a factor of 1000 of the measured value | 105, P2 |
 | Einstein's field equations | Open | Newton's law and the Friedmann equation are derived; the full tensor equations are not formalized | 71, 106 |
 
 ### The four forces
+
+The three gauge forces below use A4, so they are Rules + A4, not rules alone.
 
 - Gravity is not carried by a particle. It is the tendency of bits to spread out (rule 7), and it is weak because ordinary particles are much lighter than the Planck mass.
 - Electromagnetism is the U(1) symmetry of each cell's internal state.
 - The weak force is the SU(2) symmetry. It turns one quark flavor into another and conserves charge and lepton number.
 - The strong force is SU(3) with three colors. It weakens at short distances, so quarks move almost freely inside protons.
 
-The symmetries of the cell algebra ℂ ⊕ ℍ ⊕ M₃(ℂ) are exactly U(1) × Sp(1) × U(3) (C3), and Sp(1) is isomorphic to SU(2) (C7). That the cell carries this algebra is an assumption; Lean checks what follows from it.
+The symmetries of the cell algebra ℂ ⊕ ℍ ⊕ M₃(ℂ) are exactly U(1) × Sp(1) × U(3) (C3), and Sp(1) is isomorphic to SU(2) (C7). That the cell carries this algebra is axiom A4, an assumption; Lean checks what follows from it.
 
 ### Black holes, the Big Bang and the first moment
 
 - A black hole forms when a region holds as many bits as its surface allows. Near the horizon clocks slow (69); merging black holes never lose horizon area (51).
 - The Big Bang: running Hubble's law backwards puts everything together about 1/H₀ ≈ 14 billion years ago (70).
-- The first moment (107d): a moment is a clock reading, so different moments are different clock states. A2 gives the clock at most N qubits, so at most 2^N states and finitely many moments. The causal order is a partial order, and a finite partial order has a first element. No direction of time is assumed. There is no moment before the first, because every moment is a clock state and none comes earlier. The first version (107b) assumed that earlier moments hold fewer records and is kept as superseded.
+- The first moment (107d): a moment is a clock reading, so different moments are different clock states. Assuming the clock is bounded and injective (an assumption beyond A2), it has at most N qubits, so at most 2^N states and finitely many moments. The causal order is a partial order, and a finite partial order has a minimal element (not necessarily unique). No direction of time is assumed. There is no moment before the first, because every moment is a clock state and none comes earlier. The first version (107b) assumed that earlier moments hold fewer records and is kept as superseded.
 
 ## How an OLED screen works in this theory
 
@@ -118,26 +124,26 @@ The gap sizes are measured properties of the molecules, not predictions.
 | `Substrate` | 3 light cone; 3b causality; 4a SUPERSEDED; 4b no signaling; 4c geometry |
 | `Entropy` | 5 S(A) = S(Aᶜ); 6 subadditivity, S(∅) = 0; 7a SUPERSEDED; 7b qubit bound |
 | `Classical` | 8a interval; 8b velocity addition; 9b constant force; 10a Coulomb third law; 11a charges; 11b beta-decay charge; 11d decay law; 11e half-life |
-| `OpenProblems` | 102 top Yukawa near 1; 103 α from electroweak couplings; 104 sterile neutrino is dark; 105 vacuum energy accelerates expansion; 106 Friedmann equation; 107 a finite past has a first event; 107b SUPERSEDED (records-based); 107c first moment for record-ordered sets; 107d first moment from clock capacity |
+| `OpenProblems` | 102 top Yukawa near 1; 103 α from electroweak couplings; 104 a right-handed neutrino, if added, has Y = 0 (conditional); 105 vacuum energy accelerates expansion; 106 Friedmann equation; 107 a finite past has a first event; 107b SUPERSEDED (records-based); 107c first moment for record-ordered sets; 107d first moment from clock capacity |
 | `OLED` | 108 red, green and blue emitters are visible; 109 gap window; 110 recombination conserves charge; 111 wider gap is bluer |
-| `Everyday` | Bernoulli from Euler's equation; faster flow means lower pressure; Avogadro from the atomic mass unit; helium-4 near a whole number; water molar mass; chlorine average; A2 bit limit for a 1 cm² chip; Moore's law must end; valley of stability; gold's proton number; iron-56 atomic weight |
+| `Everyday` | Bernoulli from Euler's equation; faster flow means lower pressure; Avogadro from the atomic mass unit; helium-4 near a whole number; water molar mass; chlorine average; A2 bit limit for a 1 cm² chip; 10⁶⁶ < 10¹¹ · 2²⁰⁰ (arithmetic); Moore's limit from the chip bound; valley of stability; gold's proton number; iron-56 atomic weight |
 | `SmithianFoldPreprint` | 12a preprint α in band; 12b a smaller fraction is also in band; 12c any constant has a close fraction; 13a conservation; 13b SUPERSEDED |
 | `Flux` | 14 no self flux; 15 Gauss; 16 Kirchhoff current; 17, 18 conservation; 20 superposition; 21 time reversal; 22 sealed region; 23 isolated cell; 24a SUPERSEDED; 24b non-negative counts |
 | `Textbook` | 0 1 + 1 = 2; 25 E² − p² = m²; 26 oscillator energy; 27 elastic collision; 28 Kirchhoff voltage |
 | `PhysLeanTopics` | 29, 30 Malus; 31 Kepler; 32 damping; 33 pendulum; 34 band width; 36 d'Alembert |
 | `NobelPrizes` | 40 Bohr; 41 Compton; 44, 45 Feynman paths; 48 asymptotic freedom; 49 Higgs vacuum; 50 neutrino oscillation; 51 Hawking area bound; 52, 53 CHSH |
-| `ReviewFixes` | 54 speed reached; 55 steady-state Kirchhoff; 56 charges from unit; 56b weak-decay charges; 57 neutral atoms; 58 area law; 59 strong subadditivity; 60 boost composition; 61 unitarity; 62 Pauli; 63 Bell no-signaling; 64 CHSH 2√2 reached; 65 sterile neutrino; 66 model entanglement |
+| `ReviewFixes` | 54 speed reached; 55 steady-state Kirchhoff; 56 charges from unit; 56b weak-decay charges; 57 neutral atoms; 58 area law; 59 strong subadditivity; 60 boost composition; 61 unitarity; 62 Pauli; 63 Bell no-signaling; 64 CHSH 2√2 reached; 65 a right-handed neutrino, if added, has Y = 0 (conditional); 66 model entanglement |
 | `StrongDerivations` | only invariant speed; N-body momentum; resistor bounds; allowed decays; μ → eγ forbidden; QED charge conservation; steady iff; Hubble's law forced; Markov probability; Planck below classical; Millikan; Bohr from de Broglie; Dirac mass gap; W mass from Higgs; 67 gravity weak; 68 Earth as a black hole; 69 time dilation; 70 Hubble age |
 | `Gravity` | 71 Newton from entropic gravity; 72 weakness via Planck mass; 73 SUPERSEDED (circular); 74 up-quark charge; 75, 76 continuum limit |
 | `Colors` | 85 charges for any N; five colors consistent (superseded claim that consistency alone fixes N); 86 five-color hydrogen is neutral; 87 Witten anomaly makes N odd; 88 asymptotic freedom makes N ≥ 2; 89 N = 3 smallest; 90, 91 CP violation needs 3 generations; 92 at most 8; 93 3 is smallest |
 | `Axioms` | 94 monogamy from capacity; 95 capacity iff monogamy; 95b monogamy with shared entanglement; 96 to 98 local transfers are antisymmetric, local and within budget; 99 rule 6 follows |
 | `Time` | 100 spacelike events commute; 101 causally connected events do not |
 | `Clock` | 112 evolution from a timeless state; 113 whole history from one reading; 114 a timeless universe exists for any law |
-| `GapFixes` | R1 continuum limit for every differentiable function; R2 boosts preserve volume; R3 12 force carriers from the cell algebra; R4 Hawking temperature; R5 entropy step equals the Unruh effect |
-| `Closures` | C2 random sprinkling is exactly Lorentz invariant; C3 cell-algebra symmetries are U(1) × Sp(1) × U(3); C5 equipartition from the first law |
+| `GapFixes` | R1 continuum limit for every differentiable function; R2 boosts preserve volume; R3 12 force carriers from the cell algebra; R4 SUPERSEDED (one unit per Planck area); R4b Hawking temperature with one bit per 4 ln 2 Planck areas (H); R5 the assumed entropy step is consistent with the Unruh effect |
+| `Closures` | C2 Poisson sprinkling counts are Lorentz invariant in 1+1D; C3 (given A4) cell-algebra symmetries are U(1) × Sp(1) × U(3); C5 equipartition from the first law |
 | `Closures2` | C6 equipartition and Newton's law on every screen; C7 unit quaternions ≅ SU(2) |
 | `Bold` | P8 SUPERSEDED (area, not bits); P9 primordial black holes exploding now; P10 memory limit of a 1 m sphere; P11 computing limit; P12 dark energy tracks expansion; P13 bits in the observable universe |
-| `New` | one-nat comb SUPERSEDED (21 Hz); N1 one-bit comb, 14 to 16 Hz; g = 2 against g = 3; N2 lightest black hole 0.235 Planck masses; N3 mass ladder; N4 fourth line nearest the thermal peak, against every other line; Page point at 29.3% of the mass and 64.6% of the lifetime |
+| `New` | one-nat comb SUPERSEDED (21 Hz); N1 one-bit comb, 14 to 16 Hz; g = 2 against g = 3; N2 lightest black hole 0.235 Planck masses, also from P8 directly; N3 mass ladder; N4 fourth line nearest the thermal peak, against every other line; Page point at 29.3% of the mass and 64.6% of the lifetime |
 | `Higgs` | 81 charges from Higgs masses and a neutral vacuum; 82 the solution exists; free scale without a neutral vacuum (superseded); 83 electron charge; 84 proton and electron exactly opposite |
 | `Model` | a concrete universe satisfying rules 1 to 6 |
 | `Coupling` | 77 Newton's third law from rule 6; 78 no signaling from causality; 79 locality on rings of every size; 80 conserved circulating flux on rings of every size |
@@ -158,11 +164,20 @@ The gap sizes are measured properties of the molecules, not predictions.
 | The predictions were made by others first | They are now listed as reproduced results; only N1 to N4 are presented as new |
 | Rules 3 and 8 pick the smallest consistent number | Open: minimality is a principle, not a proof |
 | Gravity and black holes use standard thermodynamics and QFT | Open: these are labeled Rules + physics, not Rules |
+| The cell algebra ℂ ⊕ ℍ ⊕ M₃(ℂ) was used as if derived | Now stated as axiom A4; gauge results relabeled Rules + A4 |
+| R5 was described as deriving the entropy step | Reworded: the step is a hypothesis consistent with Unruh |
+| R4 used one unit per Planck area, N1 and N2 one bit per 4 ln 2 | R4 superseded by R4b; H stated explicitly |
+| "Sterile neutrino is dark matter" | Removed: 65 and 104 are conditional, dark matter is Open |
+| C2 covers only 1+1D Poisson counts | Stated. Also: A1 has no external clock, yet the cell update is phrased per global step; how a global step clock fits a timeless state is not formalized |
+| 107d needs a bounded injective clock | Stated as an assumption beyond A2; the moment is minimal, not unique |
+| N4 "brightest" | Reworded to nearest the Wien peak; brightness is not proved |
+| Comb non-detection as a falsifier | Conditional on Γ < Δf; the line width is not computed |
 
 Lean proves the reasoning is valid. Whether the rules describe our universe is for experiment to decide.
 
 ## Revisions
 
+- v13 to v14: cell algebra made explicit as axiom A4 and gauge results relabeled Rules + A4; entropic step stated as a hypothesis; one bit density chosen (H: one bit per 4 ln 2 Planck areas), R4 superseded by R4b; N1 to N4 inputs listed and "forces g = 2" replaced by "gives g = 2 given H"; neutrinos Majorana, tests 65 and 104 conditional, dark matter Open; C2 limited to 1+1D Poisson counts; 107d assumptions stated; rules 2 and 5 relabeled; N4 is nearest the Wien peak; falsifiers for the comb and Λ made precise; Λ accuracy stated as a factor of 1000; Moore's limit linked to the chip bound; N2 proved from P8; theorem count script added.
 - v12 to v13: the first moment follows from clock capacity alone; P8 and P14 corrected from nats to bits; predictions split into reproduced results and four new ones; Bernoulli, atomic weights, Avogadro and Moore's limit added.
 - v11 to v12: equipartition holds on every holographic screen, and the unit quaternions are proved isomorphic to SU(2).
 - v10 to v11: sprinkling invariance proved for all count statistics, the cell-algebra symmetry group identified, and equipartition derived from the first law, so entropic gravity is no longer a separate hypothesis.

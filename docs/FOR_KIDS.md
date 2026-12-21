@@ -19,11 +19,12 @@ It even checks 1 + 1 = 2. For Lean that takes one step, because it builds number
 
 ## The idea
 
-Imagine the universe is made of boxes far too small to see. They are scattered around like grains of sand, not lined up in rows. We start with three rules:
+Imagine the universe is made of boxes far too small to see. They are scattered around like grains of sand, not lined up in rows. We start with three rules, plus one guess about what is inside each box:
 
 1. **A box is only affected by the boxes next to it.** News has to hop from box to box, which is why nothing travels faster than light.
 2. **Each box holds one bit**, the smallest piece of information there is: a yes or a no.
 3. **Nature uses the simplest set of particles whose math doesn't break.**
+4. **The guess:** each box has a particular inner pattern (mathematicians write it ℂ ⊕ ℍ ⊕ M₃(ℂ)). We did not prove this; we assume it, and the three kinds of non-gravity forces come from it.
 
 Lean showed that these follow:
 
@@ -58,7 +59,7 @@ Gravity is very weak. A fridge magnet holds up a paper clip against the pull of 
 
 ## Black holes
 
-Pack enough stuff into a small space and the jar of bits is completely full: that is a black hole. The whole Earth squeezed that tightly would be about 9 millimetres across. Near a black hole, clocks run slow. When two black holes merge, their surface can only grow. Black holes also glow faintly. Lean worked out how warm they are by counting the bits on their surface, and got the same answer Stephen Hawking found.
+Pack enough stuff into a small space and the jar of bits is completely full: that is a black hole. The whole Earth squeezed that tightly would be about 9 millimetres across. Near a black hole, clocks run slow. When two black holes merge, their surface can only grow. Black holes also glow faintly. Lean worked out how warm they are by counting the bits on their surface, assuming each surface box is completely full, and got the same answer Stephen Hawking found.
 
 ## The Big Bang and the first moment
 
@@ -76,16 +77,16 @@ Was there a first moment? A moment is one reading of the universe's clock, and t
 
 - Why each particle weighs exactly what it does.
 - Why the number 137 has the value it has.
-- What dark matter is. Our rules do force one particle with no charge at all, so it ignores light. It is a suspect.
+- What dark matter is. Our rules don't explain it. (The idea that a chargeless neutrino is dark matter is not part of our theory, and telescope data already rule out most versions of it.)
 - Einstein's full equations for gravity. We have the part that describes how the whole universe expands.
 
 ## Guesses that could prove us wrong
 
 - Light travels at the same speed whatever its energy. Our first guess said very energetic light is slightly slower. Telescopes showed it isn't, and Lean showed boxes in neat rows would break Einstein's rules. That is why the boxes are scattered like sand.
-- Dark energy, which makes the universe grow faster, comes from the boxes being scattered at random. We got close to its size, and we predict it changes very slowly.
+- Dark energy, which makes the universe grow faster, comes from the boxes being scattered at random. We got its size right to within a factor of 1000, and we predict it changes very slowly.
 - Neutrinos are their own mirror twins.
 - Protons never fall apart.
-- When two black holes crash, they ring like a bell, but with evenly spaced notes, like the teeth of a comb, about 15 per second apart for the ones our detectors hear.
+- When two black holes crash, they ring like a bell, but with evenly spaced notes, like the teeth of a comb, about 15 per second apart for the ones our detectors hear. If the notes are too blurry, we would not see the comb even if it is there.
 - Tiny black holes, as heavy as a mountain, may have formed in the Big Bang and should be exploding now.
 - A ball 1 metre wide can never remember more than about 10⁷⁰ bits.
 

@@ -75,10 +75,12 @@ theorem page_time_fraction :
   rw [e]
   constructor <;> linarith
 
-/-- P14 (corrected): A2 makes each cell a qubit, so the horizon changes one bit
+/-- P14 (corrected), N1 (Rules + physics). Inputs: Bekenstein-Mukhanov area
+    quantization, H (each horizon cell holds one full bit), the Hawking
+    spectrum, and ω = ΔM/ħ. Given H, the horizon changes one bit
     at a time, ΔS = k_B ln 2, i.e. ΔA = 4 ln 2 · Għ/c³. The energy of one step is
     ln 2 · ħc³/(8πGM) = ln 2 · kT_Hawking. This is Bekenstein–Mukhanov area
-    quantization with the degeneracy fixed to g = 2. -/
+    quantization with the degeneracy g = 2 given H. -/
 theorem one_bit_energy_ln2 (G c M ħ : ℝ) (hG : G ≠ 0) (hc : c ≠ 0) (hM : M ≠ 0) :
     c ^ 2 * (4 * log 2 * G * ħ / c ^ 3) / (32 * π * G ^ 2 * M / c ^ 4) =
       log 2 * (ħ * c ^ 3 / (8 * π * G * M)) := by
@@ -103,8 +105,8 @@ theorem comb_ln2_band :
 
 /-- What only this theory fixes: Bekenstein–Mukhanov leave the degeneracy g
     free (spacing ln g · kT/ħ). Hod and loop-gravity proposals use g = 3. A2
-    forces g = 2, so the two predictions differ by log 3 / log 2 ≈ 1.58, about
-    15 Hz versus 23 Hz for a 60-solar-mass remnant. -/
+    gives g = 2 given H (each horizon cell holds one full bit), so the two predictions differ by log 3 / log 2 ≈ 1.58, about
+    15 Hz versus 23 to 24 Hz for a 60-solar-mass remnant. -/
 theorem bits_vs_trits : log 2 < log 3 ∧ (3 : ℝ) / 2 < log 3 / log 2 := by
   have h2 : 0 < log 2 := log_pos (by norm_num)
   refine ⟨log_lt_log (by norm_num) (by norm_num), ?_⟩
@@ -135,7 +137,8 @@ theorem last_bit_ln2 (G ħ c M : ℝ) (hG : 0 < G) (hħ : 0 < ħ) (hc : 0 < c)
   rw [div_le_iff₀ (by positivity)]
   linarith
 
-/-- N1, the lightest black hole: √(ln 2/(4π)) of the Planck mass, between
+/-- N2 (Rules + physics; inputs: Bekenstein-Mukhanov area quantization, H),
+    numeric check: the lightest black hole is √(ln 2/(4π)) of the Planck mass, between
     0.234 and 0.236 (about 5 micrograms). The old P8 said 0.141. -/
 theorem lightest_black_hole :
     (234 / 1000 : ℝ) ^ 2 < log 2 / (4 * π) ∧ log 2 / (4 * π) < (236 / 1000 : ℝ) ^ 2 := by
@@ -154,10 +157,11 @@ theorem mass_ladder (M₁ M : ℝ) (n : ℕ) (h₁ : 0 < M₁) (hM : 0 ≤ M) (h
     M = sqrt n * M₁ := by
   rw [← sqrt_sq hM, h, sqrt_mul (Nat.cast_nonneg n), sqrt_sq h₁.le]
 
-/-- N4, the brightest line: lines sit at ħω = n · ln 2 · kT. A thermal
-    (Hawking) spectrum peaks near ħω ≈ 2.821 kT, and line n = 4 (2.77 kT) is
-    closer to that peak than every other line. Nearest-to-peak is used as the
-    measure of brightness, and greybody factors are ignored. -/
+/-- N4, the line nearest the 2.821 kT Wien peak: lines sit at
+    ħω = n · ln 2 · kT, and line n = 4 (2.77 kT) is closer to the thermal
+    peak than every other line. This does not prove line 4 is the brightest:
+    line strengths and greybody factors are not computed. Inputs: H, the
+    Hawking spectrum, ω = ΔM/ħ. -/
 theorem fourth_line_brightest (n : ℕ) (hn : n ≠ 4) :
     |4 * log 2 - 2821 / 1000| < |(n : ℝ) * log 2 - 2821 / 1000| := by
   have l1 := log_two_gt_d9
@@ -168,5 +172,15 @@ theorem fourth_line_brightest (n : ℕ) (hn : n ≠ 4) :
     rw [abs_of_neg (by nlinarith)]; nlinarith
   · have : (5 : ℝ) ≤ n := by exact_mod_cast h
     rw [abs_of_pos (by nlinarith)]; nlinarith
+
+/-- N2 from P8: in Planck units (G = ħ = c = 1), a black hole holding at
+    least one bit has mass above 0.234 Planck masses. Uses `last_bit_ln2` and
+    the numeric bound in `lightest_black_hole`. -/
+theorem lightest_black_hole_from_last_bit (M : ℝ)
+    (hN : 1 ≤ 4 * π * 1 * M ^ 2 / (1 * 1 * log 2)) : (234 / 1000 : ℝ) ^ 2 < M ^ 2 := by
+  have h := last_bit_ln2 1 1 1 M one_pos one_pos one_pos hN
+  have h2 := lightest_black_hole.1
+  have : log 2 * 1 * 1 / (4 * π * 1) = log 2 / (4 * π) := by ring
+  linarith
 
 end EmergentPhysics.New

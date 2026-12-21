@@ -35,11 +35,15 @@ theorem electric_coupling (g g' e : ℝ) (h : g ^ 2 + g' ^ 2 ≠ 0)
     e ^ 2 * (g ^ 2 + g' ^ 2) = g ^ 2 * g' ^ 2 := by
   rw [he]; field_simp
 
-/-! ## Dark matter: the sterile neutrino -/
+/-! ## A right-handed neutrino, if added (dark matter stays open) -/
 
-/-- Test 104 (GREEN): rule 3 forces the right-handed neutrino to have zero
-    hypercharge, so its electric charge Q = T₃ + Y is zero. It is a color
-    singlet and a weak singlet too, so it feels no gauge force: it is dark. -/
+/-- Test 104 (GREEN, conditional): IF a right-handed neutrino is added to a
+    generation, rule 3 forces it to have zero hypercharge, so Q = T₃ + Y = 0
+    and it feels no gauge force. Minimality (A3) adds none, so neutrino masses
+    come from the Weinberg operator and neutrinos are Majorana, testable by
+    neutrinoless double-beta decay. This is not a dark-matter explanation:
+    sterile keV dark matter is strongly constrained by X-ray and Lyman-alpha
+    data, and dark matter is Open. -/
 theorem sterile_is_dark (y : ℤ) (h : 6 * 1 + 3 * (-4) + 3 * 2 + 2 * (-3) + 6 + y = 0) :
     y = 0 ∧ (0 : ℚ) + (y : ℚ) / 6 = 0 := by
   have : y = 0 := by omega
@@ -118,7 +122,10 @@ theorem first_moment {α : Type*} (recs : α → ℕ) (moments : Set α) (h : mo
     in a finite region of at most N qubits, so it has at most 2^N such states,
     and there are at most 2^N moments. The causal order (A1) is a partial order,
     so this finite set of moments has a first one: a moment with nothing
-    earlier. No assumption about which way time points is needed. -/
+    earlier. No assumption about which way time points is needed. Caveat:
+    that the clock is bounded and injective (distinct moments, distinct
+    readings) is an assumption beyond A2, and the result gives a minimal
+    moment, not a unique one. -/
 theorem first_moment_from_capacity {α : Type*} [PartialOrder α] (N : ℕ)
     (clock : α → Fin (2 ^ N)) (distinct : Function.Injective clock) (h : Nonempty α) :
     ∃ m : α, ∀ x : α, ¬ x < m := by

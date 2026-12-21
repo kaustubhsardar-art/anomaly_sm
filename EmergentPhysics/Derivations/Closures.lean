@@ -34,8 +34,10 @@ theorem boost_preserves_volume (v γ : ℝ) (h : γ ^ 2 * (1 - v ^ 2) = 1)
 /-- Poisson probability of exactly n cells in a region of volume V. -/
 noncomputable def poisson (n : ℕ) (V : ℝ) : ℝ := V ^ n * exp (-V) / n.factorial
 
-/-- Gap 2 closed: for any finite list of regions and any cell counts, the
-    probability of seeing those counts is the same in every frame. -/
+/-- Gap 2 closed in 1+1 dimensions: for any finite list of regions and any
+    cell counts, the Poisson probability of seeing those counts is the same in
+    every frame. Only Poisson count statistics in 1+1D are covered; 3+1D and
+    other observables are not formalized. -/
 theorem sprinkling_lorentz_invariant (v γ : ℝ) (h : γ ^ 2 * (1 - v ^ 2) = 1)
     {k : ℕ} (regions : Fin k → Set (Fin 2 → ℝ)) (counts : Fin k → ℕ) :
     ∏ i, poisson (counts i) (volume (boost v γ ⁻¹' regions i)).toReal =
@@ -51,7 +53,7 @@ theorem unitary_prod_iff {A B : Type*} [Monoid A] [StarMul A] [Monoid B] [StarMu
     Prod.snd_star, Prod.fst_one, Prod.snd_one]
   tauto
 
-/-- Gap 3 closed: the symmetries of the cell algebra ℂ ⊕ ℍ ⊕ M₃(ℂ) are exactly
+/-- Gap 3, given A4 (the cell algebra is assumed, not derived): the symmetries of the cell algebra ℂ ⊕ ℍ ⊕ M₃(ℂ) are exactly
     triples (phase, unit quaternion, 3 × 3 unitary matrix), i.e.
     U(1) × Sp(1) × U(3), where Sp(1) is the group of unit quaternions. -/
 theorem cell_symmetries (x : ℂ × (Quaternion ℝ × Matrix (Fin 3) (Fin 3) ℂ)) :

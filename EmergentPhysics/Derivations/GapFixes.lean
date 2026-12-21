@@ -27,13 +27,16 @@ theorem boost_preserves_volume (v γ : ℝ) (h : γ ^ 2 * (1 - v ^ 2) = 1) :
     γ * γ - (-γ * v) * (-γ * v) = 1 := by
   linear_combination h
 
-/-- Round 3 (gauge forces from the cell algebra): the unitary symmetries of
+/-- Round 3 (gauge forces from the cell algebra, assumed as A4): the unitary symmetries of
     ℂ ⊕ ℍ ⊕ M₃(ℂ) have 1 + 3 + 9 generators; unimodularity removes 1. That
     leaves 12 force carriers, exactly the 8 gluons, W⁺, W⁻, Z and the photon. -/
 theorem force_carriers_count : (1 + 3 + 3 ^ 2) - 1 = 8 + 3 + 1 := by norm_num
 
-/-- Round 4 (black holes): Hawking's temperature from the theory. A black hole
-    of mass M has horizon r = 2GM/c², whose surface holds
+/-- SUPERSEDED (v14). Round 4 (black holes): this counts one unit per Planck
+    area, N = 4πr²c³/(Għ), which contradicts N1 and N2 (one bit per 4 ln 2
+    Planck areas). The algebra is right but the bit density is not the one the
+    theory uses. Replaced by `hawking_temperature_bits`. Original text: a black
+    hole of mass M has horizon r = 2GM/c², whose surface holds
     N = 4πr²c³/(Għ) bits (A2). Sharing its energy Mc² by equipartition
     (Mc² = ½NkT) gives T = ħc³/(8πGMk), Hawking's formula. -/
 theorem hawking_temperature (G M c ħ k : ℝ) (hG : G ≠ 0) (hM : M ≠ 0) (hc : c ≠ 0)
@@ -47,10 +50,29 @@ theorem hawking_temperature (G M c ħ k : ℝ) (hG : G ≠ 0) (hM : M ≠ 0) (hc
   field_simp
   ring
 
-/-- Round 5 (hypothesis H is not arbitrary): H's entropy step
-    ΔS/Δx = 2πkmc/ħ, combined with Newton's F = ma, forces the temperature
-    seen by an accelerated observer to be T = ħa/(2πck): the Unruh effect, a
-    theorem of quantum field theory. So H's step is fixed by known physics. -/
+/-- R4b (Rules + physics, replaces R4). Assumption H: each horizon cell holds
+    one full bit (A2 saturated) and a bit takes 4 ln 2 Planck areas, so
+    N = A c³/(4 ln 2 · Għ) and S = k ln 2 · N = kA c³/(4Għ), the
+    Bekenstein-Hawking entropy. S is proportional to M², so dS/dM = 2S/M, and
+    the first law c² dM = T dS gives T = c²/(dS/dM) = ħc³/(8πGMk). -/
+theorem hawking_temperature_bits (G M c ħ k : ℝ) (hG : G ≠ 0) (hM : M ≠ 0) (hc : c ≠ 0)
+    (hħ : ħ ≠ 0) (hk : k ≠ 0) :
+    let r := 2 * G * M / c ^ 2
+    let N := 4 * π * r ^ 2 * c ^ 3 / (4 * log 2 * G * ħ)
+    let S := k * log 2 * N
+    c ^ 2 / (2 * S / M) = ħ * c ^ 3 / (8 * π * G * M * k) := by
+  intro r N S
+  have hπ : π ≠ 0 := pi_ne_zero
+  have hl : log 2 ≠ 0 := (log_pos (by norm_num)).ne'
+  simp only [S, N, r]
+  field_simp
+  ring
+
+/-- Round 5 (consistent with entropic gravity): Verlinde's entropy step
+    ΔS/Δx = 2πkmc/ħ is a stated hypothesis here, not derived. Taking it as
+    given, Newton's F = ma forces the temperature seen by an accelerated
+    observer to be T = ħa/(2πck), the Unruh effect. So the step is consistent
+    with known physics; it is not fixed by the axioms. -/
 theorem unruh_from_entropy_step (m a T k c ħ : ℝ) (hm : m ≠ 0) (hk : k ≠ 0)
     (hc : c ≠ 0) (hħ : ħ ≠ 0) (hF : m * a = T * (2 * π * k * m * c / ħ)) :
     T = ħ * a / (2 * π * c * k) := by

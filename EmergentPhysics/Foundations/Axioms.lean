@@ -14,6 +14,9 @@ A2 Finite capacity: each cell is a qubit, so it holds at most one bit of
    entanglement.
 A3 Consistency and minimality: an anomaly-free gauge theory, masses from one
    Higgs, a neutral vacuum, and the smallest consistent content.
+A4 Cell algebra (assumed, v14): each cell's internal algebra is
+   ℂ ⊕ ℍ ⊕ M₃(ℂ). The gauge group U(1) × SU(2) × U(3) and the force-carrier
+   count (C3, C7, R3) follow from A1 to A3 plus A4, not from A1 to A3 alone.
 
 This file derives old rule 5 (monogamy) from A2 and old rule 6 (flux) from A1.
 Old rule 2 (bridges cannot signal) follows from A1 in `Coupling.bob_cannot_signal`.
@@ -47,7 +50,7 @@ theorem monogamy_from_capacity (bridges : Finset (α × α))
   · exact Or.inr ⟨h, fun h2 => hne (h2.trans h.symm)⟩
 
 /-- Test 95 (GREEN): monogamy and A2 are equivalent, so rule 5 adds nothing
-    beyond A2. -/
+    beyond A2: rule 5 is a reformulation of A2, not a separate result. -/
 theorem capacity_iff_monogamy (bridges : Finset (α × α))
     (hno : ∀ e ∈ bridges, e.1 ≠ e.2) :
     (∀ c, S bridges {c} ≤ 1) ↔ Monogamous bridges :=

@@ -19,7 +19,8 @@ namespace EmergentPhysics.Everyday
 
 open Real
 
-/-- Bernoulli's principle. Along a streamline of a steady, frictionless flow,
+/-- Bernoulli's principle, derived from Euler's equation (taken as a
+    hypothesis). Along a streamline of a steady, frictionless flow,
     Newton's second law for a small parcel of fluid (Euler's equation) is
     ρ v v' = −p' − ρ g h'. Then ½ρv² + p + ρgh is the same at every point. -/
 theorem bernoulli (ρ g : ℝ) (v p h v' p' h' : ℝ → ℝ)
@@ -73,12 +74,20 @@ theorem chip_bit_limit : (1 : ℝ) / 10 ^ 4 / (4 * log 2 * (2612 / 10 ^ 73)) < 1
   rw [div_lt_iff₀ hpos]
   nlinarith
 
-/-- Moore's law must end. A chip today has about 10¹¹ transistors. Doubling
-    200 more times would need more than 10⁶⁶ bits on 1 cm², past the A2 limit.
-    At one doubling every two years, the trend has at most about 400 years left,
-    and in practice far less, since atoms are 10²⁵ times wider than ℓ_P. -/
+/-- Arithmetic only: 10⁶⁶ < 10¹¹ · 2²⁰⁰. With `chip_bit_limit` this says
+    200 more doublings of today's 10¹¹ transistors would pass the A2 limit for
+    1 cm² (see `moore_exceeds_chip_limit`), assuming one bit per transistor.
+    It bounds the trend; it does not predict when it stops. -/
 theorem moore_must_end : (10 : ℕ) ^ 66 < 10 ^ 11 * 2 ^ 200 := by
   norm_num
+
+/-- Moore's limit from `chip_bit_limit`: the A2 bit limit for 1 cm² is below
+    10¹¹ · 2²⁰⁰, so that many transistors (one bit each) cannot fit. -/
+theorem moore_exceeds_chip_limit :
+    (1 : ℝ) / 10 ^ 4 / (4 * log 2 * (2612 / 10 ^ 73)) < 10 ^ 11 * 2 ^ 200 := by
+  have h : ((10 : ℕ) ^ 66 : ℝ) < ((10 ^ 11 * 2 ^ 200 : ℕ) : ℝ) := by exact_mod_cast moore_must_end
+  push_cast at h
+  linarith [chip_bit_limit]
 
 /-! ## Atomic weights from the nuclear mass formula
 

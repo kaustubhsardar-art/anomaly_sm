@@ -103,7 +103,9 @@ theorem lambda_from_fluctuations :
 /-- If vacuum energy were exactly constant, then: constant vacuum energy (ρ̇ = 0) in an expanding
     universe (H ≠ 0) forces pressure p = −ρ: equation of state w = −1 exactly.
     With fluctuating Λ (current P2) w drifts around −1 instead; DESI, Euclid
-    and Rubin can tell the two apart. -/
+    and Rubin can tell the two apart. A bound |w + 1| < 0.05 is consistent
+    with the theory; DESI-style w0wa evidence for drift at more than 5σ
+    against the fluctuation size would rule it out. -/
 theorem dark_energy_w (H ρ p : ℝ) (hH : H ≠ 0) (hcont : 0 = -3 * H * (ρ + p)) :
     p = -ρ := by
   have : H * (ρ + p) = 0 := by linarith
