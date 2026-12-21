@@ -5,11 +5,11 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-162-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-170-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
-Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **162 machine-checked theorems and zero gaps**:
+Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **170 machine-checked theorems and zero gaps**:
 
 - **Time, space and the speed of light**, which aren't put in. Time emerges from a universe that, as a whole, never changes.
 - **Wormholes = entanglement (ER = EPR)**, and a proof that you still can't use them to send messages.
@@ -37,6 +37,19 @@ flowchart LR
 3. **Consistency.** The quantum theory on the cells must not contradict itself, and nature uses the smallest content that works.
 
 Plus one clearly labeled hypothesis for gravity. Everything else is a theorem.
+
+## It makes predictions that could prove it wrong
+
+A theory that only explains the past can't lose. This one sticks its neck out, with a Lean derivation for each prediction:
+
+- **Dark energy is exactly constant (w = −1).** Current DESI data hint otherwise, so this is live risk.
+- **Neutrinos are their own antiparticles**, so neutrinoless double-beta decay must be found.
+- **Protons don't decay through new forces**, so Hyper-Kamiokande should see nothing.
+- **No charged Higgs bosons** at the LHC.
+- **High-energy light is very slightly slower**, by a quadratic amount set by the size of the cells.
+- Already confirmed: no fourth generation of matter (LEP), and gravity is no faster than light (GW170817).
+
+Details, experiments and kill conditions: [docs/PREDICTIONS.md](docs/PREDICTIONS.md).
 
 ## Two things in one repo
 
@@ -78,6 +91,7 @@ If it prints `Build completed successfully`, your computer has just re-checked e
 | | |
 |---|---|
 | [docs/FOR_KIDS.md](docs/FOR_KIDS.md) | The whole theory as a story a 10-year-old can follow |
+| [docs/PREDICTIONS.md](docs/PREDICTIONS.md) | Testable predictions and what would refute the theory |
 | [docs/EXTERNAL_CLAIMS.md](docs/EXTERNAL_CLAIMS.md) | Other theory-of-everything claims, checked in Lean |
 | [docs/THEORY.md](docs/THEORY.md) | Axioms, the coverage map of all physics, every test, the skeptic review |
 | [EmergentPhysics/](EmergentPhysics) | The Lean proofs |
@@ -89,6 +103,7 @@ EmergentPhysics/
   Foundations/     the axioms and what emerges: space, time, causality, entropy, conservation
   ParticlePhysics/ anomalies, Higgs, charges, colors, generations
   Derivations/     gravity, review fixes, open problems with mechanisms
+  Predictions/     testable predictions
   KnownPhysics/    relativity, Newton, waves, Nobel Prize results, OLED screens
   ExternalClaims/  Lean checks of other published theory-of-everything claims
 ```

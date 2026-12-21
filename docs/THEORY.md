@@ -39,6 +39,10 @@ What each derived rule still needs is stated in its theorem: rule 5 assumes no b
 
 `Model.v4_consistent` and test 66 build a concrete universe that satisfies the old rules 1–6 at once, so A1 and A2 are consistent. Tests 79–80 show locality and conservation hold on rings of every size.
 
+## Predictions
+
+Testable predictions, their experiments and their kill conditions are in [PREDICTIONS.md](PREDICTIONS.md).
+
 ## Coverage map: how each area of physics fits
 
 **Derived** = proved from the rules in Lean. **Mechanism** = a rule explains it and the key relation is proved, but not the full derivation. **Open** = not yet explained.

@@ -99,6 +99,17 @@ An OLED TV has millions of tiny dots. In each dot, an electron (a tiny minus cha
 - **Einstein's gravity:** we got the version that explains how the whole universe expands, but not yet his complete equations.
 - **The beginning:** if the past isn't endless, there must be a first moment. Why the past isn't endless is still a mystery.
 
+## Guesses that could prove us wrong
+
+A good scientist doesn't just explain. They make guesses that could turn out wrong. Ours:
+
+- The mysterious "dark energy" that makes the universe grow faster never changes. Some new telescope data hint that it might, so we could be wrong!
+- Ghostly particles called neutrinos are their own mirror twins.
+- Protons, the cores of atoms, never fall apart.
+- Super-fast light rays are a tiny, tiny bit slower when they carry more energy.
+
+Two of our guesses have already passed: there are only 3 families of particles, and gravity travels at exactly the speed of light.
+
 ## The most important lesson
 
 The robot can tell us our steps are **correct**. It can't tell us our starting rules are **real**. Only experiments can do that. So this isn't the final answer. It's a careful, honest way to build one, one checked step at a time.
