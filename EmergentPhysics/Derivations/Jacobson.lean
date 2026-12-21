@@ -139,6 +139,22 @@ theorem bogoliubov_ratio (w : ℝ) :
     Real.exp (-(Real.pi * w)) ^ 2 = Real.exp (-(2 * Real.pi * w)) := by
   rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
 
+/-- Test 123j (GREEN): an observer with constant acceleration a follows
+    t = sinh(aτ)/a, x = cosh(aτ)/a. Along it the null coordinate is
+    U = t − x = −e^(−aτ)/a, so proper time is τ = −log(−aU)/a. -/
+theorem rindler_null (a τ : ℝ) (ha : a ≠ 0) :
+    sinh (a * τ) / a - cosh (a * τ) / a = -(exp (-(a * τ)) / a) := by
+  rw [sinh_eq, cosh_eq]; field_simp; ring
+
+/-- Test 123k (GREEN): a mode of frequency Ω in the observer's proper time,
+    e^(−iΩτ) = e^(i(Ω/a) log(−aU)), is (−aU)^(i w) with w = Ω/a. This is the mode
+    form λ^(iw) that 123e continued across the horizon, now derived from the
+    observer's path. So the Unruh temperature has no cited step left. -/
+theorem mode_form (w x : ℝ) (hx : 0 < x) :
+    Complex.exp (Complex.I * w * Real.log x) = (x : ℂ) ^ (Complex.I * w) := by
+  rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast hx.ne'), ← Complex.ofReal_log hx.le]
+  ring_nf
+
 end Continuation
 
 section Raychaudhuri

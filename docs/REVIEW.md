@@ -66,3 +66,19 @@ Lean checks that each conclusion follows from its stated hypotheses. It does not
 ## v31
 
 - Closed: the linearized Raychaudhuri equation, derived from geodesic deviation by matrix algebra (123g, 123h), plus the full form with shear and rotation (123i). Curvature enters only through the deviation equation ξ'' = −Rξ, which is how curvature is measured. Gravity's chain from the cells to Einstein's equations now has no cited step except that definition and the mode form λ^(iw).
+
+## v32
+
+- Closed: the Unruh mode form, from the accelerated observer's path (123j, 123k). The Unruh temperature now has no cited step.
+
+What remains cited or open, and why it stays that way here:
+
+| Item | Why it cannot be closed in this project |
+|---|---|
+| Page's greybody numbers (N1d) | Solving wave scattering off a black hole numerically; Lean has no verified ODE solver for it |
+| Cartan's classification | Thousands of lines of Lie theory; a community Mathlib project |
+| Sorkin's order-one coefficient for Λ | No known argument fixes it, in this theory or in causal set theory |
+| A 15-state minimum over every gauge group | Needs the classification plus all representations; open research |
+| Masses and couplings | No mechanism in the rules fixes them; open in every approach |
+| How primordial black holes formed (D4) | The rules give no early-universe spectrum |
+| Continuum limit of the cell gauge fields | Needs renormalization theory; open in lattice gauge theory too |
