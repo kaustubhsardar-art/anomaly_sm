@@ -16,7 +16,11 @@ namespace EmergentPhysics.Bold
 
 open Real
 
-/-- P8 (black holes end in one quantum): a horizon holds N = 16πGM²/(ħc)
+/-- SUPERSEDED by `New.last_bit_ln2` (kept as a regression test). This used
+    N = 16πGM²/(ħc), which is the horizon area in Planck units, not its bit
+    count; the bit count is 4πGM²/(ħc ln 2).
+
+    P8 (old): a horizon holds N = 16πGM²/(ħc)
     bits, and by A2 bits come whole, so a black hole needs N ≥ 1. Its mass
     can never drop below √(ħc/(16πG)), about a seventh of the Planck mass:
     the last bit leaves as a single quantum, not as a smooth fade. -/

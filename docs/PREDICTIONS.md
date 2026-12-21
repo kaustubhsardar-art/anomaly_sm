@@ -1,86 +1,60 @@
-# Predictions you can test
+# Predictions
 
-A theory that only explains what we already know can't lose. These predictions follow from the three axioms, each with a Lean derivation in [`EmergentPhysics/Predictions/`](../EmergentPhysics/Predictions/Predictions.lean), and each names an experiment that could prove the theory **wrong**.
+This page has two parts. The first lists results the theory reproduces: they follow from its rules, but other theories predicted them first, so they are tests the theory must pass rather than new predictions. The second lists new predictions: numbers the theory fixes where existing theories leave a free choice or choose differently.
 
-| # | Prediction | Follows from | Experiment that could refute it | Status (Dec 2026) |
+Lean checks are in [`EmergentPhysics/Predictions/`](../EmergentPhysics/Predictions/).
+
+## New predictions
+
+All four come from one fact. Each horizon cell is a qubit (A2), so a black hole's entropy is a whole number of bits, S = n ln 2. Bekenstein and Mukhanov (1995) proposed that horizon area comes in steps, with a degeneracy g they left free. Hod and some loop-gravity work use g = 3. This theory forces g = 2.
+
+| # | Prediction | Lean | Rival value | Test |
 |---|---|---|---|---|
-| P1 | Light speed does **not** depend on energy, at any energy | A1 with randomly sprinkled cells: no preferred frame, so exact Lorentz symmetry | Gamma-ray burst timing (Fermi, LHAASO, CTA): any confirmed energy-dependent delay refutes the theory | Consistent: no delay seen; LHAASO's GRB 221009A pushes linear effects beyond 10× the Planck energy |
-| P2 | Dark energy is set by cell-count fluctuations: Λ ~ 1/√V ≈ 10⁻¹²⁰ in Planck units, and it slowly fluctuates instead of being exactly constant | Random sprinkling: N cells fluctuate by √N (Sorkin's "everpresent Λ") | DESI, Euclid and Rubin measuring w(z); a precise w = −1 with no drift at all would count against it | Matches the measured 2.9 × 10⁻¹²² within a factor of 1000 (naive QFT is off by 10¹²⁰); the DESI hints of a drifting w fit this picture |
-| P3 | Neutrinos are their own antiparticles, so neutrinoless double-beta decay happens | A3 minimality: no right-handed neutrino, so mass comes from the Weinberg term, which violates lepton number by 2 | LEGEND-1000, nEXO, KamLAND-Zen | Pending: not yet seen; a definitive null at the inverted-hierarchy scale and beyond would be strong evidence against |
-| P4 | Protons do not decay through new gauge bosons | A3 minimality: no grand-unification bosons, and every allowed mass term conserves baryon number | Hyper-Kamiokande, DUNE searching for p → e⁺π⁰ | Pending: never seen so far, as predicted |
-| P5 | No charged Higgs bosons exist | A3: exactly one Higgs doublet leaves one neutral Higgs and nothing else | LHC searches for H± | Pending: none found so far, as predicted |
-| P6 | No fourth generation of matter | 3 is the smallest number with CP violation (minimality) | Z-boson width (counts light neutrinos), LHC | Confirmed: LEP measured 2.98 ± 0.01 light neutrino types |
-| P7 | Gravity travels no faster than light | A1: causality holds for every field on the cells (3b) | Gravitational waves vs light from the same source | Confirmed: GW170817, speeds agree to 1 part in 10¹⁵ |
+| N1 | Black holes ring at evenly spaced frequencies, f = ln 2 · c³/(16π²GM). For a 60-solar-mass remnant the spacing is 14 to 16 Hz | `one_bit_energy_ln2`, `comb_ln2_band` | g = 3 gives about 23 Hz (`bits_vs_trits`); classical general relativity gives no comb | Ringdown spectroscopy and echo searches (LIGO, Virgo, KAGRA, Einstein Telescope, Cosmic Explorer) |
+| N2 | The lightest possible black hole is √(ln 2/4π) ≈ 0.235 Planck masses, about 5 micrograms | `last_bit_ln2`, `lightest_black_hole` | g = 3 gives 0.296; no quantization gives no minimum | The final burst of an evaporating black hole |
+| N3 | Black-hole masses come in a ladder M₁, √2 M₁, √3 M₁, … | `mass_ladder` | Same ladder with a different M₁ for g = 3 | Not directly testable; it is the source of N1 |
+| N4 | Among Hawking emission lines at ħω = n · ln 2 · kT, the fourth is the brightest | `fourth_line_brightest` | For g = 3, lines sit at n · 1.10 kT and the third is brightest | Spectrum of a black hole's final seconds |
 
-## Bolder predictions
+Caveats. N4 uses the bare thermal peak (2.821 kT) and ignores greybody factors, which reshape the spectrum. Whether the lines in N1 are narrow enough to resolve depends on how fast the black hole emits, which this theory does not compute. Bekenstein's own favorite was g = 2, so the value is not unheard of; what is new is that it is forced here rather than chosen.
 
-Each follows from the axioms in a few steps, with a Lean check in [`Predictions/Bold.lean`](../EmergentPhysics/Predictions/Bold.lean).
+Two earlier versions were wrong. The first comb used one nat of entropy per step (4Għ/c³) instead of one bit, which gave 21 Hz. The first lightest-black-hole result used the horizon area in Planck units instead of its bit count, which gave 0.141 Planck masses. Both are kept in the code as superseded.
 
-| # | Prediction | Reasoning | How to test |
+## What the theory reproduces
+
+These follow from the three rules. Each was predicted earlier by the source listed, so passing them shows consistency, not discovery.
+
+| Result | Why it follows here | Predicted earlier by | Status (Dec 2026) |
 |---|---|---|---|
-| P8 | **Black holes cannot fade away smoothly.** Evaporation ends with a final single quantum, at about a seventh of the Planck mass | A horizon holds N = 16πGM²/(ħc) bits, and by A2 bits come whole, so N ≥ 1 sets a minimum mass | Indirect: the end state of primordial black holes (P9) |
-| P9 | **Black holes born in the Big Bang with about 1.7 × 10¹¹ kg (a mountain's mass) are exploding right now, at the standard Hawking rate** | Hawking lifetime t = 5120πG²M³/(ħc⁴) equals the age of the universe for that mass. A3 minimality allows no hidden "dark charge", so nothing slows or stores up the explosions | Gamma-ray observatories (HAWC, LHAASO, Fermi) and neutrino telescopes. As reported in 2025–26: no confirmed explosion yet; the KM3NeT 220 PeV neutrino (Feb 2023) has been proposed as one. A "dark charge" model (UMass Amherst) predicts frequent nearby blasts, about one per decade. **If such frequent blasts are seen, A3's minimality is in trouble** |
-| P10 | **No device 1 m across can ever store more than about 10⁷⁰ bits** | A2 with holography: information scales with surface area, not volume | A hard ceiling for any future storage technology |
-| P11 | **One kilogram can compute at most about 5 × 10⁵⁰ operations per second** | Quantum speed limit (Margolus–Levitin) for energy mc² | A hard ceiling for any future computer |
-| P12 | **Dark energy has always been comparable to matter**, which answers "why is it about the same as matter *now*?" | Λ ~ 1/√V with spacetime volume V ~ t⁴ gives Λ ~ 1/t², the same scaling as H² | Measure dark energy's history (DESI, Euclid). Early-universe data limit how big it could have been, so this is a real risk |
-| P13 | **The whole observable universe holds at most about 10¹²³ bits** | The bit count on the cosmic horizon | A cap on the information content of everything we can ever see |
+| Light speed is the same at every energy | Cells are scattered at random, so there is no preferred frame | Special relativity; causal sets (Bombelli, Lee, Meyer, Sorkin 1987) | Consistent: LHAASO's GRB 221009A rules out linear effects to 10× the Planck energy |
+| Dark energy is Λ ~ 1/√V ≈ 10⁻¹²⁰ in Planck units, drifting slowly, and always comparable to matter | Cell numbers fluctuate by √N, and V ~ t⁴ gives Λ ~ 1/t² | Sorkin, "everpresent Λ" (1990s) | Within a factor of 1000 of the measured 2.9 × 10⁻¹²². DESI hints of a drifting w fit |
+| Neutrinos are their own antiparticles | Minimality leaves no right-handed neutrino, so mass comes from the Weinberg term | Weinberg (1979) | Neutrinoless double-beta decay not yet seen |
+| No proton decay through new gauge bosons, no charged Higgs, no fourth generation | Minimality: no grand unification, one Higgs doublet, three generations | The Standard Model | Fourth generation excluded (LEP: 2.98 ± 0.01 light neutrinos); the others not seen |
+| Gravity is no faster than light | Causality holds for every field on the cells (test 3b) | General relativity | Confirmed by GW170817 to 1 part in 10¹⁵ |
+| Black holes born with about 1.7 × 10¹¹ kg are exploding now | Their Hawking lifetime equals the age of the universe | Hawking (1974) | No explosion confirmed; KM3NeT's 220 PeV neutrino has been proposed as one |
+| A 1 m device stores at most about 10⁷⁰ bits; the observable universe at most about 10¹²³ | Information scales with surface area | Bekenstein (1981); 't Hooft, Susskind; Bousso (1999) | Limits, not measurements |
+| One kilogram computes at most about 5 × 10⁵⁰ operations per second | Quantum speed limit for energy mc² | Margolus and Levitin (1998); Lloyd (2000) | A limit |
+| Radiation carries information out after 29.3% of the mass is gone, 64.6% through the lifetime | Finite bits and unitary evolution | Page (1993) | Testable only in analog systems |
 
-## Honest scorecard: who predicted these first
+The rules force all of these together, while rivals each disagree with at least one: grand unified theories predict proton decay and extra Higgs bosons, regular-lattice gravity predicts energy-dependent light speed, a fixed cosmological constant predicts no drift, and Dirac-only neutrinos predict no neutrinoless double-beta decay.
 
-Fair criticism: none of P1–P15 is new on its own. Each was predicted before by an existing idea (Hawking radiation, the Standard Model, holography, causal sets). Here is the source of each:
+## Caveats
 
-| # | Already predicted by |
-|---|---|
-| P1 | Special relativity (Einstein 1905); causal sets (Bombelli, Lee, Meyer, Sorkin 1987) |
-| P2 | Sorkin, "everpresent Λ" (1990s) |
-| P3 | Weinberg operator (1979); a common expectation |
-| P4 | The Standard Model without grand unification |
-| P5 | The Standard Model (one Higgs doublet) |
-| P6 | The Standard Model fits; LEP measurement |
-| P7 | General relativity |
-| P8 | Bekenstein-style Planck remnants |
-| P9 | Hawking (1974) |
-| P10 | Bekenstein bound (1981), holography ('t Hooft, Susskind) |
-| P11 | Margolus–Levitin (1998), Lloyd (2000) |
-| P12 | Sorkin (1990s) |
-| P13 | Holographic bound (Bousso 1999) |
-| P14 | Bekenstein–Mukhanov area quantization (1995), which leaves the degeneracy g free. **This theory fixes g = 2** (A2: each cell is a qubit), while Hod and loop-gravity proposals use g = 3. That gives about 15 Hz here versus about 23 Hz for g = 3, a factor log 3 / log 2 ≈ 1.58 (Lean: `bits_vs_trits`). This is the one number the theory pins where a rival picks differently |
-| P15 | Page (1993) |
+- The 64.6% assumes a fixed number of particle types. A hot black hole emits more types, which shifts it slightly. The 29.3% does not change.
+- The exploding-black-hole result assumes the standard Hawking rate to the end, which the theory does not derive. If "memory burden" (Dvali and coworkers) is real, the black holes ending today are much lighter, hotter and dimmer, and the result fails.
+- Λ is predicted only to an order of magnitude. That random sprinkling keeps Lorentz symmetry is a published result (Bombelli, Henson and Sorkin 2009), cited, not proved in Lean.
+- The neutrino, proton, Higgs and generation results depend on minimality. If nature adds particles that are not forced, they fail.
+- The theory does not predict masses or couplings, so it gives no rates.
 
-What this theory adds is not a new number but a **package**. Its three axioms force all fifteen at once, and they cannot be split. Rival theories each break at least one row: most grand unified theories predict proton decay (P4) and extra Higgs bosons (P5); many quantum-gravity models with a regular lattice predict an energy-dependent light speed (P1); a fixed cosmological constant predicts no Λ fluctuation (P2, P12); a right-handed neutrino with only Dirac mass predicts no neutrinoless double-beta decay (P3). So any one of those observations would rule this theory out, while none of them alone would rule out its rivals. A truly new, unique number is still an open goal; until one exists, read P1–P15 as tests the theory can fail, not as discoveries.
+## What would rule the theory out
 
-## Two checks from outside readers
+- A smooth ringdown at high signal-to-noise with no comb near the N1 spacing.
+- Any confirmed energy dependence of the speed of light.
+- Λ shown to be exactly constant to high precision, or far from 1/√V.
+- Proton decay at grand-unification rates, a charged Higgs, or a fourth generation.
+- Faster-than-light signaling of any kind.
+- Neutrinos shown to be Dirac particles.
+- Frequent nearby black-hole explosions, as dark-charge models predict.
 
-- **P15 assumes a fixed number of particle types.** The 64.6% lifetime fraction uses a mass-loss rate ∝ 1/M². Real black holes emit more particle types as they heat up, which shifts the time fraction slightly. The 29.3% mass fraction does not move, since it only uses S ∝ M². For a mountain-mass black hole born in the Big Bang, the Page point fell about 4.9 billion years ago, so everything it emits today comes after the Page point.
-- **P9 against "memory burden".** Dvali and coworkers propose that the information a black hole has stored slows its evaporation once about half of it is gone. If that is true, black holes far lighter than 1.7 × 10¹¹ kg survive today and the burst rate changes. This theory keeps the standard Hawking rate all the way down, so the two disagree: a confirmed memory-burden signal would rule out P9 as stated.
+## The first light-speed result was wrong
 
-## The black-hole frequency comb
-
-| # | Prediction | Reasoning | How to test |
-|---|---|---|---|
-| P14 | **Black holes ring at evenly spaced frequencies, like a comb, not a smooth hum.** The spacing is ħω = ln 2 · kT_Hawking, i.e. f = ln 2 · c³/(16π²GM). For a 60-solar-mass remnant like GW150914's, that is **about 15 Hz (Lean: between 14 and 16), inside LIGO's band** | A2: a horizon holds whole bits, so its area changes one bit (4 ln 2 · Għ/c³) at a time. One step costs ln 2 · kT_Hawking (Lean: `one_bit_energy_ln2`). The first version used one nat (4Għ/c³) by mistake, which gave 21 Hz; it is kept as superseded | Gravitational-wave spectroscopy of merger ringdowns and searches for late "echoes" (LIGO, Virgo, KAGRA, and future Einstein Telescope, Cosmic Explorer). A clean, smooth ringdown with no comb at the predicted spacing, at high signal-to-noise, would count against A2 |
-| P15 | **Black holes give back their information.** Their radiation starts carrying it after 29.3% of the mass is gone, 64.6% of the way through their life (the Page time) | Finite bits (A2) and unitary evolution: the radiation's entanglement can only grow until half the bits have left, then it must fall | Not directly testable with astrophysical black holes; testable in analog black holes and in quantum simulations of evaporation |
-
-## Correction: the first version of P1 was wrong
-
-The first P1 said high-energy photons are slightly slower, from a regular grid of cells. That fails for two reasons:
-
-- **Gamma-ray bursts:** Fermi (GRB 090510) and LHAASO (GRB 221009A) see no energy-dependent delay, pushing linear effects past the Planck scale.
-- **Relativity:** a regular grid picks out a preferred frame. Lean proves it can't give every photon speed c (`regular_lattice_breaks_relativity`), and quantum corrections carry that violation down to low energies, where it is ruled out to extreme precision.
-
-The fix: cells are sprinkled at **random** (Poisson), as in causal set theory. A random sprinkling has no preferred frame, so Lorentz symmetry holds exactly. The same randomness then predicts the size of dark energy (new P2). The old version stays in the code as a superseded regression test.
-
-## What would kill the theory
-
-- Any confirmed energy-dependent speed of light (P1).
-- Dark energy measured as exactly constant (w = −1, no drift) to very high precision, or a Λ far from 1/√V (P2).
-- Proton decay via p → e⁺π⁰ at Hyper-K rates expected for grand unification (P4).
-- A charged Higgs boson (P5) or a fourth generation (P6).
-- Faster-than-light signaling of any kind (P7, and the causality theorems).
-- Neutrinos proven to be Dirac particles, e.g. by finding the right-handed partner directly (P3).
-
-## Honest limits
-
-- P2 predicts the size of Λ only to an order of magnitude, and the claim that a random sprinkling stays Lorentz invariant is a published theorem (Bombelli, Henson and Sorkin, 2009) cited here, not proved in Lean.
-- P3–P6 come from the *minimality* part of A3. A theory that adds particles only when forced makes these predictions; that principle itself could be wrong.
-- The theory still does not predict masses or coupling strengths, so it cannot yet predict, for example, the neutrinoless double-beta rate.
+The first version said high-energy photons travel slightly slower, because the cells formed a regular grid. Gamma-ray bursts (Fermi GRB 090510, LHAASO GRB 221009A) show no such delay, and Lean proves a regular grid cannot give every photon speed c (`regular_lattice_breaks_relativity`). The cells are now scattered at random, which is also what produces the dark-energy result. The grid version is kept as superseded.

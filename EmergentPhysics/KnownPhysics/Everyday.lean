@@ -80,4 +80,67 @@ theorem chip_bit_limit : (1 : ℝ) / 10 ^ 4 / (4 * log 2 * (2612 / 10 ^ 73)) < 1
 theorem moore_must_end : (10 : ℕ) ^ 66 < 10 ^ 11 * 2 ^ 200 := by
   norm_num
 
+/-! ## Atomic weights from the nuclear mass formula
+
+An atom with Z protons and N = A − Z neutrons weighs Z·m_H + N·m_n − B/c²,
+where B is the nuclear binding energy. The shape of B follows from three
+facts: the strong force is short-range and saturates (a volume term ∝ A, less
+a surface term ∝ A^(2/3) for nucleons with fewer neighbors), protons repel by
+the Coulomb force with the charges derived in `ParticlePhysics` (∝ Z(Z−1)/A^(1/3)),
+and the Pauli principle penalizes unequal proton and neutron numbers
+(∝ (A − 2Z)²/A), with a pairing term ±a_P/√A. The five coefficients
+(15.75, 17.8, 0.711, 23.7, 11.18 MeV) are measured, not derived. -/
+
+/-- The valley of stability. The Z-dependent energy of a nucleus with A
+    nucleons is E(Z) = a_C Z(Z−1)/t + a_A(A − 2Z)²/A − D·Z, with t = A^(1/3) and
+    D = (m_n − m_H)c². It is lowest at
+    Z* = (4a_A + D + a_C/t) / (8a_A/A + 2a_C/t), the most stable proton number. -/
+theorem stable_proton_number (aC aA A t D : ℝ) (hA : 0 < A) (ht : 0 < t) (haA : 0 < aA) (haC : 0 < aC)
+    (Z : ℝ) :
+    let E := fun Z : ℝ => aC * (Z * (Z - 1)) / t + aA * (A - 2 * Z) ^ 2 / A - D * Z
+    E ((4 * aA + D + aC / t) / (8 * aA / A + 2 * aC / t)) ≤ E Z := by
+  intro E
+  set Zs := (4 * aA + D + aC / t) / (8 * aA / A + 2 * aC / t) with hZsdef
+  have hden : 0 < 8 * aA / A + 2 * aC / t := by positivity
+  have hZ : Zs * (8 * aA / A + 2 * aC / t) = 4 * aA + D + aC / t := div_mul_cancel₀ _ hden.ne'
+  have hk : 0 < aC / t + 4 * aA / A := by positivity
+  have key : E Z - E Zs = (aC / t + 4 * aA / A) * (Z - Zs) ^ 2 := by
+    have hAi : A * A⁻¹ = 1 := mul_inv_cancel₀ hA.ne'
+    simp only [E]
+    linear_combination (Z - Zs) * hZ - 4 * aA * (Z - Zs) * hAi
+  nlinarith [sq_nonneg (Z - Zs)]
+
+/-- Gold: A = 197, A^(1/3) ≈ 5.8186. The valley of stability sits between 79
+    and 80 protons, and gold has 79. -/
+theorem gold_valley (t : ℝ) (ht : t ^ 3 = 197) (htp : 0 < t) :
+    79 < (4 * (237 / 10) + 782 / 1000 + (711 / 1000) / t) / (8 * (237 / 10) / 197 + 2 * (711 / 1000) / t) ∧
+      (4 * (237 / 10) + 782 / 1000 + (711 / 1000) / t) / (8 * (237 / 10) / 197 + 2 * (711 / 1000) / t) < 80 := by
+  have lo : (58186 : ℝ) / 10000 < t := by nlinarith [sq_nonneg t, sq_nonneg (t - 58186 / 10000)]
+  have hi : t < (58187 : ℝ) / 10000 := by nlinarith [sq_nonneg t, sq_nonneg (t - 58187 / 10000)]
+  have hden : 0 < 8 * (237 / 10 : ℝ) / 197 + 2 * (711 / 1000) / t := by positivity
+  constructor
+  · rw [lt_div_iff₀ hden]; field_simp; nlinarith
+  · rw [div_lt_iff₀ hden]; field_simp; nlinarith
+
+/-- Iron-56 (26 protons, 30 neutrons). With t = 56^(1/3) and s = √56, the mass
+    formula gives an atomic weight between 55.92 and 55.94 u. The measured value
+    is 55.9349 u. -/
+theorem iron_atomic_weight (t s : ℝ) (ht : t ^ 3 = 56) (htp : 0 < t) (hs : s ^ 2 = 56) (hsp : 0 < s) :
+    let B := 1575 / 100 * 56 - 178 / 10 * t ^ 2 - 711 / 1000 * (26 * 25) / t - 237 / 10 * 16 / 56 + 1118 / 100 / s
+    55.92 < (26 * (938783 / 1000) + 30 * (939565 / 1000) - B) / (931494 / 1000) ∧
+      (26 * (938783 / 1000) + 30 * (939565 / 1000) - B) / (931494 / 1000) < 55.94 := by
+  intro B
+  have tlo : (38258 : ℝ) / 10000 < t := by nlinarith [sq_nonneg t, sq_nonneg (t - 38258 / 10000)]
+  have thi : t < (38259 : ℝ) / 10000 := by nlinarith [sq_nonneg t, sq_nonneg (t - 38259 / 10000)]
+  have slo : (74833 : ℝ) / 10000 < s := by nlinarith
+  have shi : s < (74834 : ℝ) / 10000 := by nlinarith
+  have r1 : (1 : ℝ) / t < 10000 / 38258 := by rw [div_lt_div_iff₀ htp (by norm_num)]; linarith
+  have r2 : (10000 : ℝ) / 38259 < 1 / t := by rw [div_lt_div_iff₀ (by norm_num) htp]; linarith
+  have q1 : (1 : ℝ) / s < 10000 / 74833 := by rw [div_lt_div_iff₀ hsp (by norm_num)]; linarith
+  have q2 : (10000 : ℝ) / 74834 < 1 / s := by rw [div_lt_div_iff₀ (by norm_num) hsp]; linarith
+  have eB : B = 1575 / 100 * 56 - 178 / 10 * t ^ 2 - 711 / 1000 * (26 * 25) * (1 / t) - 237 / 10 * 16 / 56
+      + 1118 / 100 * (1 / s) := by simp only [B]; ring
+  rw [eB]
+  constructor <;> nlinarith
+
 end EmergentPhysics.Everyday

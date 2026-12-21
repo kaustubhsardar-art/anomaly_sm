@@ -3,13 +3,13 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-222-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-229-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
 This repo is an experiment: start from three short rules about a universe made of qubits, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
 
-It has 222 theorems, no `sorry`, and only Lean's standard axioms.
+It has 229 theorems, no `sorry`, and only Lean's standard axioms.
 
 ## The three rules
 
@@ -39,15 +39,38 @@ The results are not all equally strong, and it matters which is which.
 
 ## Predictions
 
-Every prediction listed here was made earlier by someone else, so none of them is new on its own. What the theory adds is that its rules force all of them at once. Rival theories each disagree with at least one, so any single failure would rule this theory out.
+### New predictions
 
-- The speed of light does not depend on energy. (An earlier version of this theory said it did. Gamma-ray-burst data rule that out, so the cells were changed from a regular grid to random scattering.)
-- Dark energy comes from random fluctuations in the number of cells, which gives about 10⁻¹²⁰ in Planck units and a slow drift over time.
-- Neutrinoless double-beta decay happens; protons don't decay through new forces; there are no charged Higgs bosons; there is no fourth generation (already confirmed).
-- Black holes ring at evenly spaced frequencies. Because each horizon cell is a qubit, the spacing for a 60-solar-mass black hole is about 15 Hz. Models with three-state cells predict about 23 Hz. This is the one number where the theory picks a value that rivals leave open.
-- Black holes formed in the Big Bang with about 1.7 × 10¹¹ kg are evaporating now, at the standard Hawking rate.
+These come from one fact: each horizon cell is a qubit, so a black hole's entropy is a whole number of bits. Bekenstein and Mukhanov proposed in 1995 that horizon area comes in steps of a size they left open; this theory fixes the size.
 
-Sources, experiments and what would count against each: [docs/PREDICTIONS.md](docs/PREDICTIONS.md).
+1. Black holes ring at evenly spaced frequencies, 14 to 16 Hz apart for a 60-solar-mass remnant. Three-state horizon cells, as in some loop-gravity work, would give about 23 Hz. Classical general relativity gives no comb.
+2. The lightest possible black hole is 0.235 Planck masses, about 5 micrograms.
+3. Black-hole masses come in a ladder: M₁, √2 M₁, √3 M₁, …
+4. The fourth line of a black hole's emission spectrum is the brightest.
+
+### Results the theory reproduces
+
+Others predicted these first, so they are tests the theory must pass rather than discoveries.
+
+- Light travels at the same speed at every energy.
+- Dark energy is about 10⁻¹²⁰ in Planck units and drifts slowly.
+- Neutrinos are their own antiparticles, so neutrinoless double-beta decay happens.
+- Protons do not decay through new forces.
+- There are no charged Higgs bosons and no fourth generation of matter (the second is confirmed).
+- Gravity travels no faster than light (confirmed by GW170817).
+- Black holes formed in the Big Bang with about 1.7 × 10¹¹ kg are exploding now.
+- A 1 m device stores at most about 10⁷⁰ bits; 1 kg computes at most about 5 × 10⁵⁰ operations per second.
+
+### What would rule it out
+
+- A smooth, high-quality black-hole ringdown with no comb near the predicted spacing.
+- Light speed that depends on energy.
+- Dark energy that is exactly constant.
+- Proton decay at grand-unification rates, a charged Higgs boson, or a fourth generation.
+- Any faster-than-light signal.
+- Neutrinos shown to be Dirac particles.
+
+Sources, caveats and Lean theorem names: [docs/PREDICTIONS.md](docs/PREDICTIONS.md).
 
 ## Two parts
 

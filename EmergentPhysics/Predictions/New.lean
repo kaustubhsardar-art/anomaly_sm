@@ -119,4 +119,50 @@ theorem bits_vs_trits : log 2 < log 3 ∧ (3 : ℝ) / 2 < log 3 / log 2 := by
   have : sqrt 2 < (1415 : ℝ) / 1000 := by rw [sqrt_lt' (by norm_num)]; norm_num
   linarith
 
+/-! ## New predictions: consequences of g = 2
+
+These follow from one fact the theory fixes and rivals leave open: each
+horizon cell is a qubit, so a black hole's entropy is a whole number of bits,
+S = n ln 2 (in units of k_B). With S = 4πGM²/(ħc) this gives a mass ladder. -/
+
+/-- P8 (corrected): a horizon holds 4πGM²/(ħc ln 2) bits. At least one bit
+    means M² ≥ ln 2 · ħc/(4πG). -/
+theorem last_bit_ln2 (G ħ c M : ℝ) (hG : 0 < G) (hħ : 0 < ħ) (hc : 0 < c)
+    (hN : 1 ≤ 4 * π * G * M ^ 2 / (ħ * c * log 2)) :
+    log 2 * ħ * c / (4 * π * G) ≤ M ^ 2 := by
+  have h2 : 0 < log 2 := log_pos (by norm_num)
+  rw [le_div_iff₀ (by positivity)] at hN
+  rw [div_le_iff₀ (by positivity)]
+  linarith
+
+/-- N1, the lightest black hole: √(ln 2/(4π)) of the Planck mass, between
+    0.234 and 0.236 (about 5 micrograms). The old P8 said 0.141. -/
+theorem lightest_black_hole :
+    (234 / 1000 : ℝ) ^ 2 < log 2 / (4 * π) ∧ log 2 / (4 * π) < (236 / 1000 : ℝ) ^ 2 := by
+  have l1 := log_two_gt_d9
+  have l2 := log_two_lt_d9
+  have p1 := pi_gt_d2
+  have p2 := pi_lt_d2
+  have hp : 0 < 4 * π := by positivity
+  constructor
+  · rw [lt_div_iff₀ hp]; nlinarith
+  · rw [div_lt_iff₀ hp]; nlinarith
+
+/-- N2, the mass ladder: a black hole holding n bits has mass √n times the
+    lightest one, so the allowed masses are M₁, √2 M₁, √3 M₁, … -/
+theorem mass_ladder (M₁ M : ℝ) (n : ℕ) (h₁ : 0 < M₁) (hM : 0 ≤ M) (h : M ^ 2 = n * M₁ ^ 2) :
+    M = sqrt n * M₁ := by
+  rw [← sqrt_sq hM, h, sqrt_mul (Nat.cast_nonneg n), sqrt_sq h₁.le]
+
+/-- N3, the brightest line: lines sit at ħω = n · ln 2 · kT. A thermal
+    (Hawking) spectrum peaks at ħω ≈ 2.821 kT, and of all lines n = 4
+    (2.77 kT) is nearest. So the strongest line is the fourth. -/
+theorem fourth_line_brightest :
+    |4 * log 2 - 2821 / 1000| < |3 * log 2 - 2821 / 1000| ∧
+      |4 * log 2 - 2821 / 1000| < |5 * log 2 - 2821 / 1000| := by
+  have l1 := log_two_gt_d9
+  have l2 := log_two_lt_d9
+  rw [abs_of_neg (by linarith), abs_of_neg (by linarith), abs_of_pos (by linarith : (0:ℝ) < 5 * log 2 - 2821 / 1000)]
+  constructor <;> linarith
+
 end EmergentPhysics.New
