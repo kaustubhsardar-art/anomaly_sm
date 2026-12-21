@@ -3,13 +3,13 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-295-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-296-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
 This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of everything can be run through. `EmergentPhysics` is one candidate, an experiment: start from three short rules about a universe made of qubits, plus one stated assumption about each cell's algebra, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
 
-It has 295 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
+It has 296 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
 
 ## What this is, and is not
 
@@ -94,7 +94,7 @@ Others predicted these first, so they are tests the theory must pass rather than
 
 - Any energy dependence of the speed of light in gamma-ray timing (LHAASO, CTA, Fermi). Random cells keep every frame equivalent, so the theory allows none. Testable now.
 
-- No comb near the predicted spacing in a high-quality ringdown, but only if the lines are narrower than their spacing (Γ < Δf, i.e. Q > f/Δf). The line width is now computed (N1b, N1c): the emission rate divided by the spacing is π²/(120 ln² 2) ≈ 0.17 for every mass, so the lines stay separate (about 0.33 once Page's greybody factors for photons and gravitons are included, N1d).
+- No absorption comb near the predicted spacing in a high-quality ringdown or echo search (the comb is in the black hole's response, not its classical quasinormal tones), but only if the lines are narrower than their spacing (Γ < Δf, i.e. Q > f/Δf). The line width is now computed (N1b, N1c): the emission rate divided by the spacing is π²/(120 ln² 2) ≈ 0.17 for every mass, so the lines stay separate (about 0.33 once Page's greybody factors for photons and gravitons are included, N1d).
 - Light speed that depends on energy.
 - Dark energy: a bound |w + 1| < 0.05 is consistent. DESI-style w0wa evidence for a drift larger than the fluctuation size, at more than 5σ, would rule it out.
 - Proton decay at grand-unification rates, a charged Higgs boson, or a fourth generation.

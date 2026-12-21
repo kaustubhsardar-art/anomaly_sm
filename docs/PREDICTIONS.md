@@ -10,7 +10,7 @@ All four are Rules + physics. Inputs: Bekenstein-Mukhanov area quantization, ful
 
 | # | Prediction | Lean | Rival value | Test |
 |---|---|---|---|---|
-| N1 | Black holes ring at evenly spaced frequencies, f = ln 2 · c³/(16π²GM). For a 60-solar-mass remnant the spacing is 14 to 16 Hz | `one_bit_energy_ln2`, `comb_ln2_band` | g = 3 gives 23 to 24 Hz (`bits_vs_trits`); classical general relativity gives no comb | Ringdown spectroscopy and echo searches (LIGO, Virgo, KAGRA, Einstein Telescope, Cosmic Explorer) |
+| N1 | A black hole absorbs and emits only at evenly spaced transition frequencies, f = ln 2 · c³/(16π²GM). This is a comb of absorption lines in its response, not the classical quasinormal tones, whose pitches are not evenly spaced. For a 60-solar-mass remnant the spacing is 14 to 16 Hz | `one_bit_energy_ln2`, `comb_ln2_band` | Hod's g = 3 (from quasinormal ω_R → T ln 3) gives 23 to 24 Hz (`bits_vs_trits`); Maggiore's area step 8π is about 9 times wider (N1e); classical general relativity gives no comb | Absorption lines in ringdown and echo searches (Foit and Kleban 2019; Agullo, Cardoso and others 2021) (LIGO, Virgo, KAGRA, Einstein Telescope, Cosmic Explorer) |
 | N2 | The lightest possible black hole is √(ln 2/4π) ≈ 0.235 Planck masses, about 5 micrograms | `last_bit_ln2`, `lightest_black_hole`, `lightest_black_hole_from_last_bit` | g = 3 gives 0.296; no quantization gives no minimum | The final burst of an evaporating black hole |
 | N3 | Black-hole masses come in a ladder M₁, √2 M₁, √3 M₁, … | `mass_ladder` | Same ladder with a different M₁ for g = 3 | Not directly testable; it is the source of N1 |
 | N4 | Among Hawking emission lines at ħω = n · ln 2 · kT, the fourth is nearest the 2.821 kT Wien peak (brightness not proved) | `fourth_line_brightest` | For g = 3, lines sit at n · 1.10 kT and the third is nearest the peak | Spectrum of a black hole's final seconds |
@@ -39,6 +39,8 @@ The rules force all of these together, while rivals each disagree with at least 
 
 ## Caveats
 
+- Classical ringing is not the comb. Quasinormal pitches approach a constant at high overtones and only the damping rates are evenly spaced; quasinormal modes also miss part of the response, which the full Green's function captures (Arnaudo, Carballo and Withers, arXiv:2510.18956). N1 is a statement about absorption lines in that response.
+
 - The 64.6% assumes a fixed number of particle types. A hot black hole emits more types, which shifts it slightly. The 29.3% does not change.
 - The exploding-black-hole result assumes the standard Hawking rate to the end, which the theory does not derive. If "memory burden" (Dvali and coworkers) is real, the black holes ending today are much lighter, hotter and dimmer, and the result fails.
 - Λ is predicted only to within a factor of 3 (P2b, using the Hubble volume). Lean proves Lorentz invariance of Poisson count statistics only in 1+1D (C2); the general result (Bombelli, Henson and Sorkin 2009) is cited, not proved in Lean. The per-step cell update does not need an external clock: the step is the reading of an internal Page-Wootters clock, and causality holds relative to it (test 120). Still open: showing that different choices of clock subsystem give consistent slicings.
@@ -52,7 +54,7 @@ The rules force all of these together, while rivals each disagree with at least 
 
 - Dark matter: closing the asteroid-mass window for primordial black holes (microlensing, femtolensing, or Hawking-radiation limits), or detecting a dark matter particle.
 
-- No comb near the N1 spacing in a high signal-to-noise ringdown, but only if the lines are narrower than their spacing: Γ < Δf, i.e. Q > f/Δf. The line width is now computed (N1b, N1c): the emission rate divided by the spacing is π²/(120 ln² 2) ≈ 0.17 for every mass, so the lines stay separate (about 0.33 once Page's greybody factors for photons and gravitons are included, N1d).
+- No absorption comb near the N1 spacing in a high signal-to-noise ringdown or echo search, but only if the lines are narrower than their spacing: Γ < Δf, i.e. Q > f/Δf. The line width is now computed (N1b, N1c): the emission rate divided by the spacing is π²/(120 ln² 2) ≈ 0.17 for every mass, so the lines stay separate (about 0.33 once Page's greybody factors for photons and gravitons are included, N1d).
 - Any confirmed energy dependence of the speed of light.
 - Dark energy: |w + 1| < 0.05 is consistent. DESI-style w0wa evidence, at more than 5σ, for a drift larger than the fluctuation size, or Λ far from 1/√V, would rule it out.
 - Proton decay at grand-unification rates, a charged Higgs, or a fourth generation.

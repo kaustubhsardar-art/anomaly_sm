@@ -326,4 +326,19 @@ theorem pbh_survives :
 theorem pbh_from_cells_suppressed (N : ℝ) (hN : 10 ^ 65 ≤ N) :
     10 ^ 64 ≤ (0.45 : ℝ) ^ 2 * N / 2 := by nlinarith
 
+/-- Test N1e (GREEN): three proposals for the area step, in Planck areas, all
+    different. This theory: 4 log 2 ≈ 2.77 (one bit). Hod (1998), from the
+    high-overtone limit of the real part of the quasinormal frequencies,
+    ω_R → T_H log 3: 4 log 3 ≈ 4.39. Maggiore (2008), from the even spacing of
+    the damping rates: 8π ≈ 25.1. So absorption-line spacing tells them apart.
+    The comb is in the black hole's response (absorption lines, Foit and Kleban
+    2019; Agullo, Cardoso and others 2021), not in the classical quasinormal
+    tones, whose pitches are not evenly spaced. -/
+theorem area_steps_distinct : 4 * log 2 < 4 * log 3 ∧ 4 * log 3 < 8 * π := by
+  have h3 : log 3 < 2 := by
+    have := Real.log_lt_sub_one_of_pos (by norm_num : (0:ℝ) < 3) (by norm_num); linarith
+  constructor
+  · have := Real.log_lt_log (by norm_num : (0:ℝ) < 2) (by norm_num : (2:ℝ) < 3); linarith
+  · nlinarith [pi_gt_d2]
+
 end EmergentPhysics.New

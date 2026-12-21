@@ -192,6 +192,7 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 - v14 to v15: rule 1 restated as an interaction graph (no space or time assumed); U(3) to SU(3) derived from anomaly freedom (115, 115b); input H derived from rule 2 and the second law (116); A4 partly reduced to a minimality check against Cartan's classification (117, 117b). Remaining assumption: one gauge factor of each of three kinds.
 - v15 to v16: within the SU(n) family, the minimality of SU(2) and SU(3) is proved from scratch (118 to 118g); only the cross-family comparison still cites Cartan.
 - v16 to v17: orthogonal and symplectic families handled (119 to 119c). Cited: completeness of the classification and the exceptional algebras. Open: why one gauge factor of each of three kinds.
+- v32 to v33: N1 clarified as absorption lines, not quasinormal tones; area steps of this theory, Hod and Maggiore shown distinct (N1e).
 - v31 to v32: the Unruh mode form derived from the accelerated observer's path (123j, 123k); the Unruh temperature has no cited step.
 - v30 to v31: linearized and full Raychaudhuri equation derived from geodesic deviation (123g to 123i).
 - v29 to v30: Bogoliubov ratio from the horizon continuation (123e, 123f); Weinberg operator unique (130 to 130c).
