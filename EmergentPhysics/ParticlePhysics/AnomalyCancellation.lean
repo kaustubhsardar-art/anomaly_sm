@@ -5,7 +5,7 @@ All fermions are written as left-handed Weyl fields. Hypercharges use the
 convention Q = T₃ + Y and are scaled by 6 so every value is an integer.
 -/
 
-namespace AnomalySm
+namespace EmergentPhysics
 
 /-- One left-handed Weyl multiplet. -/
 structure Field where
@@ -79,4 +79,4 @@ theorem generation_minimal :
     anomalous [uc, dc, L, ec] ∧ anomalous [Q, dc, L, ec] ∧ anomalous [Q, uc, L, ec] ∧
     anomalous [Q, uc, dc, ec] ∧ anomalous [Q, uc, dc, L] := by decide
 
-end AnomalySm
+end EmergentPhysics

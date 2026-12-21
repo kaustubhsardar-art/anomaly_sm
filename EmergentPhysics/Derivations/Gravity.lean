@@ -18,7 +18,7 @@ plus neutral atoms fixes it.
 Rule 9 (continuum): smooth physics is the large-scale limit of the lattice.
 -/
 
-namespace AnomalySm.Explain
+namespace EmergentPhysics.Explain
 
 open Real
 
@@ -76,4 +76,4 @@ theorem lattice_first_difference (x h : ℝ) (hh : h ≠ 0) :
   field_simp
   ring
 
-end AnomalySm.Explain
+end EmergentPhysics.Explain

@@ -1,6 +1,6 @@
-import AnomalySm
+import EmergentPhysics
 
-open AnomalySm
+open EmergentPhysics
 
 def main : IO Unit := do
   IO.println s!"U(1)^3        : {u1Cubed generation}"

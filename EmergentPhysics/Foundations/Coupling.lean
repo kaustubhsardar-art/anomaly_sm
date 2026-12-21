@@ -1,8 +1,8 @@
 module
 
 public import Mathlib
-public import AnomalySm.Substrate
-public import AnomalySm.Flux
+public import EmergentPhysics.Foundations.Substrate
+public import EmergentPhysics.Foundations.Flux
 
 @[expose] public section
 
@@ -11,9 +11,9 @@ public import AnomalySm.Flux
 # and a model of any size
 -/
 
-namespace AnomalySm.Coupling
+namespace EmergentPhysics.Coupling
 
-open AnomalySm.Emergent
+open EmergentPhysics.Emergent
 
 /-- Test 77 (GREEN): Newton's third law *is* rule 6. Treat momentum as the
     conserved quantity and pair impulses as its flux; rule 6's theorem then
@@ -62,4 +62,4 @@ theorem circulate_conserves (n : ℕ) (ρ : Fin (n + 3) → ℤ) :
     Flux.total (Flux.step ρ (circulate n)) = Flux.total ρ :=
   Flux.step_conserves (circulate_antisymm n) ρ
 
-end AnomalySm.Coupling
+end EmergentPhysics.Coupling

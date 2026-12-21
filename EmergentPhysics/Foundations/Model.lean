@@ -1,10 +1,10 @@
 module
 
 public import Mathlib
-public import AnomalySm.Substrate
-public import AnomalySm.Entropy
-public import AnomalySm.Flux
-public import AnomalySm.Hypercharge
+public import EmergentPhysics.Foundations.Substrate
+public import EmergentPhysics.Foundations.Entropy
+public import EmergentPhysics.Foundations.Flux
+public import EmergentPhysics.ParticlePhysics.Hypercharge
 
 @[expose] public section
 
@@ -19,9 +19,9 @@ The model: four cells on a ring, two ER bridges (0–1 and 2–3), one unit of
 charge on cell 0 flowing to cell 1, and one Standard Model generation.
 -/
 
-namespace AnomalySm.Model
+namespace EmergentPhysics.Model
 
-open AnomalySm.Emergent AnomalySm.Entropy AnomalySm.Hypercharge
+open EmergentPhysics.Emergent EmergentPhysics.Entropy EmergentPhysics.Hypercharge
 
 /-- Ring neighbors on four cells. -/
 def ringAdj (a b : Fin 4) : Prop := b = a + 1 ∨ a = b + 1
@@ -78,4 +78,4 @@ theorem v4_consistent :
     Flux.step_conserves J_antisymm ρ,
     Flux.nonneg_preserved J_antisymm ρ J_outflow⟩
 
-end AnomalySm.Model
+end EmergentPhysics.Model

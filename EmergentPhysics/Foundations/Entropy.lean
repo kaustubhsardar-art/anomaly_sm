@@ -11,7 +11,7 @@ Ryu–Takayanagi analogue: the entropy of a region `A` is the number of
 ER bridges that cross its boundary (one end inside, one outside).
 -/
 
-namespace AnomalySm.Entropy
+namespace EmergentPhysics.Entropy
 
 variable {α : Type*} [DecidableEq α]
 
@@ -78,4 +78,4 @@ theorem v3_qubit_bound (bridges : Finset (α × α)) (h : Monogamous bridges)
   simp only [Finset.mem_filter, Crosses, Finset.mem_singleton] at he ⊢
   tauto
 
-end AnomalySm.Entropy
+end EmergentPhysics.Entropy

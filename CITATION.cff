@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Lean 4 Physics: a test-driven theory of everything"
+type: software
+authors:
+  - family-names: Sardar
+    given-names: Kaustubh
+repository-code: "https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything"
+keywords:
+  - theory of everything
+  - Lean 4
+  - formal verification
+  - emergent spacetime
+  - ER = EPR
+  - quantum gravity
+  - Standard Model

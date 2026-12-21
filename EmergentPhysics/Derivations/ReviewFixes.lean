@@ -1,12 +1,12 @@
 module
 
 public import Mathlib
-public import AnomalySm.Substrate
-public import AnomalySm.Entropy
-public import AnomalySm.Flux
-public import AnomalySm.Hypercharge
-public import AnomalySm.Classical
-public import AnomalySm.Model
+public import EmergentPhysics.Foundations.Substrate
+public import EmergentPhysics.Foundations.Entropy
+public import EmergentPhysics.Foundations.Flux
+public import EmergentPhysics.ParticlePhysics.Hypercharge
+public import EmergentPhysics.KnownPhysics.Classical
+public import EmergentPhysics.Foundations.Model
 
 @[expose] public section
 
@@ -17,9 +17,9 @@ Round 1 (fixes 1–3) and round 2 (fixes 4–13). Each fix ties a part of the
 theory to the axioms or strengthens a weak claim, and comes with its test.
 -/
 
-namespace AnomalySm.Fixes
+namespace EmergentPhysics.Fixes
 
-open AnomalySm.Emergent AnomalySm.Entropy AnomalySm.Hypercharge Real
+open EmergentPhysics.Emergent EmergentPhysics.Entropy EmergentPhysics.Hypercharge Real
 
 /-! ## Round 1 -/
 
@@ -199,4 +199,4 @@ theorem model_er_consistent :
       ∀ n c c', c' ∈ influence erRing.toSubstrate n c → Reach erRing.toSubstrate n c c' :=
   ⟨Model.bridges_monogamous, er_no_signaling erRing Model.ring_local⟩
 
-end AnomalySm.Fixes
+end EmergentPhysics.Fixes

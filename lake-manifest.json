@@ -91,6 +91,6 @@
    "inputRev": "v4.38.0-rc2",
    "inherited": true,
    "configFile": "lakefile.toml"}],
- "name": "anomaly_sm",
+ "name": "emergent_physics",
  "lakeDir": ".lake",
  "fixedToolchain": false}

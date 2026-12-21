@@ -37,7 +37,7 @@ We also built a little pretend universe and checked that the rules all work ther
 ## Space and time
 
 - **Space** is how the boxes are connected. Two boxes are far apart if news needs many hops to get between them.
-- **Time** is the number of turns. Each turn, every box looks at its neighbors and updates. There's no "between turns".
+- **Time is not a giant clock.** Imagine a flip-book: every page is already printed, and nothing in the book moves. But if one corner of each page shows a little clock, you can read the pages in clock order, and the drawing seems to move. The robot proved the whole universe can be like that: one big frozen picture, and "time" is what it looks like from inside, using part of it as a clock. Also, there is no single "now" for everybody: if two far-away boxes update, it doesn't matter which goes first.
 
 ## The four forces
 
@@ -86,15 +86,18 @@ Another researcher said their theory explains a special number in nature (about 
 
 We checked our own work like a strict teacher. Some tests were too easy, like checking 2 + 3 = 3 + 2 and calling it physics. We replaced every one of those with a real test and wrote down honestly what's still missing.
 
-## What we still can't explain
+## Your TV screen
 
-- Why particles weigh exactly what they do
-- The special number 137
-- Dark matter and dark energy, the invisible stuff that seems to fill space
-- Einstein's full gravity equations (we only get Newton's simpler version)
-- Why the very first turn happened
+An OLED TV has millions of tiny dots. In each dot, an electron (a tiny minus charge) meets a "hole" (a missing electron, a tiny plus charge). They cancel out, and the electron drops down an energy step and gives off one packet of light. A big step makes blue light, a middle step green, and a small step red. Mixing those three makes every color on your screen. Every piece of that story (charges, steps, light packets) comes from our rules, and the robot checked the colors come out right.
 
-These are the next adventures.
+## Big mysteries, with clues
+
+- **Why things weigh what they do:** the Higgs field gives particles their weight. The heaviest quark fits perfectly, but we can't yet say why each particle gets its exact amount.
+- **The special number 137:** it comes from mixing two other forces. We don't know why those two have the strengths they do.
+- **Dark matter:** our rules force one kind of particle to have no charge at all, so light and atoms ignore it. That's a great suspect for the invisible stuff in space.
+- **Dark energy:** if empty space itself has a little energy, the universe speeds up as it grows, which is what telescopes see.
+- **Einstein's gravity:** we got the version that explains how the whole universe expands, but not yet his complete equations.
+- **The beginning:** if the past isn't endless, there must be a first moment. Why the past isn't endless is still a mystery.
 
 ## The most important lesson
 

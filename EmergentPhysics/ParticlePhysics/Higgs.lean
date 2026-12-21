@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import AnomalySm.Hypercharge
+public import EmergentPhysics.ParticlePhysics.Hypercharge
 
 @[expose] public section
 
@@ -17,9 +17,9 @@ e (e^c), h (Higgs). The mass terms Q H̃ u^c, Q H d^c and L H e^c must have
 zero total hypercharge.
 -/
 
-namespace AnomalySm.Higgs
+namespace EmergentPhysics.Higgs
 
-open AnomalySm.Hypercharge
+open EmergentPhysics.Hypercharge
 
 /-- Gauge-invariant Higgs mass terms for up quarks, down quarks and leptons. -/
 def Yukawa (q u d l e h : ℤ) : Prop :=
@@ -71,4 +71,4 @@ theorem proton_electron_opposite (q u d l e h : ℤ) (ha : AnomalyFree q u d l e
   subst hq hl
   norm_num
 
-end AnomalySm.Higgs
+end EmergentPhysics.Higgs

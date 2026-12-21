@@ -10,7 +10,7 @@ public import Mathlib
 Units: c = 1.
 -/
 
-namespace AnomalySm.Classical
+namespace EmergentPhysics.Classical
 
 /-! ## Special relativity -/
 
@@ -98,4 +98,4 @@ theorem half_life (N0 k : ℝ) (hk : k ≠ 0) :
   rw [this, Real.exp_neg, Real.exp_log (by norm_num)]
   ring
 
-end AnomalySm.Classical
+end EmergentPhysics.Classical

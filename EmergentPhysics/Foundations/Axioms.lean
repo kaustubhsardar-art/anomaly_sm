@@ -1,8 +1,8 @@
 module
 
 public import Mathlib
-public import AnomalySm.Entropy
-public import AnomalySm.Flux
+public import EmergentPhysics.Foundations.Entropy
+public import EmergentPhysics.Foundations.Flux
 
 @[expose] public section
 
@@ -19,9 +19,9 @@ This file derives old rule 5 (monogamy) from A2 and old rule 6 (flux) from A1.
 Old rule 2 (bridges cannot signal) follows from A1 in `Coupling.bob_cannot_signal`.
 -/
 
-namespace AnomalySm.Axioms
+namespace EmergentPhysics.Axioms
 
-open AnomalySm.Entropy Finset
+open EmergentPhysics.Entropy Finset
 
 /-! ## Old rule 5 emerges from A2 -/
 
@@ -103,4 +103,4 @@ theorem rule6_emerges (T : α → α → ℤ) (ρ : α → ℤ) (hT : ∀ a b, 0
 
 end transfers
 
-end AnomalySm.Axioms
+end EmergentPhysics.Axioms

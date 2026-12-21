@@ -1,53 +1,89 @@
-# Lean 4 Physics: a test-driven theory of everything
+# What if the whole universe follows from 3 rules?
 
-A candidate "theory of everything" built test-first and machine-checked in **Lean 4 + Mathlib**.
+**A theory of everything, built test-first and checked line by line by a computer.**
 
-The theory: the universe is a network of tiny quantum cells that only talk to their neighbors. Space, time and the speed of light come out of that network; entanglement (ER = EPR bridges) shapes space; gravity is the statistics of the information the bridges carry.
+[![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
+![Lean 4](https://img.shields.io/badge/Lean-4-blue)
+![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
+![Theorems](https://img.shields.io/badge/theorems-157-brightgreen)
+![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 
-Every physical claim is a Lean theorem. When a claim fails, Lean proves the counterexample, the theory is revised, and the failed version stays as a regression test.
+Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **157 machine-checked theorems and zero gaps**:
 
-- **142 theorems, 0 `sorry`, 0 warnings.** Only Lean's standard axioms are used.
-- **3 axioms + 1 hypothesis.** Locality, finite capacity, and consistency with minimality; the other rules are derived from them in Lean.
-- **One concrete universe** satisfies the core rules at once, so they are consistent.
+- 🌌 **Time, space and the speed of light**, which aren't put in. Time emerges from a universe that, as a whole, never changes.
+- 🕳️ **Wormholes = entanglement (ER = EPR)**, and a proof that you still can't use them to send messages.
+- ⚛️ **The charges of every particle**: +2/3, −1/3, −1, 0, with no number typed in by hand.
+- 🎨 **Exactly 3 quark colors and 3 generations of matter**, as the smallest numbers that don't break the math.
+- 🍎 **Newton's law of gravity** from counting bits of information, and why gravity is 10³⁶ times weaker than electricity.
+- 📺 **Why your OLED TV glows red, green and blue.**
+- And yes, **1 + 1 = 2**: one step for the computer, hundreds of pages in *Principia Mathematica*.
 
-## Read next
-
-| File | What it is |
-|---|---|
-| [THEORY.md](THEORY.md) | The three axioms, the nine rules derived from them, a coverage map of all physics areas (derived, mechanism or open), the full test log and the skeptic review |
-| [FOR_KIDS.md](FOR_KIDS.md) | The same ideas explained for a curious child |
-
-## What is covered
-
-- **Emergent spacetime:** light cone, causality, the speed limit is reached
-- **ER = EPR:** bridges shape space but cannot carry signals; Bell tests (local ≤ 2, quantum 2√2)
-- **Standard Model:** anomaly cancellation, hypercharges and electric charges derived from Higgs masses and a neutral vacuum (no charge put in by hand), 3 colors and 3 generations as the smallest consistent choices, minimal particle content, sterile right-handed neutrino
-- **Entanglement entropy:** complement symmetry, subadditivity, strong subadditivity, area law
-- **Conservation:** Gauss and Kirchhoff laws, time reversal, Newton's third law, QED charge conservation for all diagrams
-- **Gravity:** Newton's law from entropic gravity, why gravity is weak, black holes, Hawking's area bound
-- **Classical and Nobel physics:** relativity, waves, orbits, Planck, Bohr, Dirac, Feynman, Higgs, asymptotic freedom, neutrino oscillation, Big Bang age
-
-## Build
-
-Requires [elan](https://github.com/leanprover/elan).
-
-```sh
-lake exe cache get   # download prebuilt Mathlib
-lake build
+```mermaid
+flowchart LR
+  A1["A1 Locality<br/>cells only talk to neighbors"] --> T["Time and space<br/>emerge"]
+  A1 --> C["Speed of light<br/>causality, no-signaling"]
+  A1 --> F["Conservation laws<br/>Gauss, Kirchhoff, Newton III"]
+  A2["A2 Finite capacity<br/>each cell is one qubit"] --> E["Entanglement entropy<br/>area law, monogamy"]
+  A2 --> G["Gravity<br/>Newton, black holes, Friedmann"]
+  A3["A3 Consistency<br/>no anomalies, one Higgs, minimal"] --> P["Particle charges<br/>3 colors, 3 generations"]
+  P --> O["Atoms, light,<br/>OLED screens"]
 ```
 
-## Layout
+## The three rules
 
-| Module | Contents |
+1. **Locality.** The universe is a network of tiny cells, and each cell is only affected by its neighbors.
+2. **Finite capacity.** Each cell is a single qubit: it holds at most one bit of entanglement.
+3. **Consistency.** The quantum theory on the cells must not contradict itself, and nature uses the smallest content that works.
+
+Plus one clearly labeled hypothesis for gravity. Everything else is a theorem.
+
+## Why trust it?
+
+- **Every claim is a theorem the computer checks.** No hand-waving, no "it can be shown that".
+- **Failures are kept.** When a version of the theory was wrong, Lean proved the counterexample, the theory was fixed, and the failure stays in the repo as a regression test. Example: the first version let wormholes carry messages faster than light, and Lean caught it.
+- **One concrete toy universe obeys all the core rules at once**, so they can't contradict each other.
+- **A skeptic review is built in.** [docs/THEORY.md](docs/THEORY.md) lists what is derived, what is only a mechanism, and what is still open.
+
+## Is this *the* theory of everything?
+
+Honest answer: **no one can prove that with a computer**. Lean proves that the results *follow from* the rules. Whether the rules describe *our* universe is a question for experiments.
+
+What's still open: why particles have the masses they do, the value of the fine-structure constant (≈ 1/137), how much dark matter and dark energy there is, and Einstein's full field equations. The theory gives a mechanism for each, but no predicted numbers yet. That's where you come in.
+
+## Try it in 60 seconds
+
+```sh
+curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
+git clone https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything
+cd lean4-physics-theory-of-everything
+lake exe cache get && lake build
+```
+
+If it prints `Build completed successfully`, your computer has just re-checked every proof.
+
+## Explore
+
+| | |
 |---|---|
-| `Basic`, `Hypercharge`, `Higgs`, `Colors` | Anomaly cancellation and hypercharge uniqueness |
-| `Substrate`, `Coupling` | Cells, locality, causality, ER bridges, no-signaling |
-| `Entropy` | Bridge-count entropy and monogamy |
-| `Flux` | Charge transport on the lattice |
-| `Classical`, `More`, `Topics`, `Nobel`, `Strong` | Laws the theory must reproduce |
-| `Axioms`, `Fixes`, `Explain` | Theory fixes and rules 7–9 |
-| `Model`, `Zenodo` | A concrete consistent universe; tests of an external preprint's claims |
+| 🧒 [docs/FOR_KIDS.md](docs/FOR_KIDS.md) | The whole theory as a story a 10-year-old can follow |
+| 📜 [docs/THEORY.md](docs/THEORY.md) | Axioms, the coverage map of all physics, every test, the skeptic review |
+| 🧪 [EmergentPhysics/](EmergentPhysics) | The Lean proofs |
 
-## Limits
+```
+EmergentPhysics/
+  Foundations/     the axioms and what emerges: space, time, causality, entropy, conservation
+  ParticlePhysics/ anomalies, Higgs, charges, colors, generations
+  Derivations/     gravity, review fixes, open problems with mechanisms
+  KnownPhysics/    relativity, Newton, waves, Nobel Prize results, OLED screens
+  ExternalClaims/  checks of an external "theory of everything" preprint
+```
 
-Lean proves that results follow from the rules. It cannot prove the rules describe nature; that is for experiment. Particle masses, the fine-structure constant, dark matter and Einstein's full field equations are still open (see the coverage map).
+## Contribute
+
+Open problems are listed in [docs/THEORY.md](docs/THEORY.md#coverage-map-how-each-area-of-physics-fits). The best contributions turn a **Mechanism** row into a **Derived** one, or find a new failure (a SUPERSEDED test) that forces a better theory. Lean checks every pull request in CI.
+
+If this made you think, ⭐ star the repo so others can find it.
+
+---
+
+Keywords: theory of everything, Lean 4, Mathlib, formal verification, machine-checked physics, emergent spacetime, emergent time, ER = EPR, quantum gravity, entropic gravity, Standard Model, anomaly cancellation, Page–Wootters, causal sets, holography.

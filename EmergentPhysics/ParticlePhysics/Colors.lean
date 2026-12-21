@@ -15,7 +15,7 @@ consistency conditions single out N = 3 as the smallest choice.
 Charges are 6 × hypercharge with N colors and Higgs hypercharge h = 3.
 -/
 
-namespace AnomalySm.Colors
+namespace EmergentPhysics.Colors
 
 /-- Anomaly freedom with N colors plus Higgs mass terms. -/
 def Consistent (N q u d l e : ℚ) : Prop :=
@@ -102,4 +102,4 @@ theorem three_generations_smallest :
   by_contra hlt
   interval_cases G <;> simp_all [cpPhases]
 
-end AnomalySm.Colors
+end EmergentPhysics.Colors

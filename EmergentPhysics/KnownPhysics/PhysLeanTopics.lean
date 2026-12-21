@@ -10,7 +10,7 @@ public import Mathlib
 Topic list taken from github.com/HEPLean/PhysLean (`Physlib/`); proofs are ours.
 -/
 
-namespace AnomalySm.Topics
+namespace EmergentPhysics.Topics
 
 open Real
 
@@ -95,4 +95,4 @@ theorem wave_dalembert (f f1 f2 : ℝ → ℝ)
   · exact ((hf (x - t)).comp t dt).congr_deriv (by ring)
   · exact (((hf1 (x - t)).comp t dt).neg).congr_deriv (by ring)
 
-end AnomalySm.Topics
+end EmergentPhysics.Topics

@@ -1,12 +1,12 @@
-name = "anomaly_sm"
+name = "emergent_physics"
 version = "0.1.0"
-defaultTargets = ["anomaly_sm"]
+defaultTargets = ["emergent_physics"]
 
 [[lean_lib]]
-name = "AnomalySm"
+name = "EmergentPhysics"
 
 [[lean_exe]]
-name = "anomaly_sm"
+name = "emergent_physics"
 root = "Main"
 
 [[require]]

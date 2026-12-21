@@ -10,7 +10,7 @@ public import Mathlib.Tactic
 Substrate: cells on a graph, one tick = one local update.
 -/
 
-namespace AnomalySm.Emergent
+namespace EmergentPhysics.Emergent
 
 structure Substrate where
   Cell      : Type
@@ -133,4 +133,4 @@ theorem causal_implies_geometric (S : ERSubstrate) :
   | stay _ ih => exact GReach.stay ih
   | hop hadj _ ih => exact GReach.hop (Or.inl hadj) ih
 
-end AnomalySm.Emergent
+end EmergentPhysics.Emergent

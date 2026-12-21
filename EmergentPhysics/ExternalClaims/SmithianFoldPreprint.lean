@@ -11,7 +11,7 @@ Source: M. Smith, "Theory of Everything Proven in Lean 4 — Smithian Fold
 Theory", Zenodo 10.5281/zenodo.25120662 (v0.12, not peer reviewed).
 -/
 
-namespace AnomalySm.Zenodo
+namespace EmergentPhysics.Zenodo
 
 /-! ## Test 12: the fine-structure fraction -/
 
@@ -62,4 +62,4 @@ theorem nonantisymmetric_flux_fails :
   revert this
   decide
 
-end AnomalySm.Zenodo
+end EmergentPhysics.Zenodo

@@ -10,7 +10,7 @@ public import Mathlib.Tactic
 Unknown charges (6 × Y): q (Q_L), u (u^c), d (d^c), l (L), e (e^c).
 -/
 
-namespace AnomalySm.Hypercharge
+namespace EmergentPhysics.Hypercharge
 
 /-- The four perturbative anomaly conditions for one generation. -/
 def AnomalyFree (q u d l e : ℤ) : Prop :=
@@ -50,4 +50,4 @@ theorem v2_charges_unique (q u d l e : ℤ)
   · left; constructor <;> linarith
   · right; constructor <;> linarith
 
-end AnomalySm.Hypercharge
+end EmergentPhysics.Hypercharge

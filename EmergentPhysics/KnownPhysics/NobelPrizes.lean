@@ -11,7 +11,7 @@ Each test proves the mathematical heart of a prize-winning result. Purely
 experimental prizes have no theorem to check and are not listed.
 -/
 
-namespace AnomalySm.Nobel
+namespace EmergentPhysics.Nobel
 
 open Real
 
@@ -101,4 +101,4 @@ theorem chsh_quantum_violates : (2 : ℝ) < 2 * sqrt 2 := by
   have h := Real.mul_self_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
   nlinarith [Real.sqrt_nonneg 2]
 
-end AnomalySm.Nobel
+end EmergentPhysics.Nobel

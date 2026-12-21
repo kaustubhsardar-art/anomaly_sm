@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import AnomalySm.Flux
+public import EmergentPhysics.Foundations.Flux
 
 @[expose] public section
 
@@ -11,7 +11,7 @@ public import AnomalySm.Flux
 Each theorem here replaces a near-trivial identity with a real derivation.
 -/
 
-namespace AnomalySm.Strong
+namespace EmergentPhysics.Strong
 
 open Real Finset
 
@@ -205,4 +205,4 @@ theorem hubble_age :
     (3086 * 10 ^ 16 / 70 : ℚ) / (3156 * 10 ^ 4) < 15 * 10 ^ 9 := by
   norm_num
 
-end AnomalySm.Strong
+end EmergentPhysics.Strong

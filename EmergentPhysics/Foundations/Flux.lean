@@ -10,7 +10,7 @@ public import Mathlib
 `J a b` is the charge that flows from cell `a` into cell `b` in one tick.
 -/
 
-namespace AnomalySm.Flux
+namespace EmergentPhysics.Flux
 
 open Finset
 
@@ -142,4 +142,4 @@ theorem nonneg_preserved {J : α → α → ℤ} (hJ : Antisymm J) (ρ : α → 
   simp only [step, e]
   linarith
 
-end AnomalySm.Flux
+end EmergentPhysics.Flux

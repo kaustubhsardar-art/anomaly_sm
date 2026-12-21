@@ -10,7 +10,7 @@ public import Mathlib
 Units: c = 1.
 -/
 
-namespace AnomalySm.More
+namespace EmergentPhysics.More
 
 /-- Test 25 (GREEN): mass–energy relation. With E = γm and p = γmv,
     E² − p² = m², so a particle at rest has E = m (E = mc²). -/
@@ -56,4 +56,4 @@ theorem one_plus_one : (1 : ℕ) + 1 = 2 := rfl
 /-- Test 0b (GREEN): 1 + 1 = 2 also holds in the real numbers. -/
 theorem one_plus_one_real : (1 : ℝ) + 1 = 2 := by norm_num
 
-end AnomalySm.More
+end EmergentPhysics.More
