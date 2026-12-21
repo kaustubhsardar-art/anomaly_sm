@@ -210,4 +210,19 @@ theorem comb_lines_resolved : π ^ 2 / (120 * (log 2) ^ 2) < 1 / 5 := by
   rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
   nlinarith [pi_pos]
 
+/-- Test N1d (GREEN): the comb with greybody factors and every species a heavy
+black hole emits. Below the neutrino masses only photons and gravitons escape.
+Page (1976, Phys. Rev. D 13, 198) gives about 17% and 2% of
+2.011e-4 ħc⁶/(G²M²), so about 3.8e-5 ħc⁶/(G²M²) together, 1.84 times the bare
+photon power of N1b. Using 4e-5 for margin, rate over spacing is below 1/2
+(about 0.33). The Page coefficient is cited, not derived. -/
+theorem comb_resolved_page :
+    (4e-5 * 15360 * π) * (π ^ 2 / (120 * (log 2) ^ 2)) < 1 / 2 := by
+  have hp := pi_lt_d2
+  have hl := log_two_gt_d9
+  have h0 : 0 < log 2 := log_pos (by norm_num)
+  have hpos := pi_pos
+  rw [mul_div_assoc', div_lt_div_iff₀ (by positivity) (by norm_num)]
+  nlinarith [mul_pos hpos hpos, sq_nonneg (log 2)]
+
 end EmergentPhysics.New

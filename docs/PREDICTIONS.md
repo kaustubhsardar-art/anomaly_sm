@@ -15,7 +15,7 @@ All four are Rules + physics. Inputs: Bekenstein-Mukhanov area quantization, ful
 | N3 | Black-hole masses come in a ladder M₁, √2 M₁, √3 M₁, … | `mass_ladder` | Same ladder with a different M₁ for g = 3 | Not directly testable; it is the source of N1 |
 | N4 | Among Hawking emission lines at ħω = n · ln 2 · kT, the fourth is nearest the 2.821 kT Wien peak (brightness not proved) | `fourth_line_brightest` | For g = 3, lines sit at n · 1.10 kT and the third is nearest the peak | Spectrum of a black hole's final seconds |
 
-Caveats. N4 uses the bare thermal peak (2.821 kT) and ignores greybody factors, which reshape the spectrum. The lines in N1 are narrow enough to resolve: emission rate over spacing is about 0.17 for every mass (N1b, N1c), though greybody factors and other species are not included. Bekenstein's own favorite was g = 2, so the value is not unheard of; what is new is that it follows here from rule 2 and the second law (test 116) rather than being chosen freely.
+Caveats. N4 uses the bare thermal peak (2.821 kT) and ignores greybody factors, which reshape the spectrum. The lines in N1 are narrow enough to resolve: emission rate over spacing is about 0.17 for every mass (N1b, N1c), and about 0.33 with Page's greybody factors for photons and gravitons (N1d). Bekenstein's own favorite was g = 2, so the value is not unheard of; what is new is that it follows here from rule 2 and the second law (test 116) rather than being chosen freely.
 
 Two earlier versions were wrong. The first comb used one nat of entropy per step (4Għ/c³) instead of one bit, which gave 21 Hz. The first lightest-black-hole result used the horizon area in Planck units instead of its bit count, which gave 0.141 Planck masses. Both are kept in the code as superseded.
 
@@ -48,7 +48,7 @@ The rules force all of these together, while rivals each disagree with at least 
 
 ## What would rule the theory out
 
-- No comb near the N1 spacing in a high signal-to-noise ringdown, but only if the lines are narrower than their spacing: Γ < Δf, i.e. Q > f/Δf. The line width is now computed (N1b, N1c): the emission rate divided by the spacing is π²/(120 ln² 2) ≈ 0.17 for every mass, so the lines stay separate (photons only, no greybody factor; other species raise it by a factor of a few).
+- No comb near the N1 spacing in a high signal-to-noise ringdown, but only if the lines are narrower than their spacing: Γ < Δf, i.e. Q > f/Δf. The line width is now computed (N1b, N1c): the emission rate divided by the spacing is π²/(120 ln² 2) ≈ 0.17 for every mass, so the lines stay separate (about 0.33 once Page's greybody factors for photons and gravitons are included, N1d).
 - Any confirmed energy dependence of the speed of light.
 - Dark energy: |w + 1| < 0.05 is consistent. DESI-style w0wa evidence, at more than 5σ, for a drift larger than the fluctuation size, or Λ far from 1/√V, would rule it out.
 - Proton decay at grand-unification rates, a charged Higgs, or a fourth generation.

@@ -219,4 +219,4 @@ Unsolved in the field, or needing a formalization effort far larger than this pr
 | Different clocks agreeing | Causality relative to one clock proved (120) |
 | Dark matter | Not predicted |
 | Size of Λ | Within a factor of 1000 |
-| Comb with all species and greybody | N1b uses photons only |
+| Comb with all species and greybody | Rate over spacing about 0.33 with Page's greybody data (N1d, coefficient cited) |
