@@ -87,7 +87,7 @@ Was there a first moment? A moment is one reading of the universe's clock, and t
 - Dark energy, which makes the universe grow faster, comes from the boxes being scattered at random. We got its size right to within a factor of 3, and we predict it changes very slowly.
 - Neutrinos are their own mirror twins.
 - Protons never fall apart.
-- When two black holes crash, they ring like a bell, but with evenly spaced notes, like the teeth of a comb, about 15 per second apart for the ones our detectors hear. If the notes are too blurry, we would not see the comb even if it is there.
+- When two black holes crash, the new black hole rings like a bell. Its ordinary ringing is not evenly spaced. But we predict it can only soak up waves at certain evenly spaced notes, like the teeth of a comb, about 15 per second apart for the black holes our detectors hear. We checked that the teeth are sharp enough to tell apart.
 - Tiny black holes, as heavy as a mountain, may have formed in the Big Bang and should be exploding now.
 - A ball 1 metre wide can never remember more than about 10⁷⁰ bits.
 
