@@ -62,3 +62,7 @@ Lean checks that each conclusion follows from its stated hypotheses. It does not
 - Closed: the Bogoliubov ratio, now proved from the horizon continuation (123e, 123f), so the Unruh temperature needs no cited step beyond the mode form λ^(iw).
 - Closed: Weinberg's operator, now shown the unique dimension-5 term by checking all fermion pairs (130c), for hypercharge and colour; SU(2) and Lorentz structure not checked.
 - Still cited: the linearized Raychaudhuri equation (needs Lorentzian geometry, absent from Mathlib), Page's greybody numbers (numerical scattering), Cartan's classification (a Mathlib-scale project), Sorkin's order-one coefficient (not fixed by any argument known).
+
+## v31
+
+- Closed: the linearized Raychaudhuri equation, derived from geodesic deviation by matrix algebra (123g, 123h), plus the full form with shear and rotation (123i). Curvature enters only through the deviation equation ξ'' = −Rξ, which is how curvature is measured. Gravity's chain from the cells to Einstein's equations now has no cited step except that definition and the mode form λ^(iw).

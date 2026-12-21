@@ -141,4 +141,52 @@ theorem bogoliubov_ratio (w : ℝ) :
 
 end Continuation
 
+section Raychaudhuri
+open Matrix
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- Test 123g (GREEN): the Raychaudhuri equation from geodesic deviation, with no
+    spacetime geometry library needed. Neighbouring light rays separate by ξ;
+    curvature is defined operationally by the deviation equation ξ'' = −Rξ (R the
+    tidal matrix R^a_{bcd}kᵇkᵈ). Collect the solutions in a matrix J and write
+    J' = BJ. With the product rule J'' = B'J + BJ', invertible J forces
+    B' = −R − B², the matrix Raychaudhuri (Riccati) equation. -/
+theorem riccati_from_deviation (J J₁ J₂ B B₁ R : Matrix n n ℝ) (hJ : IsUnit J.det)
+    (h1 : J₁ = B * J) (hprod : J₂ = B₁ * J + B * J₁) (hdev : J₂ = -R * J) :
+    B₁ = -R - B * B := by
+  have h : (B₁ + B * B + R) * J = 0 := by
+    have := hprod.symm.trans hdev
+    rw [h1] at this
+    calc (B₁ + B * B + R) * J = B₁ * J + B * (B * J) + R * J := by
+          simp only [Matrix.add_mul, Matrix.mul_assoc]
+      _ = 0 := by rw [this]; simp
+  have hJ' : J * J⁻¹ = 1 := Matrix.mul_nonsing_inv J hJ
+  have : B₁ + B * B + R = 0 := by
+    calc B₁ + B * B + R = (B₁ + B * B + R) * J * J⁻¹ := by rw [Matrix.mul_assoc, hJ', Matrix.mul_one]
+      _ = 0 := by rw [h]; simp
+  calc B₁ = (B₁ + B * B + R) - B * B - R := by abel
+    _ = -R - B * B := by rw [this]; abel
+
+/-- Test 123h (GREEN): Jacobson starts with no expansion, shear or rotation
+    (B = 0), so the trace gives θ' = −tr R = −R_ab kᵃkᵇ: the linearized
+    Raychaudhuri equation that 123c used, now derived. -/
+theorem raychaudhuri_linear (B B₁ R : Matrix n n ℝ) (h : B₁ = -R - B * B) (h0 : B = 0) :
+    trace B₁ = -trace R := by
+  rw [h, h0]; simp
+
+/-- Test 123i (GREEN): the full equation. For the 2 × 2 transverse block,
+    tr(B²) = θ²/2 + shear² − rotation², so θ' = −θ²/2 − σ² + ω² − R_ab kᵃkᵇ. -/
+theorem trace_sq_split (a b c d : ℝ) :
+    let θ := a + d
+    let σ₁ := (a - d) / 2
+    let σ₂ := (b + c) / 2
+    let ω := (b - c) / 2
+    trace (!![a, b; c, d] * !![a, b; c, d]) = θ ^ 2 / 2 + 2 * (σ₁ ^ 2 + σ₂ ^ 2) - 2 * ω ^ 2 := by
+  intro θ σ₁ σ₂ ω
+  simp only [θ, σ₁, σ₂, ω, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  simp; ring
+
+end Raychaudhuri
+
 end EmergentPhysics.Jacobson
