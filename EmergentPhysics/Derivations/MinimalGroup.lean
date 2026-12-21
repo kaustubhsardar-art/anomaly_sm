@@ -19,8 +19,11 @@ representations). Deriving that from rules 1 to 3 is open.
 
 Inside the SU(n) family the two minimality facts are proved below from scratch
 (tests 118 to 118g): SU(2) is the smallest non-abelian SU(n), and SU(3) the
-smallest SU(n) with a complex fundamental representation. Only the comparison
-with the other families (SO, Sp, exceptional) still uses the cited list.
+smallest SU(n) with a complex fundamental representation. Tests 119 to 119c handle
+the orthogonal and symplectic families. What still uses the cited list: that
+the four classical families and five exceptional algebras are all there is, the
+facts about the exceptional ones (only E6, of dimension 78, has complex
+representations), and that 119 and 119b speak about defining representations.
 -/
 
 namespace EmergentPhysics.MinimalGroup
@@ -149,6 +152,53 @@ theorem su2_nonabelian : ∃ A ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ,
     have := congrFun (congrFun h 0) 1
     simp at this
     have h2 := congrArg Complex.im this; simp at h2; norm_num at h2
+
+/-! ## The other classical families -/
+
+/-- Test 119 (GREEN): a real matrix, such as any SO(n) element, has real trace, so
+    the defining representation of SO(n) is self-conjugate. -/
+theorem real_trace_real {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n ℝ) :
+    (M.map (↑· : ℝ → ℂ)).trace.im = 0 := by
+  simp [Matrix.trace]
+
+/-- Test 119b (GREEN): a unitary matrix that preserves an invertible bilinear form
+    J (Uᵀ J U = J), such as any compact Sp(n) element, has real trace: J U J⁻¹ is
+    the complex conjugate of U. So the defining representation of Sp(n) is
+    self-conjugate. -/
+theorem symplectic_trace_real {n : Type*} [Fintype n] [DecidableEq n]
+    (U J : Matrix n n ℂ) (hJ : IsUnit J.det)
+    (hu : U ∈ Matrix.unitaryGroup n ℂ) (hs : Uᵀ * J * U = J) : U.trace.im = 0 := by
+  rw [Matrix.mem_unitaryGroup_iff] at hu
+  have hsu : star U * U = 1 := mul_eq_one_comm.mp hu
+  -- transpose of U*U^H = 1 gives (conj U) * U^T = 1
+  have hc : U.map (starRingEnd ℂ) * Uᵀ = 1 := by
+    have e : (star U)ᵀ = U.map (starRingEnd ℂ) := by
+      ext i j; simp [Matrix.star_apply]
+    have := congrArg Matrix.transpose hu
+    rw [Matrix.transpose_mul, Matrix.transpose_one, e] at this
+    exact this
+  -- J U = conj U ... from U^T J U = J: multiply on left by conj U
+  have key : J * U = U.map (starRingEnd ℂ) * J := by
+    calc J * U = (U.map (starRingEnd ℂ) * Uᵀ) * J * U := by rw [hc, Matrix.one_mul]
+      _ = U.map (starRingEnd ℂ) * (Uᵀ * J * U) := by simp only [Matrix.mul_assoc]
+      _ = U.map (starRingEnd ℂ) * J := by rw [hs]
+  have ht : U.trace = (U.map (starRingEnd ℂ)).trace := by
+    have h1 : J * U * J⁻¹ = U.map (starRingEnd ℂ) := by
+      rw [key, Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hJ, Matrix.mul_one]
+    rw [← h1, Matrix.trace_mul_cycle, Matrix.nonsing_inv_mul _ hJ, Matrix.one_mul]
+  have hconj : (U.map (starRingEnd ℂ)).trace = starRingEnd ℂ U.trace := by
+    simp [Matrix.trace, map_sum]
+  rw [hconj] at ht
+  have := congrArg Complex.im ht
+  simp at this; linarith
+
+/-- Test 119c (GREEN): SO(n) spinors can be complex only for n = 4k + 2 with
+    k ≥ 1, and then so(n) has dimension n(n − 1)/2 > 8 = dim su(3). So no
+    orthogonal algebra beats SU(3). -/
+theorem complex_spinor_too_big (k : ℕ) (hk : 1 ≤ k) :
+    8 < (4 * k + 2) * (4 * k + 1) / 2 := by
+  have : 30 ≤ (4 * k + 2) * (4 * k + 1) := by nlinarith
+  omega
 
 end EmergentPhysics.MinimalGroup
 
