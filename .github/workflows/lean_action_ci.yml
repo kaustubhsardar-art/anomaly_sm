@@ -12,3 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
+      - name: No sorry in the sources
+        run: |
+          if grep -rnw --include='*.lean' 'sorry' EmergentPhysics ToEBenchmark; then
+            echo "sorry found"; exit 1
+          fi
+      - name: README theorem count matches the sources
+        run: |
+          n=$(bash scripts/count_theorems.sh)
+          grep -q "It has $n theorems" README.md || { echo "README count is stale, sources have $n"; exit 1; }

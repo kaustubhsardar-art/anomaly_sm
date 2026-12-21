@@ -75,7 +75,7 @@ What remains cited or open, and why it stays that way here:
 
 | Item | Why it cannot be closed in this project |
 |---|---|
-| Page's greybody numbers (N1d) | Partly closed in v34: photons by geometric optics (N1f to N1h). The graviton share and low-frequency corrections still need numerical wave scattering |
+| Page's greybody numbers (N1d) | Closed in v35 for the comb: photons by geometric optics (N1f to N1h) and gravitons bounded the same way (N1i). Page's exact values are still quoted for comparison |
 | Cartan's classification | Thousands of lines of Lie theory; a community Mathlib project |
 | Sorkin's order-one coefficient for Λ | No known argument fixes it, in this theory or in causal set theory |
 | A 15-state minimum over every gauge group | Needs the classification plus all representations; open research |

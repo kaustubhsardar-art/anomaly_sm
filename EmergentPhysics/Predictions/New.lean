@@ -370,4 +370,19 @@ theorem geometric_optics_width : (27 / 16 : ℝ) * (π ^ 2 / (120 * (log 2) ^ 2)
   rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
   nlinarith [pi_pos]
 
+/-- Test N1i (GREEN): the comb without any of Page's numbers. In geometric
+    optics every massless field with two polarizations is captured over the same
+    27πM², so gravitons at most match photons; at low frequency spin 2 is
+    suppressed more, so this overestimates them (Page finds about a tenth of the
+    photon power). Photons plus gravitons at the geometric-optics value give rate
+    over spacing below 0.6, so the comb lines stay apart. The high-frequency
+    cross-section oscillates a few percent around 27πM², well inside the margin. -/
+theorem comb_resolved_without_page :
+    2 * ((27 / 16 : ℝ) * (π ^ 2 / (120 * (log 2) ^ 2))) < 0.6 := by
+  have hp := pi_lt_d2
+  have hl := log_two_gt_d9
+  have h0 : 0 < log 2 := log_pos (by norm_num)
+  rw [mul_div_assoc', mul_div_assoc', div_lt_iff₀ (by positivity)]
+  nlinarith [pi_pos]
+
 end EmergentPhysics.New

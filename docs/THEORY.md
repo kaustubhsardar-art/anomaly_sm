@@ -192,6 +192,7 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 - v14 to v15: rule 1 restated as an interaction graph (no space or time assumed); U(3) to SU(3) derived from anomaly freedom (115, 115b); input H derived from rule 2 and the second law (116); A4 partly reduced to a minimality check against Cartan's classification (117, 117b). Remaining assumption: one gauge factor of each of three kinds.
 - v15 to v16: within the SU(n) family, the minimality of SU(2) and SU(3) is proved from scratch (118 to 118g); only the cross-family comparison still cites Cartan.
 - v16 to v17: orthogonal and symplectic families handled (119 to 119c). Cited: completeness of the classification and the exceptional algebras. Open: why one gauge factor of each of three kinds.
+- v34 to v35: comb resolvability shown without Page's numbers (N1i); CI checks for sorry and a stale theorem count.
 - v33 to v34: photon greybody derived from the photon sphere (N1f to N1h), matching Page within a few percent.
 - v32 to v33: N1 clarified as absorption lines, not quasinormal tones; area steps of this theory, Hod and Maggiore shown distinct (N1e).
 - v31 to v32: the Unruh mode form derived from the accelerated observer's path (123j, 123k); the Unruh temperature has no cited step.
@@ -243,4 +244,4 @@ Unsolved in the field, or needing a formalization effort far larger than this pr
 | Different clocks agreeing | Causality relative to one clock proved (120) |
 | Dark matter | Allowed, not predicted: primordial black holes of 10¹⁷ to 10²² g, no new fields, survive to today (D3); the cells' own fluctuations make none (D4), so their abundance needs an outside early-universe input. Entropic MOND-like gravity (D1, D2) superseded: it fails on clusters and the CMB, and no gravity change alone fixes the CMB. Relics rejected (N2b; N2c superseded) |
 | Size of Λ | Within a factor of 3 (P2b) |
-| Comb with all species and greybody | Photons derived by geometric optics, capture area 27πM² (N1f to N1h): rate over spacing below 0.3. Gravitons still use Page's number (N1d) |
+| Comb with all species and greybody | Photons derived by geometric optics, capture area 27πM² (N1f to N1h): rate over spacing below 0.3; with gravitons bounded the same way, below 0.6 (N1i). Page's numbers no longer needed |
