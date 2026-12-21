@@ -217,6 +217,6 @@ Unsolved in the field, or needing a formalization effort far larger than this pr
 | Cartan classification in Lean | SU, SO, Sp facts proved (118 to 119c); completeness and exceptional algebras cited |
 | 3+1D space from a random graph | C2 assumes a flat background, 1+1D only |
 | Different clocks agreeing | Causality relative to one clock proved (120) |
-| Dark matter | Not predicted |
+| Dark matter | Not predicted. Checked and rejected: a one-bit black hole (N2) can emit its last bit, so no stable relic follows. Asteroid-mass primordial black holes remain allowed, not predicted |
 | Size of Λ | Within a factor of 3 (P2b) |
 | Comb with all species and greybody | Rate over spacing about 0.33 with Page's greybody data (N1d, coefficient cited) |
