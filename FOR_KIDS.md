@@ -25,9 +25,9 @@ Imagine the universe is made of tiny boxes, far too small to see. Each box holds
 2. **Some boxes are secret twins**, joined by an invisible thread (a tiny wormhole). The twins always match, but you can't send a message along the thread. Our first guess allowed messages, and the robot showed that would break the speed limit, so we fixed it.
 3. **Each box can have only one twin.** One best friend per box. Our first guess allowed two, and the robot caught it.
 4. **Boxes pass marbles (electric charge) to their neighbors.** No marble is ever lost or made from nothing, and you can't give away a marble you don't have.
-5. **The tiny particles have charges that balance perfectly**, like a see-saw. The robot found there's only one way to balance them, and it's exactly the way real particles are.
+5. **The tiny particles have charges that balance perfectly**, like a see-saw. We don't tell the robot any charges. We only say two things: every particle gets its weight from the same Higgs field, and empty space has no charge. From just that, the robot found the only way the charges can balance, and it's exactly the way real particles are, down to the electron's charge.
 6. **Each bubble of space can only hold so many secrets**, like a jar that only fits so many marbles. Things fall because the universe likes to spread its secrets out. That's gravity, and the robot checked it gives Newton's famous law.
-7. **There are exactly 3 "colors" of quark.** Not because we chose 3, but because with any other number, atoms wouldn't be neutral.
+7. **There are 3 "colors" of quark and 3 families of particles.** The number of colors has to be odd, or the math breaks, and it has to be at least 2, or quarks would fly apart. Three is the smallest number that works. For families, you need at least 3 so that matter can beat antimatter in the early universe. Otherwise everything would have cancelled out, and we wouldn't be here!
 8. **Up close, everything is boxes. From far away, it looks smooth**, like a picture made of pixels.
 
 We also built a little pretend universe and checked that the rules all work there together, so they never fight each other. Then we checked the box and marble rules on rings of boxes of every size, not just one small example.

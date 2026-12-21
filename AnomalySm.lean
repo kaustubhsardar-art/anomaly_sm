@@ -13,3 +13,5 @@ import AnomalySm.Fixes
 import AnomalySm.Strong
 import AnomalySm.Explain
 import AnomalySm.Coupling
+import AnomalySm.Higgs
+import AnomalySm.Colors

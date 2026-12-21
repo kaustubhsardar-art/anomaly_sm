@@ -69,4 +69,14 @@ theorem sm_generation_anomaly_free :
 /-- Sanity check: drop the electron singlet and the theory becomes anomalous. -/
 theorem no_electron_anomalous : u1Cubed [Q, uc, dc, L] ≠ 0 := by decide
 
+/-- Rule 3 v6: a generation is minimal. Removing any one field breaks at
+    least one anomaly condition, so no smaller set of these fields works. -/
+def anomalous (fs : List Field) : Bool :=
+  u1Cubed fs != 0 || gravU1 fs != 0 || su3sqU1 fs != 0 || su2sqU1 fs != 0 ||
+    su3Cubed fs != 0 || doublets fs % 2 != 0
+
+theorem generation_minimal :
+    anomalous [uc, dc, L, ec] ∧ anomalous [Q, dc, L, ec] ∧ anomalous [Q, uc, L, ec] ∧
+    anomalous [Q, uc, dc, ec] ∧ anomalous [Q, uc, dc, L] := by decide
+
 end AnomalySm

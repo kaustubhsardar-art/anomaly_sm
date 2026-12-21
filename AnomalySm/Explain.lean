@@ -46,9 +46,9 @@ theorem gravity_weak_planck (G m ħ c mP : ℝ) (hG : G ≠ 0) (hħ : ħ ≠ 0) 
   rw [div_pow, hmP]
   field_simp
 
-/-- Test 73 (GREEN), rule 8: with N colors, SU(2)²·U(1) anomaly freedom gives
-    N·y_Q = 1/2. Requiring a neutral hydrogen atom (proton uud charge +1)
-    then forces N = 3. -/
+/-- Superseded by `Colors.three_is_smallest`: circular. It assumes the proton
+    is uud (three quarks), which already means N = 3. With N colors a baryon
+    has N quarks, and every odd N gives neutral hydrogen (`Colors`, test 86). -/
 theorem three_colors (N yQ : ℚ) (hanom : N * yQ - 1 / 2 = 0)
     (hproton : 2 * (1 / 2 + yQ) + (-1 / 2 + yQ) = 1) : N = 3 := by
   have hy : yQ = 1 / 6 := by linarith

@@ -6,7 +6,7 @@ The theory: the universe is a network of tiny quantum cells that only talk to th
 
 Every physical claim is a Lean theorem. When a claim fails, Lean proves the counterexample, the theory is revised, and the failed version stays as a regression test.
 
-- **120 theorems, 0 `sorry`, 0 warnings.** Only Lean's standard axioms are used.
+- **136 theorems, 0 `sorry`, 0 warnings.** Only Lean's standard axioms are used.
 - **9 rules** (axioms), each justified by a test showing what breaks without it.
 - **One concrete universe** satisfies the core rules at once, so they are consistent.
 
@@ -21,7 +21,7 @@ Every physical claim is a Lean theorem. When a claim fails, Lean proves the coun
 
 - **Emergent spacetime:** light cone, causality, the speed limit is reached
 - **ER = EPR:** bridges shape space but cannot carry signals; Bell tests (local ≤ 2, quantum 2√2)
-- **Standard Model:** anomaly cancellation, hypercharges and electric charges derived, exactly 3 quark colors, sterile right-handed neutrino
+- **Standard Model:** anomaly cancellation, hypercharges and electric charges derived from Higgs masses and a neutral vacuum (no charge put in by hand), 3 colors and 3 generations as the smallest consistent choices, minimal particle content, sterile right-handed neutrino
 - **Entanglement entropy:** complement symmetry, subadditivity, strong subadditivity, area law
 - **Conservation:** Gauss and Kirchhoff laws, time reversal, Newton's third law, QED charge conservation for all diagrams
 - **Gravity:** Newton's law from entropic gravity, why gravity is weak, black holes, Hawking's area bound
@@ -40,7 +40,7 @@ lake build
 
 | Module | Contents |
 |---|---|
-| `Basic`, `Hypercharge` | Anomaly cancellation and hypercharge uniqueness |
+| `Basic`, `Hypercharge`, `Higgs`, `Colors` | Anomaly cancellation and hypercharge uniqueness |
 | `Substrate`, `Coupling` | Cells, locality, causality, ER bridges, no-signaling |
 | `Entropy` | Bridge-count entropy and monogamy |
 | `Flux` | Charge transport on the lattice |
