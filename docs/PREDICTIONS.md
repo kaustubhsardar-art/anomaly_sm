@@ -15,13 +15,13 @@ All four are Rules + physics. Inputs: Bekenstein-Mukhanov area quantization, ful
 | N3 | Black-hole masses come in a ladder M₁, √2 M₁, √3 M₁, … | `mass_ladder` | Same ladder with a different M₁ for g = 3 | Not directly testable; it is the source of N1 |
 | N4 | Among Hawking emission lines at ħω = n · ln 2 · kT, the fourth is nearest the 2.821 kT Wien peak (brightness not proved) | `fourth_line_brightest` | For g = 3, lines sit at n · 1.10 kT and the third is nearest the peak | Spectrum of a black hole's final seconds |
 
-Caveats. N4 uses the bare thermal peak (2.821 kT) and ignores greybody factors, which reshape the spectrum. Whether the lines in N1 are narrow enough to resolve depends on how fast the black hole emits, which this theory does not compute. Bekenstein's own favorite was g = 2, so the value is not unheard of; what is new is that it follows here from H rather than being chosen freely; H itself is an assumption.
+Caveats. N4 uses the bare thermal peak (2.821 kT) and ignores greybody factors, which reshape the spectrum. Whether the lines in N1 are narrow enough to resolve depends on how fast the black hole emits, which this theory does not compute. Bekenstein's own favorite was g = 2, so the value is not unheard of; what is new is that it follows here from rule 2 and the second law (test 116) rather than being chosen freely.
 
 Two earlier versions were wrong. The first comb used one nat of entropy per step (4Għ/c³) instead of one bit, which gave 21 Hz. The first lightest-black-hole result used the horizon area in Planck units instead of its bit count, which gave 0.141 Planck masses. Both are kept in the code as superseded.
 
 ## What the theory reproduces
 
-These follow from the rules and the inputs A4 and H, as marked in the README. Each was predicted earlier by the source listed, so passing them shows consistency, not discovery.
+These follow from the rules, the cell algebra A4, and the second law, as marked in the README. Each was predicted earlier by the source listed, so passing them shows consistency, not discovery.
 
 | Result | Why it follows here | Predicted earlier by | Status (Dec 2026) |
 |---|---|---|---|
