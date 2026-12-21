@@ -183,4 +183,31 @@ theorem lightest_black_hole_from_last_bit (M : ℝ)
   have : log 2 * 1 * 1 / (4 * π * 1) = log 2 / (4 * π) := by ring
   linarith
 
+/-- Test N1b (GREEN): how wide are the comb lines? Take the Hawking power
+P = ħc⁶/(15360πG²M²) (photons only, no greybody factor), the one-bit quantum
+E = log 2·ħc³/(8πGM) and the line spacing f = E/h. The rate at which quanta
+leave, P/E, divided by the spacing is π²/(120 (log 2)²), the same for every
+mass. The natural line width is this rate over 2π, so smaller still. -/
+theorem comb_width_ratio (ħ c G M : ℝ) (hħ : 0 < ħ) (hc : 0 < c) (hG : 0 < G) (hM : 0 < M) :
+    let P := ħ * c ^ 6 / (15360 * π * G ^ 2 * M ^ 2)
+    let E := log 2 * ħ * c ^ 3 / (8 * π * G * M)
+    let f := E / (2 * π * ħ)
+    (P / E) / f = π ^ 2 / (120 * (log 2) ^ 2) := by
+  intro P E f
+  have h2 : 0 < log 2 := log_pos (by norm_num)
+  simp only [P, E, f]
+  field_simp
+  ring
+
+/-- Test N1c (GREEN): that ratio is below 1/5, so the lines do not merge: the
+comb is resolvable in principle, for black holes of any mass. Caveats: other
+particle species raise the rate by a factor of a few, and greybody factors are
+not included. -/
+theorem comb_lines_resolved : π ^ 2 / (120 * (log 2) ^ 2) < 1 / 5 := by
+  have hp := pi_lt_d2
+  have hl := log_two_gt_d9
+  have h0 : 0 < log 2 := log_pos (by norm_num)
+  rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
+  nlinarith [pi_pos]
+
 end EmergentPhysics.New

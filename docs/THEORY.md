@@ -126,6 +126,7 @@ The gap sizes are measured properties of the molecules, not predictions.
 | `Classical` | 8a interval; 8b velocity addition; 9b constant force; 10a Coulomb third law; 11a charges; 11b beta-decay charge; 11d decay law; 11e half-life |
 | `Saturation` | 116 horizon cells are full: rule 2 plus the second law replace input H |
 | `MinimalGroup` | 117, 117b (check, cited Cartan classification) SU(2) is the smallest simple algebra, SU(3) the smallest with complex representations; 118 to 118g (proved) SU(2) traces are real, SU(n) has a complex fundamental iff n ≥ 3, SU(1) trivial, SU(2) non-abelian; 119 to 119c (proved) SO and Sp defining representations have real trace, complex SO spinors need dimension at least 15 |
+| `ClockCausality` | 120 causality holds relative to an internal clock; the step count is a clock reading |
 | `Unimodular` | 115 with minimal content only hypercharge is an anomaly-free U(1), so rule 3 turns U(3) into SU(3); 115b hypercharge itself passes |
 | `OpenProblems` | 102 top Yukawa near 1; 103 α from electroweak couplings; 104 a right-handed neutrino, if added, has Y = 0 (conditional); 105 vacuum energy accelerates expansion; 106 Friedmann equation; 107 a finite past has a first event; 107b SUPERSEDED (records-based); 107c first moment for record-ordered sets; 107d first moment from clock capacity |
 | `OLED` | 108 red, green and blue emitters are visible; 109 gap window; 110 recombination conserves charge; 111 wider gap is bluer |
@@ -171,10 +172,10 @@ The gap sizes are measured properties of the molecules, not predictions.
 | R5 was described as deriving the entropy step | Reworded: the step is a hypothesis consistent with Unruh |
 | R4 used one unit per Planck area, N1 and N2 one bit per 4 ln 2 | R4 superseded by R4b; H stated explicitly |
 | "Sterile neutrino is dark matter" | Removed: 65 and 104 are conditional, dark matter is Open |
-| C2 covers only 1+1D Poisson counts | Stated. Also: A1 has no external clock, yet the cell update is phrased per global step; how a global step clock fits a timeless state is not formalized |
+| C2 covers only 1+1D Poisson counts | Stated. The per-step update is not a global time: the step is the reading of an internal Page-Wootters clock, and causality holds relative to it (test 120). Still open: showing that different choices of clock subsystem give consistent slicings. |
 | 107d needs a bounded injective clock | Stated as an assumption beyond A2; the moment is minimal, not unique |
 | N4 "brightest" | Reworded to nearest the Wien peak; brightness is not proved |
-| Comb non-detection as a falsifier | Conditional on Γ < Δf; the line width is not computed |
+| Comb non-detection as a falsifier | Line width computed (N1b, N1c): rate over spacing ≈ 0.17 at every mass, photons only, no greybody |
 
 Lean proves the reasoning is valid. Whether the rules describe our universe is for experiment to decide.
 
@@ -184,6 +185,7 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 - v14 to v15: rule 1 restated as an interaction graph (no space or time assumed); U(3) to SU(3) derived from anomaly freedom (115, 115b); input H derived from rule 2 and the second law (116); A4 partly reduced to a minimality check against Cartan's classification (117, 117b). Remaining assumption: one gauge factor of each of three kinds.
 - v15 to v16: within the SU(n) family, the minimality of SU(2) and SU(3) is proved from scratch (118 to 118g); only the cross-family comparison still cites Cartan.
 - v16 to v17: orthogonal and symplectic families handled (119 to 119c). Cited: completeness of the classification and the exceptional algebras. Open: why one gauge factor of each of three kinds.
+- v17 to v18: comb line width computed (N1b, N1c); the lines are resolvable at every mass. The step clock is placed inside the timeless state (120).
 - v12 to v13: the first moment follows from clock capacity alone; P8 and P14 corrected from nats to bits; predictions split into reproduced results and four new ones; Bernoulli, atomic weights, Avogadro and Moore's limit added.
 - v11 to v12: equipartition holds on every holographic screen, and the unit quaternions are proved isomorphic to SU(2).
 - v10 to v11: sprinkling invariance proved for all count statistics, the cell-algebra symmetry group identified, and equipartition derived from the first law, so entropic gravity is no longer a separate hypothesis.
@@ -204,3 +206,15 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 [3] E. Verlinde, "On the Origin of Gravity and the Laws of Newton", JHEP 04 (2011) 029, arXiv:1001.0785.
 
 [4] J. D. Bekenstein and V. F. Mukhanov, "Spectroscopy of the quantum black hole", Phys. Lett. B 360 (1995) 7.
+
+## Open research problems
+
+These are not bugs. Each is unsolved in the wider field, or needs a formalization effort far larger than this project. They are listed so a reader sees where the theory stops.
+
+1. Why the gauge group has one factor of each of three kinds (abelian, simple pseudo-real, simple complex). SU(5) unification is also consistent; minimal total dimension prefers the Standard Model (12 against 24), but no principle here forces the three kinds.
+2. Cartan's classification in Lean. Tests 118 to 119c prove the SU, SO and Sp facts used; completeness of the classification and the five exceptional algebras are cited. Formalizing them is a Mathlib-scale project.
+3. Smooth 3+1 dimensional space from a random interaction graph. Open in causal set theory and quantum graphity for decades. C2 assumes a flat background and is proved in 1+1D.
+4. Agreement between different clock subsystems (relativity of simultaneity from Page-Wootters clocks).
+5. Dark matter. Not predicted.
+6. The size of Λ. Predicted only within a factor of 1000.
+7. Greybody factors and non-photon species for the comb (N1b uses photons only).
