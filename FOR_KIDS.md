@@ -54,6 +54,21 @@ Picture each square holding marbles. Each turn, squares pass marbles to their ne
 
 Our first guess let a square give away a marble it didn't have, so it ended up with "minus one" marbles. That's silly, so we added a rule: you can't give away more marbles than you hold. Then the robot proved nobody ever goes below zero.
 
+## Famous discoveries
+
+The robot also checked the math behind discoveries that won the Nobel Prize:
+
+- **Light comes in packets** (Planck, Einstein). Brighter-colored light has more energy per packet.
+- **Atoms have energy steps** (Bohr). When an electron steps down, the atom gives off light.
+- **Antimatter** (Dirac). The math had a second answer, and it turned out to be real: antiparticles.
+- **Feynman's paths.** A particle "tries" every path at once. Paths can add up (bright) or cancel out (dark), like waves in a pool.
+- **The Higgs.** Picture a ball resting in the dip of a sombrero hat. That resting spot gives particles their mass.
+- **Spooky twins** (2022 prize). Normal rules can score at most 2 in a special game. Quantum twins score about 2.83, and real experiments agree with the quantum score.
+
+## One universe where everything works
+
+Rules can fight each other. If they do, no universe could follow all of them. So we built a tiny toy universe (4 squares, 2 tunnels, 1 marble and the real particle charges), and the robot checked that it follows **every** rule at once. That proves our rules don't fight.
+
 ## The most important lesson
 
 The robot can tell us our steps are **correct**. It can't tell us our starting rules are **real**. Only experiments in the real world can do that.

@@ -2,7 +2,7 @@
 
 Each test is a Lean theorem. SUPERSEDED = an earlier theory version that Lean disproved (the counterexample is a proved theorem). Each one is fixed by the GREEN row after it and stays as a regression test.
 
-Status: every test passes; nothing is failing.
+Status: every test passes; nothing is failing. `Model.v4_consistent` builds a universe where all v4 axioms hold at once, so the theory is consistent.
 GREEN = proved and part of the current theory.
 
 ## Current theory (v4)
@@ -53,6 +53,28 @@ GREEN = proved and part of the current theory.
 | 26 | Harmonic oscillator energy is constant | GREEN | `More.oscillator_energy` |
 | 27 | Equal-mass elastic collision conserves momentum and energy | GREEN | `More.equal_mass_collision` |
 | 28 | Kirchhoff voltage law for one loop | GREEN | `More.kirchhoff_voltage` |
+| 29–30 | Optics: crossed polarizers block light; Malus intensity ≤ input | GREEN | `Topics.malus_crossed`, `malus_bound` |
+| 31 | Orbits: Kepler's third law for a circular orbit | GREEN | `Topics.kepler_third` |
+| 32 | Damped oscillator: damping never speeds a body up | GREEN | `Topics.damping_slows` |
+| 33 | Pendulum: small-angle period has no mass term (true by construction) | GREEN | `Topics.pendulum_mass_free` |
+| 34 | Tight-binding chain: band energy lies in [−2t, 2t] | GREEN | `Topics.band_width` |
+| 35 | FLRW cosmology: Hubble's law looks the same from every galaxy | GREEN | `Topics.hubble_homogeneous` |
+| 36 | Wave equation: a linear profile f(x − t) moves at speed 1 | GREEN | `Topics.wave_travels` |
+| 37 | Probability: splitting a probability conserves it | GREEN | `Topics.probability_split` |
+| 38 | Nobel 1918, Planck: E = hν | GREEN | `Nobel.planck` |
+| 39 | Nobel 1921, Einstein: no photoelectrons below threshold | GREEN | `Nobel.photoelectric_threshold` |
+| 40 | Nobel 1922, Bohr: downward transitions emit positive energy | GREEN | `Nobel.bohr_emission` |
+| 41 | Nobel 1927, Compton: shift in [0, 2k] | GREEN | `Nobel.compton_shift` |
+| 42 | Nobel 1929, de Broglie: λ = h/p | GREEN | `Nobel.de_broglie` |
+| 43 | Nobel 1933, Dirac: negative-energy root (antimatter) | GREEN | `Nobel.dirac_negative_energy` |
+| 44–46 | Nobel 1965, Feynman et al. (QED): sum over paths with interference, dark fringe, charge conserved at vertices | GREEN | `Nobel.feynman_two_paths`, `feynman_dark_fringe`, `feynman_vertex_charge` |
+| 47 | Nobel 1979, Glashow–Salam–Weinberg: ρ = 1 | GREEN | `Nobel.electroweak_rho` |
+| 48 | Nobel 2004, Gross–Politzer–Wilczek: asymptotic freedom with 6 quarks, lost at 17 | GREEN | `Nobel.asymptotic_freedom` |
+| 49 | Nobel 2013, Englert–Higgs: Higgs vacuum is a flat point of the potential | GREEN | `Nobel.higgs_vacuum` |
+| 50 | Nobel 2015, Kajita–McDonald: oscillation probability in [0, 1] | GREEN | `Nobel.neutrino_oscillation` |
+| 51 | Nobel 2017, LIGO: merging black holes do not lose horizon area | GREEN | `Nobel.black_hole_area` |
+| 52–53 | Nobel 2022, Aspect–Clauser–Zeilinger: local models obey CHSH ≤ 2; quantum reaches 2√2 | GREEN | `Nobel.chsh_local`, `chsh_quantum_violates` |
+| M | **Consistency: one concrete universe satisfies every v4 axiom** (4-cell ring, 2 bridges, 1 unit of flowing charge, 1 SM generation) | GREEN | `Model.v4_consistent` |
 
 ## Revisions
 
@@ -76,5 +98,8 @@ GREEN = proved and part of the current theory.
 Lean proves these laws follow from the stated axioms. It does not prove the axioms describe nature; that is the job of experiment.
 
 ## References
+
+[2] PhysLean, github.com/HEPLean/PhysLean. Its module tree supplied the topics for tests 29–37; the proofs here are independent.
+
 
 [1] M. Smith, "Theory of Everything Proven in Lean 4 — Smithian Fold Theory", Zenodo, 10.5281/zenodo.25120662 (v0.12, Dec 2026). Not peer reviewed. Its data file states that "a pass can preserve a mixed, null or adverse observation", so its pass counts are not used as evidence here.
