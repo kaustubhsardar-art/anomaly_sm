@@ -209,12 +209,14 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 
 ## Open research problems
 
-These are not bugs. Each is unsolved in the wider field, or needs a formalization effort far larger than this project. They are listed so a reader sees where the theory stops.
+Unsolved in the field, or needing a formalization effort far larger than this project.
 
-1. Why the gauge group has one factor of each of three kinds (abelian, simple pseudo-real, simple complex). SU(5) unification is also consistent; minimal total dimension prefers the Standard Model (12 against 24), but no principle here forces the three kinds.
-2. Cartan's classification in Lean. Tests 118 to 119c prove the SU, SO and Sp facts used; completeness of the classification and the five exceptional algebras are cited. Formalizing them is a Mathlib-scale project.
-3. Smooth 3+1 dimensional space from a random interaction graph. Open in causal set theory and quantum graphity for decades. C2 assumes a flat background and is proved in 1+1D.
-4. Agreement between different clock subsystems (relativity of simultaneity from Page-Wootters clocks).
-5. Dark matter. Not predicted.
-6. The size of Λ. Predicted only within a factor of 1000.
-7. Greybody factors and non-photon species for the comb (N1b uses photons only).
+| Problem | Where it stands here |
+|---|---|
+| Why three gauge factors | SM beats SU(5) on size (12 vs 24); no principle forces the three kinds |
+| Cartan classification in Lean | SU, SO, Sp facts proved (118 to 119c); completeness and exceptional algebras cited |
+| 3+1D space from a random graph | C2 assumes a flat background, 1+1D only |
+| Different clocks agreeing | Causality relative to one clock proved (120) |
+| Dark matter | Not predicted |
+| Size of Λ | Within a factor of 1000 |
+| Comb with all species and greybody | N1b uses photons only |
