@@ -72,7 +72,7 @@ The results are not all equally strong, and it matters which is which.
 
 These use the rules plus physics: Bekenstein-Mukhanov area quantization, full horizon cells (derived from rule 2 and the second law, test 116), the Hawking spectrum, and ω = ΔM/ħ. So a black hole's entropy is a whole number of bits. Bekenstein and Mukhanov proposed in 1995 that horizon area comes in steps of a size they left open; full cells fix the size (g = 2).
 
-1. Black holes ring at evenly spaced frequencies, 14 to 16 Hz apart for a 60-solar-mass remnant. Three-state horizon cells, as in some loop-gravity work, would give 23 to 24 Hz. Classical general relativity gives no comb.
+1. Black holes absorb and emit only at evenly spaced frequencies, 14 to 16 Hz apart for a 60-solar-mass remnant: a comb of absorption lines in their response, not their classical ringing tones. Three-state horizon cells, as in some loop-gravity work, would give 23 to 24 Hz. Classical general relativity gives no comb.
 2. The lightest possible black hole is 0.235 Planck masses, about 5 micrograms.
 3. Black-hole masses come in a ladder: M₁, √2 M₁, √3 M₁, …
 4. The fourth line of a black hole's emission spectrum is the one nearest the 2.821 kT Wien peak (line strengths are not computed).
