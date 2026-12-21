@@ -5,11 +5,11 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-161-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-162-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
-Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **161 machine-checked theorems and zero gaps**:
+Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **162 machine-checked theorems and zero gaps**:
 
 - **Time, space and the speed of light**, which aren't put in. Time emerges from a universe that, as a whole, never changes.
 - **Wormholes = entanglement (ER = EPR)**, and a proof that you still can't use them to send messages.
@@ -45,6 +45,10 @@ Plus one clearly labeled hypothesis for gravity. Everything else is a theorem.
 
 Got a theory of everything? Build a `Candidate` and prove `Passes`. The suite can't tell derived outputs from typed-in ones, so readers judge that from how the instance is built.
 
+## We fact-checked another "theory of everything proven in Lean"
+
+A December 2026 preprint claims a theory of everything proven in Lean 4, including the fine-structure constant as an exact fraction. We checked it in Lean. The arithmetic is right, but the match is not evidence: a much simpler fraction fits just as well, and Lean proves that a fraction that size can match *any* constant that closely. Its own data file says a "pass" can include adverse observations. One idea was good, exact conservation on a lattice, so we adopted it. Full verdicts: [docs/EXTERNAL_CLAIMS.md](docs/EXTERNAL_CLAIMS.md).
+
 ## Why trust it?
 
 - **Every claim is a theorem the computer checks.** No hand-waving, no "it can be shown that".
@@ -74,6 +78,7 @@ If it prints `Build completed successfully`, your computer has just re-checked e
 | | |
 |---|---|
 | [docs/FOR_KIDS.md](docs/FOR_KIDS.md) | The whole theory as a story a 10-year-old can follow |
+| [docs/EXTERNAL_CLAIMS.md](docs/EXTERNAL_CLAIMS.md) | Other theory-of-everything claims, checked in Lean |
 | [docs/THEORY.md](docs/THEORY.md) | Axioms, the coverage map of all physics, every test, the skeptic review |
 | [EmergentPhysics/](EmergentPhysics) | The Lean proofs |
 
@@ -85,7 +90,7 @@ EmergentPhysics/
   ParticlePhysics/ anomalies, Higgs, charges, colors, generations
   Derivations/     gravity, review fixes, open problems with mechanisms
   KnownPhysics/    relativity, Newton, waves, Nobel Prize results, OLED screens
-  ExternalClaims/  checks of an external "theory of everything" preprint
+  ExternalClaims/  Lean checks of other published theory-of-everything claims
 ```
 
 ## Contribute

@@ -106,7 +106,7 @@ Module folders: `Foundations` (axioms and emergence), `ParticlePhysics` (particl
 | `Classical` | 8a interval; 8b velocity addition; 9b constant force; 10a Coulomb third law; 11a charges; 11b beta charge; 11d decay law; 11e half-life |
 | `OpenProblems` | 102 top Yukawa ≈ 1; 103 α from electroweak couplings; 104 sterile neutrino is dark; 105 vacuum energy accelerates expansion; 106 Friedmann equation; 107 a finite past has a first event |
 | `OLED` | 108 red, green and blue emitters are visible; 109 gap window; 110 recombination conserves charge; 111 wider gap is bluer |
-| `SmithianFoldPreprint` | 12a preprint α in band; 12b smaller fraction also in band; 13a conservation; 13b SUPERSEDED |
+| `SmithianFoldPreprint` | 12a preprint α in band; 12b smaller fraction also in band; 12c any constant has a close fraction (Dirichlet); 13a conservation; 13b SUPERSEDED |
 | `Flux` | 14 no self flux; 15 Gauss; 16 Kirchhoff current; 17–18 conservation; 20 superposition; 21 time reversal; 22 sealed region; 23 isolated cell; 24a SUPERSEDED; 24b non-negative charge |
 | `Textbook` | 0 1 + 1 = 2; 25 E² − p² = m²; 26 oscillator energy; 27 elastic collision swap; 28 Kirchhoff voltage |
 | `PhysLeanTopics` | 29–30 Malus; 31 Kepler; 32 damping; 33 pendulum (small angle) solves and period; 34 band width; 36 d'Alembert |

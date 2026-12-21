@@ -30,6 +30,15 @@ theorem sft_alpha_in_band : InCodata sftAlphaInv := by
 theorem small_fraction_in_band : InCodata (11320955 / 82613) := by
   norm_num [InCodata, codataCenter, codataUnc, abs_le]
 
+/-- Test 12c (GREEN): matching a constant with a fraction is cheap in general.
+    For any real number ξ and any bound n, some fraction with denominator at
+    most n lies within 1/((n + 1) · den) of ξ (Dirichlet). So a fraction with a
+    ten-digit denominator can match any constant to about twenty digits,
+    whatever the constant is. -/
+theorem any_constant_has_close_fraction (ξ : ℝ) (n : ℕ) (hn : 0 < n) :
+    ∃ q : ℚ, |ξ - q| ≤ 1 / (((n : ℝ) + 1) * q.den) ∧ q.den ≤ n :=
+  Real.exists_rat_abs_sub_le_and_den_le ξ hn
+
 /-! ## Test 13: exact local conservation on the lattice
 
 Charge moves between cells by a flux `J a b` (from `a` into `b`). A flux is
