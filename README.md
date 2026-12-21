@@ -3,13 +3,13 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-235-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-242-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
 This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of everything can be run through. `EmergentPhysics` is one candidate, an experiment: start from three short rules about a universe made of qubits, plus one stated assumption about each cell's algebra, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
 
-It has 235 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
+It has 242 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
 
 ## Starting assumptions
 
@@ -34,7 +34,7 @@ The question behind each rule is the same: what is the least you have to assume 
 **Extra inputs, not derived:**
 - A4: each cell's internal algebra is ℂ ⊕ ℍ ⊕ M₃(ℂ). Its symmetries are U(1) × SU(2) × U(3), which Lean proves (C3). The extra U(1) in U(3) is then removed by rule 3: with minimal content, any U(1) other than hypercharge is anomalous (test 115). This replaces the unimodularity assumption of Connes' approach. Rule 3 only says which charges are consistent once the group is given.
 - H, now derived (test 116): an equilibrium horizon has maximum entropy, rule 2 caps n cells at n ln 2, so every horizon cell is full and one bit takes 4 ln 2 Planck areas. The premise used is the second law.
-- A4 partly reduced (tests 117, 117b, a check against Cartan's cited classification): U(1) is the smallest group, SU(2) the smallest simple one, SU(3) the smallest simple one with the complex representations chiral quarks need. Still assumed: one factor of each of these three kinds.
+- A4 partly reduced. Proved from scratch inside the SU(n) family (tests 118 to 118g): SU(1) is trivial, SU(2) is the smallest non-abelian SU(n) and has only real traces (pseudo-real), and SU(n) has a complex fundamental representation exactly when n ≥ 3, so SU(3) is the smallest that can carry chiral quarks. Comparing against the other families (SO, Sp, exceptional) still uses Cartan's classification as a cited list (117, 117b); formalizing that is a large open job for Mathlib. Still assumed: one gauge factor of each of three kinds.
 
 What the rules do not give: the gauge group (A4), the masses and couplings beyond the few listed below, dark matter, and why the cell algebra is that algebra.
 

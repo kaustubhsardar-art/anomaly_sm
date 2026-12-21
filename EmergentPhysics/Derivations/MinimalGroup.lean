@@ -16,6 +16,11 @@ complex representations; a chiral SU(2) theory has no cubic anomaly because its
 representations are pseudo-real. What is still assumed is that the group has
 exactly one factor of each of three kinds (abelian, simple, simple with complex
 representations). Deriving that from rules 1 to 3 is open.
+
+Inside the SU(n) family the two minimality facts are proved below from scratch
+(tests 118 to 118g): SU(2) is the smallest non-abelian SU(n), and SU(3) the
+smallest SU(n) with a complex fundamental representation. Only the comparison
+with the other families (SO, Sp, exceptional) still uses the cited list.
 -/
 
 namespace EmergentPhysics.MinimalGroup
@@ -35,4 +40,115 @@ among simple algebras with complex representations. -/
 theorem su3_smallest_complex :
     ∀ x ∈ smallSimple, x.2.2 = true → 8 ≤ x.2.1 := by decide
 
+/-! ## Proved without Cartan, inside the SU(n) family -/
+
+open Matrix Complex
+/-- Test 118 (GREEN): every SU(2) matrix has real trace. Unitarity and det 1 force
+    the lower-right entry to be the conjugate of the upper-left one. So the
+    fundamental representation of SU(2) is self-conjugate (pseudo-real). -/
+theorem su2_trace_real (U : Matrix (Fin 2) (Fin 2) ℂ)
+    (hU : U ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ) : U.trace.im = 0 := by
+  rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff] at hU
+  obtain ⟨hu, hd⟩ := hU
+  have hsu : star U * U = 1 := by
+    exact mul_eq_one_comm.mp hu
+  have had : U.adjugate * U = 1 := by
+    rw [Matrix.adjugate_mul, hd, one_smul]
+  have h : star U = U.adjugate := by
+    have hinv : IsUnit U.det := by rw [hd]; exact isUnit_one
+    calc star U = star U * U * U⁻¹ := by
+            rw [Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hinv, Matrix.mul_one]
+      _ = U.adjugate * U * U⁻¹ := by rw [hsu, had]
+      _ = U.adjugate := by
+            rw [Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hinv, Matrix.mul_one]
+  have e := congrFun (congrFun h 1) 1
+  simp [Matrix.adjugate_fin_two, Matrix.star_apply] at e
+  simp [Matrix.trace_fin_two, ← e]
+
+/-- Test 118b (GREEN): SU(3) has an element with non-real trace,
+    diag(i, i, -1), so its fundamental representation is complex. -/
+theorem su3_trace_not_real :
+    ∃ U ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ, U.trace.im ≠ 0 := by
+  refine ⟨Matrix.diagonal ![I, I, -1], ?_, ?_⟩
+  · rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff]
+    refine ⟨?_, ?_⟩
+    · rw [Matrix.star_eq_conjTranspose, Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+    · rw [Matrix.det_diagonal, Fin.prod_univ_three]; simp
+  · simp [Matrix.trace, Fin.sum_univ_three]
+
+/-- Test 118c (GREEN): the same holds for every SU(n) with n ≥ 3. -/
+theorem sun_trace_not_real (n : ℕ) (hn : 3 ≤ n) :
+    ∃ U ∈ Matrix.specialUnitaryGroup (Fin n) ℂ, U.trace.im ≠ 0 := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 3 := ⟨n - 3, by omega⟩
+  let d : Fin (m + 3) → ℂ := fun k => if k.val < 2 then I else if k.val = 2 then -1 else 1
+  refine ⟨Matrix.diagonal d, ?_, ?_⟩
+  · rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff]
+    refine ⟨?_, ?_⟩
+    · rw [Matrix.star_eq_conjTranspose, Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal]
+      rw [← Matrix.diagonal_one]; congr 1; funext k
+      simp only [d, Pi.star_apply]
+      split_ifs <;> simp
+    · rw [Matrix.det_diagonal]
+      rw [Fin.prod_univ_succ, Fin.prod_univ_succ, Fin.prod_univ_succ]
+      have : ∀ k : Fin m, d k.succ.succ.succ = 1 := by
+        intro k; have hv : (k.succ.succ.succ : Fin (m+3)).val = k.val + 3 := by simp [Fin.val_succ]
+        simp only [d, hv]; simp only [show ¬ (k.val + 3 < 2) by omega, show ¬ (k.val + 3 = 2) by omega, ite_false]
+      simp only [this, Finset.prod_const_one]
+      simp [d, Nat.mod_eq_of_lt (by omega : 2 < m + 3)]
+  · rw [Matrix.trace_diagonal, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ]
+    have : ∀ k : Fin m, d k.succ.succ.succ = 1 := by
+      intro k; have hv : (k.succ.succ.succ : Fin (m+3)).val = k.val + 3 := by simp [Fin.val_succ]
+      simp only [d, hv]; simp only [show ¬ (k.val + 3 < 2) by omega, show ¬ (k.val + 3 = 2) by omega, ite_false]
+    simp only [this, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+    simp [d, Nat.mod_eq_of_lt (by omega : 2 < m + 3)]
+
+/-- Test 118d (GREEN): SU(1) has real trace (it is trivial, see 118f). -/
+theorem su1_trace_real (U : Matrix (Fin 1) (Fin 1) ℂ)
+    (hU : U ∈ Matrix.specialUnitaryGroup (Fin 1) ℂ) : U.trace.im = 0 := by
+  rw [Matrix.mem_specialUnitaryGroup_iff] at hU
+  have h := hU.2
+  rw [Matrix.det_fin_one] at h
+  simp [Matrix.trace, h]
+
+/-- Test 118e (GREEN): SU(n) has a complex fundamental representation exactly
+    when n ≥ 3. So within the SU(n) family, SU(3) is the smallest group that can
+    carry chiral quarks, proved without citing Cartan. -/
+theorem complex_fundamental_iff (n : ℕ) :
+    (∃ U ∈ Matrix.specialUnitaryGroup (Fin n) ℂ, U.trace.im ≠ 0) ↔ 3 ≤ n := by
+  constructor
+  · rintro ⟨U, hU, h⟩
+    by_contra hlt
+    interval_cases n
+    · exact h (by simp [Matrix.trace])
+    · exact h (su1_trace_real U hU)
+    · exact h (su2_trace_real U hU)
+  · exact sun_trace_not_real n
+
+/-- Test 118f (GREEN): SU(1) is the trivial group. -/
+theorem su1_trivial (U : Matrix (Fin 1) (Fin 1) ℂ)
+    (hU : U ∈ Matrix.specialUnitaryGroup (Fin 1) ℂ) : U = 1 := by
+  rw [Matrix.mem_specialUnitaryGroup_iff] at hU
+  have h := hU.2; rw [Matrix.det_fin_one] at h
+  ext i j; fin_cases i; fin_cases j; simpa using h
+
+/-- Test 118g (GREEN): SU(2) is non-abelian. With 118f, it is the smallest
+    non-abelian SU(n). -/
+theorem su2_nonabelian : ∃ A ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ,
+    ∃ B ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, A * B ≠ B * A := by
+  refine ⟨!![I, 0; 0, -I], ?_, !![0, 1; -1, 0], ?_, ?_⟩
+  · rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff]
+    refine ⟨?_, ?_⟩
+    · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.star_eq_conjTranspose, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]
+    · simp [Matrix.det_fin_two]
+  · rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff]
+    refine ⟨?_, ?_⟩
+    · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.star_eq_conjTranspose, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]
+    · simp [Matrix.det_fin_two]
+  · intro h
+    have := congrFun (congrFun h 0) 1
+    simp at this
+    have h2 := congrArg Complex.im this; simp at h2; norm_num at h2
+
 end EmergentPhysics.MinimalGroup
+
