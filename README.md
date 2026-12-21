@@ -11,12 +11,12 @@
 
 Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **161 machine-checked theorems and zero gaps**:
 
-- 🌌 **Time, space and the speed of light**, which aren't put in. Time emerges from a universe that, as a whole, never changes.
-- 🕳️ **Wormholes = entanglement (ER = EPR)**, and a proof that you still can't use them to send messages.
-- ⚛️ **The charges of every particle**: +2/3, −1/3, −1, 0, with no number typed in by hand.
-- 🎨 **Exactly 3 quark colors and 3 generations of matter**, as the smallest numbers that don't break the math.
-- 🍎 **Newton's law of gravity** from counting bits of information, and why gravity is 10³⁶ times weaker than electricity.
-- 📺 **Why your OLED TV glows red, green and blue.**
+- **Time, space and the speed of light**, which aren't put in. Time emerges from a universe that, as a whole, never changes.
+- **Wormholes = entanglement (ER = EPR)**, and a proof that you still can't use them to send messages.
+- **The charges of every particle**: +2/3, −1/3, −1, 0, with no number typed in by hand.
+- **Exactly 3 quark colors and 3 generations of matter**, as the smallest numbers that don't break the math.
+- **Newton's law of gravity** from counting bits of information, and why gravity is 10³⁶ times weaker than electricity.
+- **Why your OLED TV glows red, green and blue.**
 - And yes, **1 + 1 = 2**: one step for the computer, hundreds of pages in *Principia Mathematica*.
 
 ```mermaid
@@ -40,8 +40,8 @@ Plus one clearly labeled hypothesis for gravity. Everything else is a theorem.
 
 ## Two things in one repo
 
-1. **🧪 `ToEBenchmark`: a test suite for *any* theory of everything.** Ten tests every candidate must pass: no gauge anomalies, the observed particle charges, neutral atoms, 3 colors, 3 generations, Newton's law, attractive gravity, E² − p² = m², valid correlations, and a Bell-inequality violation. It depends only on Mathlib, so anyone can plug in their own theory. It also proves that known-wrong theories fail: quarks-only charge, local hidden variables, four colors.
-2. **🌌 `EmergentPhysics`: our candidate theory**, with a proof that it passes the whole suite (`ours_passes`).
+1. **`ToEBenchmark`: a test suite for *any* theory of everything.** Ten tests every candidate must pass: no gauge anomalies, the observed particle charges, neutral atoms, 3 colors, 3 generations, Newton's law, attractive gravity, E² − p² = m², valid correlations, and a Bell-inequality violation. It depends only on Mathlib, so anyone can plug in their own theory. It also proves that known-wrong theories fail: quarks-only charge, local hidden variables, four colors.
+2. **`EmergentPhysics`: our candidate theory**, with a proof that it passes the whole suite (`ours_passes`).
 
 Got a theory of everything? Build a `Candidate` and prove `Passes`. The suite can't tell derived outputs from typed-in ones, so readers judge that from how the instance is built.
 
@@ -73,9 +73,9 @@ If it prints `Build completed successfully`, your computer has just re-checked e
 
 | | |
 |---|---|
-| 🧒 [docs/FOR_KIDS.md](docs/FOR_KIDS.md) | The whole theory as a story a 10-year-old can follow |
-| 📜 [docs/THEORY.md](docs/THEORY.md) | Axioms, the coverage map of all physics, every test, the skeptic review |
-| 🧪 [EmergentPhysics/](EmergentPhysics) | The Lean proofs |
+| [docs/FOR_KIDS.md](docs/FOR_KIDS.md) | The whole theory as a story a 10-year-old can follow |
+| [docs/THEORY.md](docs/THEORY.md) | Axioms, the coverage map of all physics, every test, the skeptic review |
+| [EmergentPhysics/](EmergentPhysics) | The Lean proofs |
 
 ```
 ToEBenchmark/      the theory-agnostic test suite (Spec.lean)
@@ -92,7 +92,7 @@ EmergentPhysics/
 
 Open problems are listed in [docs/THEORY.md](docs/THEORY.md#coverage-map-how-each-area-of-physics-fits). The best contributions turn a **Mechanism** row into a **Derived** one, or find a new failure (a SUPERSEDED test) that forces a better theory. Lean checks every pull request in CI.
 
-If this made you think, ⭐ star the repo so others can find it.
+If this made you think, star the repo so others can find it.
 
 ## License
 
