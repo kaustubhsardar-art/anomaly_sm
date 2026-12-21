@@ -1,4 +1,4 @@
-# Theory v9 and test ledger
+# Theory v10 and test ledger
 
 Every claim is a Lean theorem. GREEN = proved. SUPERSEDED = an earlier version Lean disproved (the counterexample is itself a proved theorem, kept as a regression test). Nothing is failing.
 
@@ -17,7 +17,7 @@ The universe is a network of tiny quantum cells that only talk to their neighbor
 | **A1 Locality** | The universe is cells scattered at random (a Poisson sprinkling, so there is no preferred frame) and connected in a graph, and a cell's state is constrained only by itself and its linked neighbors. There is no external clock: the universe is one timeless pattern of correlations, and time emerges inside it (see below). |
 | **A2 Finite capacity** | Each cell is a qubit, so it holds at most one bit of entanglement. |
 | **A3 Consistency and minimality** | The quantum gauge theory on the cells is anomaly free, masses come from one Higgs field, the vacuum is electrically neutral, and nature uses the smallest content that is consistent. |
-| *H Entropic gravity* (hypothesis) | Energy in a region is shared by equipartition over its bits, and moving a mass by Δx changes entropy by 2πkmcΔx/ħ. Not yet derived from A1–A3. |
+| *H Entropic gravity* (hypothesis) | Energy in a region is shared by equipartition over its bits, and moving a mass by Δx changes entropy by 2πkmcΔx/ħ. The entropy step is equivalent to the Unruh effect of quantum field theory (Round 5); equipartition is still assumed. |
 
 ## The nine rules, now derived
 
@@ -52,7 +52,7 @@ Testable predictions, their experiments and their kill conditions are in [PREDIC
 | Space | Mechanism | Space is the network: distance = number of links, shortened by bridges (rules 1, 2). | 3, 4c |
 | Time | Derived (emergent) | There is no global clock. The universe is one static state; a clock subsystem's readings are correlated with everything else, and relative to the clock the rest obeys an exact evolution law (112–114). Events outside each other's reach have no physical order (100); causally connected events do (101). | 3b, 100, 101, 112–114 |
 | Speed of light | Derived | One hop per tick is the most any update rule allows, and it is reached (rule 1). | 3, 3b, 54 |
-| Special relativity | Mechanism | The light cone comes from rule 1; boosts, velocity addition and E² = p² + m² are the continuum description (rule 9). Exact Lorentz symmetry on a lattice is open. | 8, 25, 60, S-invariant |
+| Special relativity | Derived | The light cone comes from A1; randomly sprinkled cells look the same to every observer because boosts preserve spacetime volume (Round 2); boosts, velocity addition and E² − p² = m² follow. | 8, 25, 60, R2, S-invariant |
 | Newton's laws | Derived | Equal and opposite forces are rule 6's antisymmetric flux applied to momentum. | 9b, 27, 77, S-Nbody |
 | Waves, oscillators, orbits | Derived / mechanism | Lattice waves are exact (54); continuum waves follow by rule 9. Orbits follow from rule 7's Newton's law. | 26, 31–33, 36 |
 | Electricity | Derived | Charge flow is rule 6; Kirchhoff's current law is derived (55). | 10a, 28, 55, S-resistors |
@@ -61,7 +61,7 @@ Testable predictions, their experiments and their kill conditions are in [PREDIC
 | Strong force | Derived | 3 colors as the smallest consistent choice (rule 8); asymptotic freedom with 6 quarks. | 48, 74, 85–89 |
 | Gravity | Derived | Entropic force from rule 7 gives Newton's law. | 71 |
 | Why gravity is weak | Derived | Its strength is (m / m_Planck)², and particles are ~10¹⁹ times lighter than the Planck mass. | 67, 72 |
-| Black holes | Mechanism | A region whose bits are saturated (rule 7). Size r = 2GM/c², time stops at the horizon, horizon area never shrinks. | 51, 68, 69 |
+| Black holes | Derived | A region whose surface bits are saturated (A2). Hawking's temperature T = ħc³/(8πGMk) follows from the bit count and equipartition (Round 4); size r = 2GM/c², time stops at the horizon, horizon area never shrinks. | 51, 68, 69, R4 |
 | Big Bang | Mechanism | Hubble's law is forced by homogeneity; running it back gives an age of ~14 billion years. | 70, S-Hubble |
 | Light and screens (OLED) | Derived | An electron and a hole recombine across a molecule's energy gap and emit one photon; Pauli exclusion gives the levels, discreteness fixes the gap, and the gap sets the color (108–111). | 62, 108–111 |
 | Quantum mechanics | Derived | Unitary updates keep probability; interference from sum over paths; Pauli exclusion; Bell violation. | 44, 45, 52, 53, 61, 62, 64 |
@@ -122,6 +122,7 @@ Module folders: `Foundations` (axioms and emergence), `ParticlePhysics` (particl
 | `Axioms` | 94 monogamy from capacity; 95 capacity iff monogamy; 96–98 flux from local transfers is antisymmetric, local and within budget; 99 rule 6 emerges |
 | `Time` | 100 spacelike events commute (no universal now); 101 causally connected events do not |
 | `Clock` | 112 evolution emerges from a timeless state; 113 whole history from one reading; 114 a timeless universe exists for any law |
+| `GapFixes` | R1 continuum limit for every differentiable function; R2 boosts preserve volume, so sprinkling density is frame independent; R3 12 force carriers from the cell algebra; R4 Hawking temperature derived; R5 entropy step equivalent to the Unruh effect |
 | `Higgs` | 81 charges from Higgs masses + neutral vacuum; 82 the solution exists; scale is free without a neutral vacuum (superseded); 83 electron charge derived; 84 proton and electron exactly opposite |
 | `Model` | concrete universe satisfying rules 1–6 |
 | `Coupling` | 77 Newton's third law from rule 6; 78 no signaling from causality; 79 locality on rings of every size; 80 conserved circulating flux on rings of every size |
@@ -139,9 +140,9 @@ What the review found, and where each point stands.
 | The model was a single 4-cell universe | Improved: rules 1 and 6 hold on rings of every size (79, 80); bridges coupled to the model (66) |
 | Black-hole test assumed no radiated mass | Fixed: Hawking area bound (51) |
 | Many physics tests do not use the rules | Partly fixed: electricity (55), charges (56, 57), Newton (77) and gravity (71) now follow from rules. Areas marked Mechanism in the coverage map are still checked as limits, not derived |
-| Rule 7's inputs | Partly fixed: the bit count comes from A2; equipartition and the entropy step remain hypothesis H |
-| Rule 9 | Open: checked on polynomials; general convergence (Taylor) not proved |
-| Gauge groups from the cell algebra | Open: a hypothesis; only its consequences are checked |
+| Rule 7's inputs | Mostly fixed: the bit count comes from A2; the entropy step is equivalent to the Unruh effect, a QFT theorem (Round 5); equipartition remains assumed |
+| Rule 9 | Fixed: lattice differences converge to the derivative for every differentiable function (Round 1) |
+| Gauge groups from the cell algebra | Partly fixed: the algebra ℂ ⊕ ℍ ⊕ M₃(ℂ) gives exactly 12 force carriers, matching 8 gluons, W⁺, W⁻, Z and the photon (Round 3); the full group structure is not formalized |
 | Old test 73 assumed N = 3 to derive N = 3 | Fixed: superseded by 85–89 |
 | Rules 3 and 8 pick the smallest consistent number | Open: "smallest" is a principle, not a proof that nature must be minimal |
 
@@ -152,6 +153,7 @@ Lean proves the reasoning. Only experiment decides whether the rules describe ou
 - v1 → v2: unit charge added (2a); bridges taken out of causation (4a).
 - v2 → v3: monogamy (7a).
 - v3 → v4: flux outflow bound (24a); conservation adopted from [1].
+- v9 → v10: five gap fixes. General continuum limit, frame-independent cell density, 12 force carriers from the cell algebra, Hawking's temperature derived, and hypothesis H's entropy step tied to the Unruh effect.
 - v8 → v9: cells are sprinkled at random, not on a regular grid. A regular grid breaks Lorentz symmetry (Lean: `regular_lattice_breaks_relativity`; data: gamma-ray bursts). Random sprinkling keeps it and predicts the size of dark energy, Λ ~ 1/√V.
 - v7 → v8: time is emergent (Page–Wootters): no global clock; the universe is one timeless state and dynamics appears relative to a clock subsystem. Open items now have mechanisms and tests; OLED screens are explained from the axioms.
 - v6 → v7: nine rules reduced to three axioms (A1 locality, A2 finite capacity, A3 consistency and minimality) and one hypothesis (H). Rule 2 and rule 6 are now derived from A1, rule 5 from A2, and rule 9 is a definition.

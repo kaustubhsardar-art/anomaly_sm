@@ -13,6 +13,7 @@ import EmergentPhysics.ParticlePhysics.Colors
 import EmergentPhysics.Derivations.ReviewFixes
 import EmergentPhysics.Derivations.Gravity
 import EmergentPhysics.Derivations.OpenProblems
+import EmergentPhysics.Derivations.GapFixes
 import EmergentPhysics.KnownPhysics.Classical
 import EmergentPhysics.KnownPhysics.Textbook
 import EmergentPhysics.KnownPhysics.PhysLeanTopics

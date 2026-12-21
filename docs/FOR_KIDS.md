@@ -72,7 +72,7 @@ The robot checked the math behind discoveries that won the Nobel Prize:
 
 ## Black holes
 
-Squeeze stuff too tightly and the jar of secrets gets completely full: that's a black hole. Squish the whole Earth and it becomes a black hole about the size of a marble (9 millimetres)! Near a black hole, clocks run slower, and at its edge they stop. When two black holes crash together, their surface can only grow.
+Squeeze stuff too tightly and the jar of secrets gets completely full: that's a black hole. Squish the whole Earth and it becomes a black hole about the size of a marble (9 millimetres)! Near a black hole, clocks run slower, and at its edge they stop. When two black holes crash together, their surface can only grow. And black holes aren't completely black: they glow very faintly. The robot worked out how warm they are from counting the secrets on their surface, and got the same answer Stephen Hawking found.
 
 ## The Big Bang
 

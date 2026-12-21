@@ -5,17 +5,17 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-172-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-177-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
-Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **172 machine-checked theorems and zero gaps**:
+Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **177 machine-checked theorems and zero gaps**:
 
 - **Time, space and the speed of light**, which aren't put in. Time emerges from a universe that, as a whole, never changes.
 - **Wormholes = entanglement (ER = EPR)**, and a proof that you still can't use them to send messages.
 - **The charges of every particle**: +2/3, −1/3, −1, 0, with no number typed in by hand.
 - **Exactly 3 quark colors and 3 generations of matter**, as the smallest numbers that don't break the math.
-- **Newton's law of gravity** from counting bits of information, and why gravity is 10³⁶ times weaker than electricity.
+- **Newton's law of gravity** from counting bits of information, why gravity is 10³⁶ times weaker than electricity, and **Hawking's black-hole temperature**.
 - **Why your OLED TV glows red, green and blue.**
 - And yes, **1 + 1 = 2**: one step for the computer, hundreds of pages in *Principia Mathematica*.
 
