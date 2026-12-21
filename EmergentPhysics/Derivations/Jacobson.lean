@@ -143,8 +143,8 @@ theorem bogoliubov_ratio (w : ℝ) :
     t = sinh(aτ)/a, x = cosh(aτ)/a. Along it the null coordinate is
     U = t − x = −e^(−aτ)/a, so proper time is τ = −log(−aU)/a. -/
 theorem rindler_null (a τ : ℝ) (ha : a ≠ 0) :
-    sinh (a * τ) / a - cosh (a * τ) / a = -(exp (-(a * τ)) / a) := by
-  rw [sinh_eq, cosh_eq]; field_simp; ring
+    Real.sinh (a * τ) / a - Real.cosh (a * τ) / a = -(Real.exp (-(a * τ)) / a) := by
+  rw [Real.sinh_eq, Real.cosh_eq]; field_simp; ring
 
 /-- Test 123k (GREEN): a mode of frequency Ω in the observer's proper time,
     e^(−iΩτ) = e^(i(Ω/a) log(−aU)), is (−aU)^(i w) with w = Ω/a. This is the mode
