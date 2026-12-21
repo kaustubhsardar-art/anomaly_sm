@@ -3,17 +3,17 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-273-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-276-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
 This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of everything can be run through. `EmergentPhysics` is one candidate, an experiment: start from three short rules about a universe made of qubits, plus one stated assumption about each cell's algebra, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
 
-It has 273 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
+It has 276 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
 
 ## What this is, and is not
 
-It is a set of rules plus Lean proofs that the listed results follow from them and from the stated physics inputs. It is not yet a dynamical theory: the only dynamics built on the cells is a U(1) gauge field (quantum link model) that keeps Gauss's law on any cell graph (tests 125 to 126b); the full Standard Model is not. Of the theorems, about a quarter are one-tactic numeric checks (`scripts/classify_theorems.py`). The weaknesses are listed in [docs/REVIEW.md](docs/REVIEW.md).
+It is a set of rules plus Lean proofs that the listed results follow from them and from the stated physics inputs. It is not yet a dynamical theory: the only dynamics built on the cells is a U(1) gauge field (quantum link model) that keeps Gauss's law on any cell graph (tests 125 to 126b), and SU(2) and SU(3) link terms shown gauge invariant (127, 127b); the full Standard Model is not. Of the theorems, about a quarter are one-tactic numeric checks (`scripts/classify_theorems.py`). The weaknesses are listed in [docs/REVIEW.md](docs/REVIEW.md).
 
 ## Starting assumptions
 
@@ -60,7 +60,7 @@ The results are not all equally strong, and it matters which is which.
 - **Derived from the rules alone.** Particle charges (+2/3, −1/3, −1, 0) follow from anomaly cancellation plus the Higgs couplings. Three colors and three generations are the smallest numbers that pass the consistency and CP-violation tests. Entanglement links cannot carry messages (no-signalling only; the ER = EPR geometry picture is not derived). The one-bit sharing limit is a reformulation of A2 (test 95 proves they are equivalent). Charge is conserved on any network of cells.
 - **Derived from the rules (fewest states, within the family searched).** The gauge group U(1) × SU(2) × SU(3) and the 12 force carriers.
 - **Derived with an extra assumption.** A first moment follows if the clock is a bounded, injective record of moments, which goes beyond A2; the result is a minimal moment, not a unique one.
-- **Derived with standard physics added.** Newton's law, Hawking's black-hole temperature and the Friedmann equation use the qubit rule together with ordinary thermodynamics and quantum field theory results, which are taken as given. Einstein's equations follow Jacobson's horizon-thermodynamics argument (cited), with the Unruh temperature as input; the cell area fixes G (test 123). Verlinde's entropic step, used before, is superseded.
+- **Derived with standard physics added.** Newton's law, Hawking's black-hole temperature and the Friedmann equation use the qubit rule together with ordinary thermodynamics and quantum field theory results, which are taken as given. Einstein's equations follow Jacobson's horizon-thermodynamics argument (its algebraic core proved, 123b; the Unruh and Raychaudhuri steps cited), with the Unruh temperature as input; the cell area fixes G (test 123). Verlinde's entropic step, used before, is superseded.
 - **Checks of known formulas.** Many theorems confirm textbook results (relativity, Nobel Prize results, why an OLED screen needs three colors) hold as stated. They show the theory is consistent with known physics, not that it predicts it.
 - **Open.** Particle masses, the fine-structure constant (about 1/137), dark matter (what it is and how much), and Einstein's full field equations. The theory has a mechanism for each and no number for any of them.
 

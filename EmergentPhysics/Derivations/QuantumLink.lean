@@ -14,7 +14,9 @@ sites, and the hopping move ψ†ₓ Uₓ ψₓ₊₁ acting on basis states (Ch
 and Wiese 1997). Lean proves Gauss's law is preserved everywhere (125), the
 flux stays inside one qubit (125b) and charge is conserved (125c). Tests 126 and 126b extend this
 from a ring to any finite graph, so it runs on the random cell graph itself.
-Open: the continuum limit and SU(2) and SU(3) links (rishons).
+Tests 127 and 127b give the non-abelian gauge
+invariance for SU(2) and SU(3) links. Open: the finite-dimensional (rishon) form
+of non-abelian links and the continuum limit.
 -/
 
 namespace EmergentPhysics.QuantumLink
@@ -132,5 +134,42 @@ theorem charge_any_graph [Fintype V] (G : CellGraph V Ed) (s : GState V Ed) (e�
   simp
 
 end AnyGraph
+
+/-! ## Non-abelian links: SU(2) and SU(3) -/
+
+section NonAbelian
+
+open Matrix
+
+variable {N : Type*} [Fintype N] [DecidableEq N]
+
+/-- Test 127 (GREEN): non-abelian gauge invariance on a cell link, for any
+    unitary group, so for SU(2) and SU(3). Matter ψ on two cells, a link matrix
+    U between them. Under gauge changes gₛ, g_d at the two cells (ψ ↦ gψ,
+    U ↦ gₛ U g_d†) the hopping term ψₛ† U ψ_d is unchanged. -/
+theorem hop_gauge_invariant (ψs ψd : N → ℂ) (U gs gd : Matrix N N ℂ)
+    (hs : gs ∈ unitaryGroup N ℂ) (hd : gd ∈ unitaryGroup N ℂ) :
+    star (gs *ᵥ ψs) ⬝ᵥ ((gs * U * star gd) *ᵥ (gd *ᵥ ψd)) = star ψs ⬝ᵥ (U *ᵥ ψd) := by
+  rw [mem_unitaryGroup_iff'] at hs hd
+  rw [mulVec_mulVec, Matrix.mul_assoc (gs * U), hd, Matrix.mul_one, star_mulVec,
+    ← dotProduct_mulVec, mulVec_mulVec, ← Matrix.mul_assoc, ← star_eq_conjTranspose, hs,
+    Matrix.one_mul]
+
+/-- Test 127b (GREEN): the Wilson loop around a triangle of cells,
+    tr(U₁U₂U₃), is gauge invariant. This is the gauge field's own energy term. -/
+theorem plaquette_invariant (U₁ U₂ U₃ g₁ g₂ g₃ : Matrix N N ℂ)
+    (h₂ : g₂ ∈ unitaryGroup N ℂ) (h₃ : g₃ ∈ unitaryGroup N ℂ) (h₁ : g₁ ∈ unitaryGroup N ℂ) :
+    trace ((g₁ * U₁ * star g₂) * (g₂ * U₂ * star g₃) * (g₃ * U₃ * star g₁))
+      = trace (U₁ * U₂ * U₃) := by
+  rw [mem_unitaryGroup_iff'] at h₁ h₂ h₃
+  have e : (g₁ * U₁ * star g₂) * (g₂ * U₂ * star g₃) * (g₃ * U₃ * star g₁)
+      = g₁ * (U₁ * U₂ * U₃) * star g₁ := by
+    simp only [Matrix.mul_assoc]
+    rw [← Matrix.mul_assoc (star g₂) g₂, h₂, Matrix.one_mul,
+      ← Matrix.mul_assoc (star g₃) g₃, h₃, Matrix.one_mul]
+  rw [e, trace_mul_cycle, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
+  rw [show star g₁ * g₁ = 1 from h₁, Matrix.one_mul]
+
+end NonAbelian
 
 end EmergentPhysics.QuantumLink

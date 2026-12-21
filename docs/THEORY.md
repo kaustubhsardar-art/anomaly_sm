@@ -130,9 +130,9 @@ The gap sizes are measured properties of the molecules, not predictions.
 | `MinimalGroup` | 117, 117b (check, cited Cartan classification) SU(2) is the smallest simple algebra, SU(3) the smallest with complex representations; 118 to 118g (proved) SU(2) traces are real, SU(n) has a complex fundamental iff n ≥ 3, SU(1) trivial, SU(2) non-abelian; 119 to 119c (proved) SO and Sp defining representations have real trace, complex SO spinors need dimension at least 15 |
 | `ClockCausality` | 120 causality holds relative to an internal clock; the step count is a clock reading |
 | `Dimension` | 122 half of all 2D orders relate a given pair; 122b, 122c Myrheim-Meyer fraction 1/2 in 2D, 1/10 in 4D |
-| `Jacobson` | 123 Einstein's equations from horizon thermodynamics, G fixed by the cell area |
+| `Jacobson` | 123 Einstein's equations from horizon thermodynamics, G fixed by the cell area; 123b proved core: a symmetric tensor vanishing on all null vectors is a multiple of the metric (3+1D) |
 | `Sites` | 124 a field site needs at least 90 cells; 124b spacing at least 4.48 cells; 124c fewest states is cheapest information; 124d relic threshold; 124e last quantum fits with fermions alone |
-| `QuantumLink` | 125 Gauss's law preserved by hopping; 125b flux stays one qubit; 125c charge conserved; 126, 126b the same on any finite cell graph |
+| `QuantumLink` | 125 Gauss's law preserved by hopping; 125b flux stays one qubit; 125c charge conserved; 126, 126b the same on any finite cell graph; 127, 127b SU(N) hopping and Wilson loops gauge invariant |
 | `Unimodular` | 115 with minimal content only hypercharge is an anomaly-free U(1), so rule 3 turns U(3) into SU(3); 115b hypercharge itself passes |
 | `OpenProblems` | 102 top Yukawa near 1; 103 α from electroweak couplings; 104 a right-handed neutrino, if added, has Y = 0 (conditional); 105 vacuum energy accelerates expansion; 106 Friedmann equation; 107 a finite past has a first event; 107b SUPERSEDED (records-based); 107c first moment for record-ordered sets; 107d first moment from clock capacity |
 | `OLED` | 108 red, green and blue emitters are visible; 109 gap window; 110 recombination conserves charge; 111 wider gap is bluer |
@@ -191,6 +191,7 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 - v14 to v15: rule 1 restated as an interaction graph (no space or time assumed); U(3) to SU(3) derived from anomaly freedom (115, 115b); input H derived from rule 2 and the second law (116); A4 partly reduced to a minimality check against Cartan's classification (117, 117b). Remaining assumption: one gauge factor of each of three kinds.
 - v15 to v16: within the SU(n) family, the minimality of SU(2) and SU(3) is proved from scratch (118 to 118g); only the cross-family comparison still cites Cartan.
 - v16 to v17: orthogonal and symplectic families handled (119 to 119c). Cited: completeness of the classification and the exceptional algebras. Open: why one gauge factor of each of three kinds.
+- v26 to v27: SU(2) and SU(3) gauge invariance on cell links (127, 127b); Jacobson's algebraic core proved in 3+1D (123b).
 - v25 to v26: the U(1) gauge field runs on any finite cell graph, including the random graph of rule 1 (126, 126b).
 - v24 to v25: U(1) quantum link model on the cells (125 to 125c); frame-dependent cutoff results superseded (N2c, 124d, 124e); no-dispersion falsifier added.
 - v23 to v24: field sites are clusters of at least 90 cells (124, 124b); fewest states justified by information cost (124c); relic stability reduced to a qubit count, threshold about 530 per site against about 127 estimated (124d, 124e); honest review in REVIEW.md; theorem classifier.

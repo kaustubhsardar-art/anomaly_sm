@@ -38,3 +38,8 @@ Lean checks that each conclusion follows from its stated hypotheses. It does not
 
 - The U(1) gauge field now runs on any finite cell graph, so on the random graph of rule 1 itself (126, 126b).
 - Not fixed, and why: SU(2) and SU(3) links need rishon constructions; the continuum limit needs analysis this project does not have; proving Jacobson, Unruh, Page or Cartan in Lean is beyond a single project. These stay listed as open.
+
+## v27
+
+- Weakness 1: SU(2) and SU(3) gauge invariance on cell links, for hopping (127) and Wilson loops (127b), any unitary group. Still missing: the finite-dimensional (rishon) form of non-abelian links and the continuum limit.
+- Weakness 4: the algebraic core of Jacobson's derivation is proved in 3+1D (123b): a symmetric tensor that vanishes on every null vector is a multiple of the metric. Still cited: the Unruh temperature, the Raychaudhuri step, Page's greybody numbers, Cartan's classification. Each needs analysis (Fourier transforms on accelerated paths, wave scattering, Lie theory) on a scale this project cannot reach yet.
