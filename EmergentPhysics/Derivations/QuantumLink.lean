@@ -12,8 +12,9 @@ Model as dynamics on the cells. Here electromagnetism-like gauge dynamics is
 built directly: one qubit of electric flux per link (rule 2), charges on the
 sites, and the hopping move ψ†ₓ Uₓ ψₓ₊₁ acting on basis states (Chandrasekharan
 and Wiese 1997). Lean proves Gauss's law is preserved everywhere (125), the
-flux stays inside one qubit (125b) and charge is conserved (125c). Open: the
-continuum limit, SU(2) and SU(3) links (rishons), and two or three dimensions.
+flux stays inside one qubit (125b) and charge is conserved (125c). Tests 126 and 126b extend this
+from a ring to any finite graph, so it runs on the random cell graph itself.
+Open: the continuum limit and SU(2) and SU(3) links (rishons).
 -/
 
 namespace EmergentPhysics.QuantumLink
@@ -75,5 +76,61 @@ theorem charge_conserved [Fintype (ZMod n)] (h1 : (1 : ZMod n) ≠ 0) (s : LinkS
       · simp [hy, hy2]
   rw [e, Finset.sum_sub_distrib, Finset.sum_add_distrib]
   simp
+
+/-! ## On any cell graph -/
+
+section AnyGraph
+
+variable {V Ed : Type*} [Fintype Ed] [DecidableEq V] [DecidableEq Ed]
+
+/-- A directed cell graph: each edge (link) has a source and a target cell. -/
+structure CellGraph (V Ed : Type*) where
+  src : Ed → V
+  dst : Ed → V
+
+/-- Flux on every link, charge on every cell. -/
+structure GState (V Ed : Type*) where
+  E : Ed → ℤ
+  Q : V → ℤ
+
+/-- Gauss's law at cell v: flux out minus flux in minus charge. -/
+def divergence (G : CellGraph V Ed) (s : GState V Ed) (v : V) : ℤ :=
+  (∑ e, if G.src e = v then s.E e else 0) - (∑ e, if G.dst e = v then s.E e else 0) - s.Q v
+
+/-- Hop along link e₀: its flux goes up by one, a unit of charge moves from
+    its target cell to its source cell. -/
+def ghop (G : CellGraph V Ed) (s : GState V Ed) (e₀ : Ed) : GState V Ed where
+  E := fun e => s.E e + if e = e₀ then 1 else 0
+  Q := fun v => s.Q v + (if G.src e₀ = v then 1 else 0) - (if G.dst e₀ = v then 1 else 0)
+
+omit [DecidableEq V] in
+/-- Raising one link's flux changes a sum over links by that link's term. -/
+theorem sum_bump (s : GState V Ed) (e₀ : Ed) (P : Ed → Prop) [DecidablePred P] :
+    (∑ e, if P e then s.E e + (if e = e₀ then 1 else 0) else 0)
+      = (∑ e, if P e then s.E e else 0) + (if P e₀ then 1 else 0) := by
+  rw [show (if P e₀ then (1:ℤ) else 0) = ∑ e, if e = e₀ then (if P e then 1 else 0) else 0 by simp]
+  rw [← Finset.sum_add_distrib]; congr 1; funext e
+  by_cases he : e = e₀
+  · subst he; by_cases h : P e <;> simp [h]
+  · simp [he]
+
+/-- Test 126 (GREEN): on any finite cell graph, including the random graph of
+    rule 1, hopping preserves Gauss's law at every cell. Extends 125 from a ring
+    to the graph the rules actually give. -/
+theorem gauss_any_graph (G : CellGraph V Ed) (s : GState V Ed) (e₀ : Ed) (v : V) :
+    divergence G (ghop G s e₀) v = divergence G s v := by
+  simp only [divergence, ghop]
+  rw [sum_bump s e₀ (fun e => G.src e = v), sum_bump s e₀ (fun e => G.dst e = v)]
+  by_cases a : G.src e₀ = v <;> by_cases b : G.dst e₀ = v <;> simp [a, b] <;> ring
+
+omit [Fintype Ed] in
+/-- Test 126b (GREEN): total charge is conserved on any graph. -/
+theorem charge_any_graph [Fintype V] (G : CellGraph V Ed) (s : GState V Ed) (e₀ : Ed) :
+    ∑ v, (ghop G s e₀).Q v = ∑ v, s.Q v := by
+  simp only [ghop]
+  rw [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+  simp
+
+end AnyGraph
 
 end EmergentPhysics.QuantumLink

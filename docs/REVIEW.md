@@ -33,3 +33,8 @@ Lean checks that each conclusion follows from its stated hypotheses. It does not
 - A gauge field built on the cells: the U(1) quantum link model, with Gauss's law preserved (125), flux kept in one qubit (125b) and charge conserved (125c). First dynamics on the cells, in one dimension and for U(1) only.
 - N2c and 124d, 124e superseded: they used a frame-dependent momentum cutoff, which rule 1 forbids.
 - Nearest new test: random sprinkling has no preferred frame, so the speed of light must not depend on photon energy at any order. Gamma-ray timing (LHAASO, CTA, Fermi) tests this now; current bounds put any linear effect above the Planck energy, consistent so far. Any detection rules the theory out. Causal set theory makes the same prediction.
+
+## v26
+
+- The U(1) gauge field now runs on any finite cell graph, so on the random graph of rule 1 itself (126, 126b).
+- Not fixed, and why: SU(2) and SU(3) links need rishon constructions; the continuum limit needs analysis this project does not have; proving Jacobson, Unruh, Page or Cartan in Lean is beyond a single project. These stay listed as open.

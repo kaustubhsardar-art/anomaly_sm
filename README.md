@@ -3,17 +3,17 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-270-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-273-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
 This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of everything can be run through. `EmergentPhysics` is one candidate, an experiment: start from three short rules about a universe made of qubits, plus one stated assumption about each cell's algebra, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
 
-It has 270 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
+It has 273 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
 
 ## What this is, and is not
 
-It is a set of rules plus Lean proofs that the listed results follow from them and from the stated physics inputs. It is not yet a dynamical theory: the only dynamics built on the cells is a one-dimensional U(1) gauge field (quantum link model, tests 125 to 125c); the full Standard Model is not. Of the theorems, about a quarter are one-tactic numeric checks (`scripts/classify_theorems.py`). The weaknesses are listed in [docs/REVIEW.md](docs/REVIEW.md).
+It is a set of rules plus Lean proofs that the listed results follow from them and from the stated physics inputs. It is not yet a dynamical theory: the only dynamics built on the cells is a U(1) gauge field (quantum link model) that keeps Gauss's law on any cell graph (tests 125 to 126b); the full Standard Model is not. Of the theorems, about a quarter are one-tactic numeric checks (`scripts/classify_theorems.py`). The weaknesses are listed in [docs/REVIEW.md](docs/REVIEW.md).
 
 ## Starting assumptions
 
