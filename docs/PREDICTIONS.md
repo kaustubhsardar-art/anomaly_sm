@@ -12,6 +12,19 @@ A theory that only explains what we already know can't lose. These predictions f
 | P6 | No fourth generation of matter | 3 is the smallest number with CP violation (minimality) | Z-boson width (counts light neutrinos), LHC | Confirmed: LEP measured 2.98 ± 0.01 light neutrino types |
 | P7 | Gravity travels no faster than light | A1: causality holds for every field on the cells (3b) | Gravitational waves vs light from the same source | Confirmed: GW170817, speeds agree to 1 part in 10¹⁵ |
 
+## Bolder predictions
+
+Each follows from the axioms in a few steps, with a Lean check in [`Predictions/Bold.lean`](../EmergentPhysics/Predictions/Bold.lean).
+
+| # | Prediction | Reasoning | How to test |
+|---|---|---|---|
+| P8 | **Black holes cannot fade away smoothly.** Evaporation ends with a final single quantum, at about a seventh of the Planck mass | A horizon holds N = 16πGM²/(ħc) bits, and by A2 bits come whole, so N ≥ 1 sets a minimum mass | Indirect: the end state of primordial black holes (P9) |
+| P9 | **Black holes born in the Big Bang with about 1.7 × 10¹¹ kg (a mountain's mass) are exploding right now** | Hawking lifetime t = 5120πG²M³/(ħc⁴) equals the age of the universe for that mass | Gamma-ray observatories (HAWC, LHAASO, Fermi) looking for short, bright final bursts |
+| P10 | **No device 1 m across can ever store more than about 10⁷⁰ bits** | A2 with holography: information scales with surface area, not volume | A hard ceiling for any future storage technology |
+| P11 | **One kilogram can compute at most about 5 × 10⁵⁰ operations per second** | Quantum speed limit (Margolus–Levitin) for energy mc² | A hard ceiling for any future computer |
+| P12 | **Dark energy has always been comparable to matter**, which answers "why is it about the same as matter *now*?" | Λ ~ 1/√V with spacetime volume V ~ t⁴ gives Λ ~ 1/t², the same scaling as H² | Measure dark energy's history (DESI, Euclid). Early-universe data limit how big it could have been, so this is a real risk |
+| P13 | **The whole observable universe holds at most about 10¹²³ bits** | The bit count on the cosmic horizon | A cap on the information content of everything we can ever see |
+
 ## Correction: the first version of P1 was wrong
 
 The first P1 said high-energy photons are slightly slower, from a regular grid of cells. That fails for two reasons:

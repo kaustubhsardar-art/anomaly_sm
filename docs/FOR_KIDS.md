@@ -110,6 +110,12 @@ A good scientist doesn't just explain. They make guesses that could turn out wro
 
 One of our guesses was already wrong! We first said very powerful light travels a tiny bit slower. Telescopes watching huge space explosions say no, and the robot showed boxes in a neat grid would break Einstein's rules. So we fixed it: the boxes are scattered randomly, like sand, not lined up like a checkerboard.
 
+Some even wilder ones:
+
+- Tiny black holes, as heavy as a mountain but smaller than an atom, may have been made in the Big Bang, and they should be blowing up right now in flashes of light.
+- There's a limit to how much any gadget can remember. A ball 1 metre wide can never hold more than about 10⁷⁰ bits, a 1 with 70 zeros after it.
+- The whole universe we can see can hold at most about 10¹²³ bits.
+
 Two of our guesses have already passed: there are only 3 families of particles, and gravity travels at exactly the speed of light.
 
 ## The most important lesson

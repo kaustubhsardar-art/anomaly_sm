@@ -14,6 +14,7 @@ import EmergentPhysics.Derivations.ReviewFixes
 import EmergentPhysics.Derivations.Gravity
 import EmergentPhysics.Derivations.OpenProblems
 import EmergentPhysics.Derivations.GapFixes
+import EmergentPhysics.Derivations.Closures
 import EmergentPhysics.KnownPhysics.Classical
 import EmergentPhysics.KnownPhysics.Textbook
 import EmergentPhysics.KnownPhysics.PhysLeanTopics
@@ -23,3 +24,4 @@ import EmergentPhysics.KnownPhysics.OLED
 import EmergentPhysics.ExternalClaims.SmithianFoldPreprint
 import EmergentPhysics.PassesBenchmark
 import EmergentPhysics.Predictions.Predictions
+import EmergentPhysics.Predictions.Bold

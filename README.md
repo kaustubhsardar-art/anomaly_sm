@@ -5,11 +5,11 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-177-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-192-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
-Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **177 machine-checked theorems and zero gaps**:
+Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **192 machine-checked theorems and zero gaps**:
 
 - **Time, space and the speed of light**, which aren't put in. Time emerges from a universe that, as a whole, never changes.
 - **Wormholes = entanglement (ER = EPR)**, and a proof that you still can't use them to send messages.
@@ -36,7 +36,7 @@ flowchart LR
 2. **Finite capacity.** Each cell is a single qubit: it holds at most one bit of entanglement.
 3. **Consistency.** The quantum theory on the cells must not contradict itself, and nature uses the smallest content that works.
 
-Plus one clearly labeled hypothesis for gravity. Everything else is a theorem.
+Gravity needs no extra hypothesis: it follows from rule 2 plus standard quantum field theory and thermodynamics. Everything else is a theorem.
 
 ## It makes predictions that could prove it wrong
 
@@ -48,6 +48,14 @@ A theory that only explains the past can't lose. This one sticks its neck out, w
 - **No charged Higgs bosons** at the LHC.
 - **Light speed is the same at every energy.** Our first version said otherwise. Lean and gamma-ray-burst data showed it was wrong, and the fix (randomly scattered cells) led to the dark-energy prediction above.
 - Already confirmed: no fourth generation of matter (LEP), and gravity is no faster than light (GW170817).
+
+Bolder ones:
+
+- **Black holes born in the Big Bang, weighing about as much as a mountain, should be exploding right now.**
+- **Black holes can't fade away smoothly.** The last one leaves as a single quantum.
+- **No 1-metre device can ever store more than about 10⁷⁰ bits, and 1 kg can compute at most about 5 × 10⁵⁰ operations per second.**
+- **Dark energy has always been comparable to matter**, which answers the "why now?" puzzle.
+- **The observable universe holds at most about 10¹²³ bits.**
 
 Details, experiments and kill conditions: [docs/PREDICTIONS.md](docs/PREDICTIONS.md).
 
@@ -103,7 +111,7 @@ EmergentPhysics/
   Foundations/     the axioms and what emerges: space, time, causality, entropy, conservation
   ParticlePhysics/ anomalies, Higgs, charges, colors, generations
   Derivations/     gravity, review fixes, open problems with mechanisms
-  Predictions/     testable predictions
+  Predictions/     testable predictions, from dark energy to exploding black holes
   KnownPhysics/    relativity, Newton, waves, Nobel Prize results, OLED screens
   ExternalClaims/  Lean checks of other published theory-of-everything claims
 ```
