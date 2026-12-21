@@ -86,7 +86,10 @@ theorem first_event_exists {α : Type*} [PartialOrder α] (events : Finset α)
   obtain ⟨m, hm⟩ := events.exists_minimal h
   exact ⟨m, hm.1, fun x hx hlt => hm.not_lt hx hlt⟩
 
-/-- Test 107b (GREEN): why the past is not endless. With emergent time, an
+/-- Test 107b (SUPERSEDED by 107d, kept as a regression test). This version
+    assumed that an earlier moment holds fewer records. That assumption is a
+    reading of time's direction, not something the axioms give, so 107d
+    replaces it. Original statement: with emergent time, an
     earlier moment is one holding fewer records (the Page–Wootters clock has
     fewer correlations), and by A2 records are a whole number of bits. So a
     chain of ever-earlier moments is a strictly falling sequence of natural
@@ -108,5 +111,20 @@ theorem first_moment {α : Type*} (recs : α → ℕ) (moments : Set α) (h : mo
     ∃ m ∈ moments, ∀ x ∈ moments, ¬ recs x < recs m := by
   obtain ⟨m, hm, hmin⟩ := (InvImage.wf recs wellFounded_lt).has_min moments h
   exact ⟨m, hm, hmin⟩
+
+/-- Test 107d (GREEN): why the past is not endless, from the axioms alone.
+    In Page–Wootters time a moment *is* a clock reading, and different moments
+    are different, perfectly distinguishable clock states. By A2 the clock lives
+    in a finite region of at most N qubits, so it has at most 2^N such states,
+    and there are at most 2^N moments. The causal order (A1) is a partial order,
+    so this finite set of moments has a first one: a moment with nothing
+    earlier. No assumption about which way time points is needed. -/
+theorem first_moment_from_capacity {α : Type*} [PartialOrder α] (N : ℕ)
+    (clock : α → Fin (2 ^ N)) (distinct : Function.Injective clock) (h : Nonempty α) :
+    ∃ m : α, ∀ x : α, ¬ x < m := by
+  have : Finite α := Finite.of_injective clock distinct
+  have := Fintype.ofFinite α
+  obtain ⟨m, -, hm⟩ := first_event_exists (Finset.univ : Finset α) Finset.univ_nonempty
+  exact ⟨m, fun x => hm x (Finset.mem_univ x)⟩
 
 end EmergentPhysics.Open
