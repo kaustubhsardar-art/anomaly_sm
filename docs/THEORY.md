@@ -1,4 +1,4 @@
-# Theory v11 and test ledger
+# Theory v12 and test ledger
 
 Every claim is a Lean theorem. GREEN = proved. SUPERSEDED = an earlier version Lean disproved (the counterexample is itself a proved theorem, kept as a regression test). Nothing is failing.
 
@@ -124,6 +124,7 @@ Module folders: `Foundations` (axioms and emergence), `ParticlePhysics` (particl
 | `Clock` | 112 evolution emerges from a timeless state; 113 whole history from one reading; 114 a timeless universe exists for any law |
 | `GapFixes` | R1 continuum limit for every differentiable function; R2 boosts preserve volume, so sprinkling density is frame independent; R3 12 force carriers from the cell algebra; R4 Hawking temperature derived; R5 entropy step equivalent to the Unruh effect |
 | `Closures` | C2 random sprinkling exactly Lorentz invariant (all count statistics); C3 cell-algebra symmetries are U(1) × Sp(1) × U(3); C5 equipartition derived from the first law |
+| `Closures2` | C6 equipartition and Newton's law on every screen, via Gauss's law; C7 unit quaternions ≅ SU(2) |
 | `Bold` | P8 black holes end in one quantum; P9 primordial black holes exploding now; P10 memory limit of a 1 m sphere; P11 ultimate computer speed; P12 dark energy tracks expansion; P13 bits in the observable universe |
 | `Higgs` | 81 charges from Higgs masses + neutral vacuum; 82 the solution exists; scale is free without a neutral vacuum (superseded); 83 electron charge derived; 84 proton and electron exactly opposite |
 | `Model` | concrete universe satisfying rules 1–6 |
@@ -142,9 +143,9 @@ What the review found, and where each point stands.
 | The model was a single 4-cell universe | Improved: rules 1 and 6 hold on rings of every size (79, 80); bridges coupled to the model (66) |
 | Black-hole test assumed no radiated mass | Fixed: Hawking area bound (51) |
 | Many physics tests do not use the rules | Partly fixed: electricity (55), charges (56, 57), Newton (77) and gravity (71) now follow from rules. Areas marked Mechanism in the coverage map are still checked as limits, not derived |
-| Rule 7's inputs | Fixed: the bit count comes from A2; the entropy step is the Unruh effect (R5); equipartition follows from the first law of thermodynamics plus entropy ∝ area, via the Smarr relation E = 2TS (C5). Applying it to every holographic screen, not just horizons, is Verlinde's extension |
+| Rule 7's inputs | Fixed: the bit count comes from A2; the entropy step is the Unruh effect (R5); equipartition holds on horizons by the first law (C5) and on every holographic screen by Gauss's law, which also gives Newton's g = GM/r² on every screen (C6) |
 | Rule 9 | Fixed: lattice differences converge to the derivative for every differentiable function (Round 1) |
-| Gauge groups from the cell algebra | Fixed: the symmetries of ℂ ⊕ ℍ ⊕ M₃(ℂ) are exactly U(1) × Sp(1) × U(3) (C3), with Sp(1), the unit quaternions, being SU(2); one unimodularity condition leaves 12 force carriers (R3) |
+| Gauge groups from the cell algebra | Fixed: the symmetries of ℂ ⊕ ℍ ⊕ M₃(ℂ) are exactly U(1) × Sp(1) × U(3) (C3), and Sp(1) is isomorphic to SU(2), proved by an explicit map that respects multiplication, is injective and is onto (C7); one unimodularity condition leaves 12 force carriers (R3) |
 | Old test 73 assumed N = 3 to derive N = 3 | Fixed: superseded by 85–89 |
 | Rules 3 and 8 pick the smallest consistent number | Open: "smallest" is a principle, not a proof that nature must be minimal |
 
@@ -155,6 +156,7 @@ Lean proves the reasoning. Only experiment decides whether the rules describe ou
 - v1 → v2: unit charge added (2a); bridges taken out of causation (4a).
 - v2 → v3: monogamy (7a).
 - v3 → v4: flux outflow bound (24a); conservation adopted from [1].
+- v11 → v12: the two remaining caveats are closed. Equipartition holds on every holographic screen, not only horizons, and the unit quaternions are proved isomorphic to SU(2).
 - v10 → v11: the three partly closed gaps are closed. Sprinkling invariance is proved for all count statistics, the cell-algebra symmetry group is identified exactly, and equipartition is derived from the first law, so H is no longer an independent hypothesis.
 - v9 → v10: five gap fixes. General continuum limit, frame-independent cell density, 12 force carriers from the cell algebra, Hawking's temperature derived, and hypothesis H's entropy step tied to the Unruh effect.
 - v8 → v9: cells are sprinkled at random, not on a regular grid. A regular grid breaks Lorentz symmetry (Lean: `regular_lattice_breaks_relativity`; data: gamma-ray bursts). Random sprinkling keeps it and predicts the size of dark energy, Λ ~ 1/√V.

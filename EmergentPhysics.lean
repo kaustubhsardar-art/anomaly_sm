@@ -15,6 +15,7 @@ import EmergentPhysics.Derivations.Gravity
 import EmergentPhysics.Derivations.OpenProblems
 import EmergentPhysics.Derivations.GapFixes
 import EmergentPhysics.Derivations.Closures
+import EmergentPhysics.Derivations.Closures2
 import EmergentPhysics.KnownPhysics.Classical
 import EmergentPhysics.KnownPhysics.Textbook
 import EmergentPhysics.KnownPhysics.PhysLeanTopics
