@@ -75,6 +75,14 @@ theorem charges_from_unit (q u d l e : ℤ) (h : AnomalyFree q u d l e) (he : e 
   subst hq
   exact ⟨rfl, by omega, by simpa using hud⟩
 
+/-- Test 56b (GREEN): the charges used in the weak-decay tests are exactly
+    the derived ones, Y = (6Y)/6 with q = 1 and l = −3, not hand-picked. -/
+theorem classical_inputs_derived (q u d l e : ℤ) (h : AnomalyFree q u d l e) (he : e = 6) :
+    Classical.Y_QL = (q : ℚ) / 6 ∧ Classical.Y_L = (l : ℚ) / 6 := by
+  obtain ⟨hq, hl, _⟩ := charges_from_unit q u d l e h he
+  subst hq hl
+  norm_num [Classical.Y_QL, Classical.Y_L]
+
 /-! ## Round 2 -/
 
 /-- Fix 4, test 57 (GREEN): atoms are neutral. The proton (uud) has charge +1,

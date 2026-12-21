@@ -6,7 +6,7 @@ The theory: the universe is a network of tiny quantum cells that only talk to th
 
 Every physical claim is a Lean theorem. When a claim fails, Lean proves the counterexample, the theory is revised, and the failed version stays as a regression test.
 
-- **119 theorems, 0 `sorry`, 0 warnings.** Only Lean's standard axioms are used.
+- **120 theorems, 0 `sorry`, 0 warnings.** Only Lean's standard axioms are used.
 - **9 rules** (axioms), each justified by a test showing what breaks without it.
 - **One concrete universe** satisfies the core rules at once, so they are consistent.
 

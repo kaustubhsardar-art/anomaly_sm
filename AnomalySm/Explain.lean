@@ -41,7 +41,7 @@ theorem entropic_newton (ħ c k M m r G Δx : ℝ) (hħ : ħ ≠ 0) (hc : c ≠ 
     m_P = √(ħc/G) is the Planck mass. Protons are about 10¹⁹ times lighter
     than m_P, so gravity is about 10³⁸ times weaker. -/
 theorem gravity_weak_planck (G m ħ c mP : ℝ) (hG : G ≠ 0) (hħ : ħ ≠ 0) (hc : c ≠ 0)
-    (hmP : mP ^ 2 = ħ * c / G) (_hmP0 : mP ≠ 0) :
+    (hmP : mP ^ 2 = ħ * c / G) :
     G * m ^ 2 / (ħ * c) = (m / mP) ^ 2 := by
   rw [div_pow, hmP]
   field_simp

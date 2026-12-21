@@ -41,7 +41,7 @@ We also built a little pretend universe and checked that the rules all work ther
 
 | Force | What it does | In our story |
 |---|---|---|
-| Gravity | Makes things fall, keeps planets in orbit | Secrets spreading out (rule 6) |
+| Gravity | Makes things fall, keeps planets in orbit | Secrets spreading out (story step 6) |
 | Electromagnetism | Magnets, electricity, light | Marbles passed between boxes |
 | Weak force | Makes some atoms slowly change (radioactivity) | One kind of quark turning into another |
 | Strong force | Glues quarks together inside atoms | The 3 quark colors |

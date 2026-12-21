@@ -27,7 +27,7 @@ theorem malus_bound (I0 θ : ℝ) (h : 0 ≤ I0) : I0 * cos θ ^ 2 ≤ I0 := by
 /-- Test 31 (GREEN), Orbital mechanics: Kepler's third law for a circular
     orbit. Gravity supplies the centripetal force (v² = GM/r) and T = 2πr/v,
     so T² = 4π² r³ / (GM). -/
-theorem kepler_third (G M r v : ℝ) (hr : r ≠ 0) (_hv : v ≠ 0) (_hGM : G * M ≠ 0)
+theorem kepler_third (G M r v : ℝ) (hr : r ≠ 0)
     (hcirc : v ^ 2 = G * M / r) :
     (2 * π * r / v) ^ 2 = 4 * π ^ 2 * r ^ 3 / (G * M) := by
   rw [div_pow, hcirc]

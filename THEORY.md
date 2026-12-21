@@ -80,7 +80,7 @@ Gauge groups as symmetries of the cell's internal algebra is a hypothesis; Lean 
 | `More` | 0 1 + 1 = 2; 25 E² − p² = m²; 26 oscillator energy; 27 elastic collision swap; 28 Kirchhoff voltage |
 | `Topics` | 29–30 Malus; 31 Kepler; 32 damping; 33 pendulum (small angle) solves and period; 34 band width; 36 d'Alembert |
 | `Nobel` | 40 Bohr; 41 Compton; 44–45 Feynman paths; 48 asymptotic freedom; 49 Higgs vacuum; 50 neutrino oscillation; 51 Hawking radiation bound; 52–53 CHSH |
-| `Fixes` | 54 speed reached; 55 steady-state Kirchhoff; 56 charges from unit; 57 neutral atoms; 58 area law; 59 strong subadditivity; 60 boost composition; 61 unitarity; 62 Pauli; 63 Bell no-signaling; 64 CHSH 2√2 reached; 65 sterile neutrino; 66 model bridges |
+| `Fixes` | 54 speed reached; 55 steady-state Kirchhoff; 56 charges from unit; 56b weak-decay charges are the derived ones; 57 neutral atoms; 58 area law; 59 strong subadditivity; 60 boost composition; 61 unitarity; 62 Pauli; 63 Bell no-signaling; 64 CHSH 2√2 reached; 65 sterile neutrino; 66 model bridges |
 | `Strong` | only invariant speed; N-body momentum; resistor bounds; allowed decays; μ → eγ forbidden; QED charge conservation for all diagrams; steady iff; Hubble's law forced; Markov probability; Planck below classical; Millikan; Bohr from de Broglie; Dirac mass gap; W mass from Higgs; 67 gravity weak; 68 Earth black hole radius; 69 time dilation; 70 Hubble age |
 | `Explain` | 71 Newton from entropic gravity; 72 weakness via Planck mass; 73 three colors; 74 up-quark charge; 75–76 continuum limit |
 | `Model` | concrete universe satisfying rules 1–6 |
