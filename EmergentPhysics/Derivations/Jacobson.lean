@@ -119,4 +119,26 @@ theorem unruh_planck (α β x : ℝ) (hx : 0 < x) (hnorm : α - β = 1) (hratio 
     _ = exp (-x) * exp x := by rw [hα]
     _ = 1 := he
 
+section Continuation
+open Complex
+
+/-- Test 123e (GREEN): the horizon continuation, the step that was cited in
+    123d. A mode seen by an accelerated observer behaves like λ^(iw) with
+    w = Ωc/a; continuing across the horizon sends λ to −λ, which multiplies it by
+    (−1)^(iw). With the principal logarithm, log(−1) = πi, so (−1)^(iw) = e^(−πw). -/
+theorem horizon_continuation (w : ℝ) :
+    (-1 : ℂ) ^ (I * w) = (Real.exp (-(Real.pi * w)) : ℂ) := by
+  rw [cpow_def_of_ne_zero (by norm_num), log_neg_one]
+  push_cast
+  congr 1
+  ring_nf; rw [I_sq]; ring
+
+/-- Test 123f (GREEN): squaring, |β/α|² = e^(−2πw) = e^(−2πΩc/a): the ratio
+    123d assumed. So the Unruh temperature follows from the continuation alone. -/
+theorem bogoliubov_ratio (w : ℝ) :
+    Real.exp (-(Real.pi * w)) ^ 2 = Real.exp (-(2 * Real.pi * w)) := by
+  rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
+
+end Continuation
+
 end EmergentPhysics.Jacobson

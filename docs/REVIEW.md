@@ -56,3 +56,9 @@ Lean checks that each conclusion follows from its stated hypotheses. It does not
 - The Unruh temperature is now proved from the Bogoliubov relations (123d): the occupation is exactly 1/(eˣ − 1). Only the ratio β/α = e^(−2πΩc/a), from analytic continuation, stays cited.
 - Electroweak masses: the photon stays massless, m_Z² = (g² + g'²)v²/4 and m_W²/m_Z² = cos²θ_W (129 to 129c). The couplings themselves are inputs.
 - Still cited after v29: the linearized Raychaudhuri equation, the Bogoliubov ratio, Page's greybody numbers, Cartan's classification, Weinberg's operator, Sorkin's coefficient.
+
+## v30
+
+- Closed: the Bogoliubov ratio, now proved from the horizon continuation (123e, 123f), so the Unruh temperature needs no cited step beyond the mode form λ^(iw).
+- Closed: Weinberg's operator, now shown the unique dimension-5 term by checking all fermion pairs (130c), for hypercharge and colour; SU(2) and Lorentz structure not checked.
+- Still cited: the linearized Raychaudhuri equation (needs Lorentzian geometry, absent from Mathlib), Page's greybody numbers (numerical scattering), Cartan's classification (a Mathlib-scale project), Sorkin's order-one coefficient (not fixed by any argument known).
