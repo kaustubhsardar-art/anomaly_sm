@@ -87,7 +87,7 @@ Gauge groups as symmetries of the cell's internal algebra is a hypothesis; Lean 
 - **Space** is the pattern of links between cells. Bridges make entangled cells "close" without letting signals pass.
 - **Time** is emergent. The universe as a whole is a single static state. Part of it acts as a clock, and relative to the clock readings the rest changes by an exact law (112). There is no universal "now": events that cannot affect each other have no physical order (100). The future of a cell depends only on its past light cone (3b).
 - **Black holes** form when a region holds as many bits as its surface allows. Near the horizon, clocks slow and stop (69); merging black holes never lose horizon area (51).
-- **The Big Bang:** the same expansion law is seen from every galaxy (S-Hubble), so running it backwards puts everything together about 1/H₀ ≈ 14 billion years ago (70).
+- **The Big Bang:** the same expansion law is seen from every galaxy (S-Hubble), so running it backwards puts everything together about 1/H₀ ≈ 14 billion years ago (70). There must be a first moment (107): with emergent time an earlier moment holds fewer records, records are whole bits (A2), and a whole number cannot fall forever (107b, 107c). This rests on reading time's direction as record count, which is how Page–Wootters time is defined here; it says nothing about what came before the first moment, because "before" has no meaning there.
 
 ## How an OLED screen follows from the axioms
 

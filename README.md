@@ -5,11 +5,11 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-210-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-212-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
-Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **210 machine-checked theorems and zero gaps**:
+Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **212 machine-checked theorems and zero gaps**:
 
 - **Time, space and the speed of light**, which aren't put in. Time emerges from a universe that, as a whole, never changes.
 - **Wormholes = entanglement (ER = EPR)**, and a proof that you still can't use them to send messages.

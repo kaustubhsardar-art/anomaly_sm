@@ -79,10 +79,34 @@ theorem friedmann (G r v ρ : ℝ) (hr : r ≠ 0)
 
 /-- Test 107 (GREEN): if the universe's past holds finitely many events,
     there is a first event: one with nothing before it. A beginning is forced
-    by a finite past; why the past is finite stays open. -/
+    by a finite past. Why the past is finite is derived in tests 107b and
+    107c below. -/
 theorem first_event_exists {α : Type*} [PartialOrder α] (events : Finset α)
     (h : events.Nonempty) : ∃ m ∈ events, ∀ x ∈ events, ¬ x < m := by
   obtain ⟨m, hm⟩ := events.exists_minimal h
   exact ⟨m, hm.1, fun x hx hlt => hm.not_lt hx hlt⟩
+
+/-- Test 107b (GREEN): why the past is not endless. With emergent time, an
+    earlier moment is one holding fewer records (the Page–Wootters clock has
+    fewer correlations), and by A2 records are a whole number of bits. So a
+    chain of ever-earlier moments is a strictly falling sequence of natural
+    numbers, and such a sequence cannot go on forever: after `recs (f 0)` steps
+    it would go below zero. -/
+theorem no_endless_past {α : Type*} (recs : α → ℕ) (f : ℕ → α)
+    (h : ∀ n, recs (f (n + 1)) < recs (f n)) : False := by
+  have key : ∀ n, recs (f n) + n ≤ recs (f 0) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih => have := h n; omega
+  have := key (recs (f 0) + 1)
+  omega
+
+/-- Test 107c (GREEN): so every collection of moments, finite or not, has a
+    first one: a moment with nothing earlier in the collection. -/
+theorem first_moment {α : Type*} (recs : α → ℕ) (moments : Set α) (h : moments.Nonempty) :
+    ∃ m ∈ moments, ∀ x ∈ moments, ¬ recs x < recs m := by
+  obtain ⟨m, hm, hmin⟩ := (InvImage.wf recs wellFounded_lt).has_min moments h
+  exact ⟨m, hm, hmin⟩
 
 end EmergentPhysics.Open

@@ -97,7 +97,7 @@ An OLED TV has millions of tiny dots. In each dot, an electron (a tiny minus cha
 - **Dark matter:** our rules force one kind of particle to have no charge at all, so light and atoms ignore it. That's a great suspect for the invisible stuff in space.
 - **Dark energy:** if empty space itself has a little energy, the universe speeds up as it grows, which is what telescopes see.
 - **Einstein's gravity:** we got the version that explains how the whole universe expands, but not yet his complete equations.
-- **The beginning:** if the past isn't endless, there must be a first moment. Why the past isn't endless is still a mystery.
+- **The beginning:** in our theory, "earlier" means "fewer memories": the universe's clock remembers less the further back you go. Memories come in whole bits, and you can't have fewer than zero. So if you walk backwards one moment at a time, you run out, and there must be a first moment. The robot checked it: an endless past would need a whole number that keeps shrinking forever, and none can.
 
 ## Guesses that could prove us wrong
 
