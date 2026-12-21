@@ -225,4 +225,22 @@ theorem comb_resolved_page :
   rw [mul_div_assoc', div_lt_div_iff₀ (by positivity) (by norm_num)]
   nlinarith [mul_pos hpos hpos, sq_nonneg (log 2)]
 
+/-- Test N2b (GREEN, a negative result): the lightest black hole (N2,
+M² = log 2·ħc/(4πG)) is not a stable relic. Its last quantum carries the whole
+mass M c², and at its own temperature kT = ħc³/(8πGM) the Boltzmann factor is
+exp(−M c²/kT) = exp(−8πGM²/(ħc)) = 1/4, a mild suppression, not a barrier.
+Greybody suppression (wavelength about 27 Planck lengths against a horizon of
+0.47) lowers the rate by roughly 10⁻⁴, still leaving a lifetime near 10⁻³⁹ s,
+and unitarity needs the last bit to leave. So this theory gives no relic dark
+matter; making relics stable would be a fit, not a derivation. -/
+theorem last_bit_boltzmann (G ħ c M : ℝ) (hG : 0 < G) (hħ : 0 < ħ) (hc : 0 < c)
+    (hM : M ^ 2 = log 2 * ħ * c / (4 * π * G)) :
+    exp (-(8 * π * G * M ^ 2 / (ħ * c))) = 1 / 4 := by
+  have hp := pi_pos
+  have : 8 * π * G * M ^ 2 / (ħ * c) = 2 * log 2 := by
+    rw [hM]; field_simp; ring
+  rw [this, show -(2 * log 2) = log ((2:ℝ)^2)⁻¹ by rw [log_inv, log_pow]; push_cast; ring,
+    exp_log (by positivity)]
+  norm_num
+
 end EmergentPhysics.New
