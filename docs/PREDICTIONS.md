@@ -49,6 +49,11 @@ Fair criticism: none of P1–P15 is new on its own. Each was predicted before by
 
 What this theory adds is not a new number but a **package**. Its three axioms force all fifteen at once, and they cannot be split. Rival theories each break at least one row: most grand unified theories predict proton decay (P4) and extra Higgs bosons (P5); many quantum-gravity models with a regular lattice predict an energy-dependent light speed (P1); a fixed cosmological constant predicts no Λ fluctuation (P2, P12); a right-handed neutrino with only Dirac mass predicts no neutrinoless double-beta decay (P3). So any one of those observations would rule this theory out, while none of them alone would rule out its rivals. A truly new, unique number is still an open goal; until one exists, read P1–P15 as tests the theory can fail, not as discoveries.
 
+## Two checks from outside readers
+
+- **P15 assumes a fixed number of particle types.** The 64.6% lifetime fraction uses a mass-loss rate ∝ 1/M². Real black holes emit more particle types as they heat up, which shifts the time fraction slightly. The 29.3% mass fraction does not move, since it only uses S ∝ M². For a mountain-mass black hole born in the Big Bang, the Page point fell about 4.9 billion years ago, so everything it emits today comes after the Page point.
+- **P9 against "memory burden".** Dvali and coworkers propose that the information a black hole has stored slows its evaporation once about half of it is gone. If that is true, black holes far lighter than 1.7 × 10¹¹ kg survive today and the burst rate changes. This theory keeps the standard Hawking rate all the way down, so the two disagree: a confirmed memory-burden signal would rule out P9 as stated.
+
 ## The black-hole frequency comb
 
 | # | Prediction | Reasoning | How to test |
