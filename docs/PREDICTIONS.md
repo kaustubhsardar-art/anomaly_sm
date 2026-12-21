@@ -25,6 +25,13 @@ Each follows from the axioms in a few steps, with a Lean check in [`Predictions/
 | P12 | **Dark energy has always been comparable to matter**, which answers "why is it about the same as matter *now*?" | Λ ~ 1/√V with spacetime volume V ~ t⁴ gives Λ ~ 1/t², the same scaling as H² | Measure dark energy's history (DESI, Euclid). Early-universe data limit how big it could have been, so this is a real risk |
 | P13 | **The whole observable universe holds at most about 10¹²³ bits** | The bit count on the cosmic horizon | A cap on the information content of everything we can ever see |
 
+## New: the black-hole frequency comb
+
+| # | Prediction | Reasoning | How to test |
+|---|---|---|---|
+| P14 | **Black holes ring at evenly spaced frequencies, like a comb, not a smooth hum.** The spacing is ħω = kT_Hawking, i.e. f = c³/(16π²GM). For a 60-solar-mass remnant like GW150914's, that is **about 21 Hz, inside LIGO's band** | A2: a horizon holds whole bits, so its area changes one bit (4Għ/c³) at a time. One area step costs exactly ħc³/(8πGM) of energy, which is the Hawking temperature (Lean: `one_bit_energy`) | Gravitational-wave spectroscopy of merger ringdowns and searches for late "echoes" (LIGO, Virgo, KAGRA, and future Einstein Telescope, Cosmic Explorer). A clean, smooth ringdown with no comb at the predicted spacing, at high signal-to-noise, would count against A2 |
+| P15 | **Black holes give back their information.** Their radiation starts carrying it after 29.3% of the mass is gone, 64.6% of the way through their life (the Page time) | Finite bits (A2) and unitary evolution: the radiation's entanglement can only grow until half the bits have left, then it must fall | Not directly testable with astrophysical black holes; testable in analog black holes and in quantum simulations of evaporation |
+
 ## Correction: the first version of P1 was wrong
 
 The first P1 said high-energy photons are slightly slower, from a regular grid of cells. That fails for two reasons:

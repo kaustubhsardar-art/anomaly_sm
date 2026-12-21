@@ -125,6 +125,7 @@ Module folders: `Foundations` (axioms and emergence), `ParticlePhysics` (particl
 | `GapFixes` | R1 continuum limit for every differentiable function; R2 boosts preserve volume, so sprinkling density is frame independent; R3 12 force carriers from the cell algebra; R4 Hawking temperature derived; R5 entropy step equivalent to the Unruh effect |
 | `Closures` | C2 random sprinkling exactly Lorentz invariant (all count statistics); C3 cell-algebra symmetries are U(1) × Sp(1) × U(3); C5 equipartition derived from the first law |
 | `Closures2` | C6 equipartition and Newton's law on every screen, via Gauss's law; C7 unit quaternions ≅ SU(2) |
+| `New` | P14 one bit of horizon area costs exactly kT_Hawking, giving a frequency comb; comb spacing ≈ 21 Hz for a 60-solar-mass remnant; P15 Page point at 29.3% of the mass and 64.6% of the lifetime |
 | `Bold` | P8 black holes end in one quantum; P9 primordial black holes exploding now; P10 memory limit of a 1 m sphere; P11 ultimate computer speed; P12 dark energy tracks expansion; P13 bits in the observable universe |
 | `Higgs` | 81 charges from Higgs masses + neutral vacuum; 82 the solution exists; scale is free without a neutral vacuum (superseded); 83 electron charge derived; 84 proton and electron exactly opposite |
 | `Model` | concrete universe satisfying rules 1–6 |

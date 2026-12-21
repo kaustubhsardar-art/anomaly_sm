@@ -26,3 +26,4 @@ import EmergentPhysics.ExternalClaims.SmithianFoldPreprint
 import EmergentPhysics.PassesBenchmark
 import EmergentPhysics.Predictions.Predictions
 import EmergentPhysics.Predictions.Bold
+import EmergentPhysics.Predictions.New
