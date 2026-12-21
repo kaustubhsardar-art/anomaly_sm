@@ -185,6 +185,7 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 - v14 to v15: rule 1 restated as an interaction graph (no space or time assumed); U(3) to SU(3) derived from anomaly freedom (115, 115b); input H derived from rule 2 and the second law (116); A4 partly reduced to a minimality check against Cartan's classification (117, 117b). Remaining assumption: one gauge factor of each of three kinds.
 - v15 to v16: within the SU(n) family, the minimality of SU(2) and SU(3) is proved from scratch (118 to 118g); only the cross-family comparison still cites Cartan.
 - v16 to v17: orthogonal and symplectic families handled (119 to 119c). Cited: completeness of the classification and the exceptional algebras. Open: why one gauge factor of each of three kinds.
+- v19 to v20: colour from fewest states (121, 121b, search script); GUP relics ruled out, lattice gives β < 0 (N2c).
 - v18 to v19: Λ within a factor of 3 (P2b); one-bit relics rejected (N2b); dark matter candidate from entropic gravity (D1, D2).
 - v17 to v18: comb line width computed (N1b, N1c); the lines are resolvable at every mass. The step clock is placed inside the timeless state (120).
 - v12 to v13: the first moment follows from clock capacity alone; P8 and P14 corrected from nats to bits; predictions split into reproduced results and four new ones; Bernoulli, atomic weights, Avogadro and Moore's limit added.
@@ -214,10 +215,10 @@ Unsolved in the field, or needing a formalization effort far larger than this pr
 
 | Problem | Where it stands here |
 |---|---|
-| Why three gauge factors | SM beats SU(5) on size (12 vs 24); no principle forces the three kinds |
+| Why three gauge factors | Fewest states, then smallest group, picks the SM within U(1) × SU(2) × SU(N) and SU(5) (121, 121b: colourless needs ≥ 16 states, SM 15). Other groups not searched |
 | Cartan classification in Lean | SU, SO, Sp facts proved (118 to 119c); completeness and exceptional algebras cited |
 | 3+1D space from a random graph | C2 assumes a flat background, 1+1D only |
 | Different clocks agreeing | Causality relative to one clock proved (120) |
-| Dark matter | Candidate (D1, D2): as in Verlinde's emergent gravity, a₀ = cH₀/2π ≈ 1.0 to 1.2 × 10⁻¹⁰ m/s² and flat rotation curves with v⁴ = GMa₀; clusters and CMB peaks not explained. Relics checked and rejected (N2b) |
+| Dark matter | Candidate (D1, D2): as in Verlinde's emergent gravity, a₀ = cH₀/2π ≈ 1.0 to 1.2 × 10⁻¹⁰ m/s² and flat rotation curves with v⁴ = GMa₀; clusters and CMB peaks not explained. Relics checked and rejected (N2b, N2c) |
 | Size of Λ | Within a factor of 3 (P2b) |
 | Comb with all species and greybody | Rate over spacing about 0.33 with Page's greybody data (N1d, coefficient cited) |

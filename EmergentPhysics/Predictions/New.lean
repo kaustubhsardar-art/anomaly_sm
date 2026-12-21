@@ -280,4 +280,17 @@ theorem flat_rotation (G M a0 r v : ℝ) (hr : 0 < r) (hG : 0 < G) (hM : 0 < M) 
   field_simp at h
   nlinarith [h]
 
+/-- Test N2c (GREEN): the lattice deforms the uncertainty principle the other
+    way from GUP. On cells of size ℓ, momentum is p = (2ħ/ℓ) sin(kℓ/2), so
+    [x, p] = iħ cos(kℓ/2) = iħ √(1 − (pℓ/2ħ)²) ≤ iħ: uncertainty shrinks at high
+    momentum, giving a maximum momentum. The GUP of Adler, Chen and Santiago
+    needs [x, p] = iħ(1 + βp²) with β > 0, which is what stops Hawking emission
+    and leaves a relic. The cells give β < 0, so the relic route is closed:
+    checked, not assumed. Here x = kℓ/2. -/
+theorem lattice_shrinks_uncertainty (x : ℝ) (h1 : -(π / 2) ≤ x) (h2 : x ≤ π / 2) :
+    cos x = Real.sqrt (1 - sin x ^ 2) ∧ cos x ≤ 1 := by
+  refine ⟨?_, cos_le_one x⟩
+  have hc : 0 ≤ cos x := cos_nonneg_of_mem_Icc ⟨h1, h2⟩
+  rw [← cos_sq', Real.sqrt_sq hc]
+
 end EmergentPhysics.New

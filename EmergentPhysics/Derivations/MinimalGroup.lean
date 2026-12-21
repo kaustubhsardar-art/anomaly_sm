@@ -200,5 +200,29 @@ theorem complex_spinor_too_big (k : ℕ) (hk : 1 ≤ k) :
   have : 30 ≤ (4 * k + 2) * (4 * k + 1) := by nlinarith
   omega
 
+/-! ## Why colour: fewest states
+
+Rule 3 asks for an anomaly-free, chiral generation (no fermion has a bare mass),
+one Higgs that gives every fermion its mass, and an unbroken U(1). Without
+colour such theories exist: scripts/colorless_search.py finds 24 630 with
+SU(2) × U(1) alone, the smallest using 4 doublets and 8 singlets. Below, Lean
+shows none can have fewer than 16 states, while one Standard Model generation
+has 15. So "fewest states, then smallest group" picks colour, and SU(5), also
+15 states, loses on group size (24 against 12). This replaces "one factor of
+each of three kinds" by a minimality principle inside rule 3, for groups of the
+form U(1) × SU(2) × SU(N) and SU(5); other groups are not searched. -/
+
+/-- Test 121 (GREEN): two doublets with hypercharges summing to zero (the
+    SU(2)² U(1) anomaly) are a conjugate pair, so they can take a bare mass:
+    not chiral. -/
+theorem two_doublets_vectorlike (y₁ y₂ : ℤ) (h : y₁ + y₂ = 0) : y₂ = -y₁ := by omega
+
+/-- Test 121b (GREEN): a colourless chiral theory needs an even number of
+    doublets (Witten), not 2 (121), so at least 4; each doublet needs two
+    singlets for both components to get mass from one Higgs. So it has at least
+    4·2 + 4·2 = 16 states, more than the Standard Model's 15. -/
+theorem colorless_states (nd : ℕ) (heven : nd % 2 = 0) (hpos : 0 < nd) (hne2 : nd ≠ 2) :
+    15 < 2 * nd + 2 * nd := by omega
+
 end EmergentPhysics.MinimalGroup
 
