@@ -44,7 +44,7 @@ Fair criticism: none of P1–P15 is new on its own. Each was predicted before by
 | P11 | Margolus–Levitin (1998), Lloyd (2000) |
 | P12 | Sorkin (1990s) |
 | P13 | Holographic bound (Bousso 1999) |
-| P14 | Bekenstein–Mukhanov area quantization (1995) |
+| P14 | Bekenstein–Mukhanov area quantization (1995), which leaves the degeneracy g free. **This theory fixes g = 2** (A2: each cell is a qubit), while Hod and loop-gravity proposals use g = 3. That gives about 15 Hz here versus about 23 Hz for g = 3, a factor log 3 / log 2 ≈ 1.58 (Lean: `bits_vs_trits`). This is the one number the theory pins where a rival picks differently |
 | P15 | Page (1993) |
 
 What this theory adds is not a new number but a **package**. Its three axioms force all fifteen at once, and they cannot be split. Rival theories each break at least one row: most grand unified theories predict proton decay (P4) and extra Higgs bosons (P5); many quantum-gravity models with a regular lattice predict an energy-dependent light speed (P1); a fixed cosmological constant predicts no Λ fluctuation (P2, P12); a right-handed neutrino with only Dirac mass predicts no neutrinoless double-beta decay (P3). So any one of those observations would rule this theory out, while none of them alone would rule out its rivals. A truly new, unique number is still an open goal; until one exists, read P1–P15 as tests the theory can fail, not as discoveries.
@@ -58,7 +58,7 @@ What this theory adds is not a new number but a **package**. Its three axioms fo
 
 | # | Prediction | Reasoning | How to test |
 |---|---|---|---|
-| P14 | **Black holes ring at evenly spaced frequencies, like a comb, not a smooth hum.** The spacing is ħω = kT_Hawking, i.e. f = c³/(16π²GM). For a 60-solar-mass remnant like GW150914's, that is **about 21 Hz, inside LIGO's band** | A2: a horizon holds whole bits, so its area changes one bit (4Għ/c³) at a time. One area step costs exactly ħc³/(8πGM) of energy, which is the Hawking temperature (Lean: `one_bit_energy`) | Gravitational-wave spectroscopy of merger ringdowns and searches for late "echoes" (LIGO, Virgo, KAGRA, and future Einstein Telescope, Cosmic Explorer). A clean, smooth ringdown with no comb at the predicted spacing, at high signal-to-noise, would count against A2 |
+| P14 | **Black holes ring at evenly spaced frequencies, like a comb, not a smooth hum.** The spacing is ħω = ln 2 · kT_Hawking, i.e. f = ln 2 · c³/(16π²GM). For a 60-solar-mass remnant like GW150914's, that is **about 15 Hz (Lean: between 14 and 16), inside LIGO's band** | A2: a horizon holds whole bits, so its area changes one bit (4 ln 2 · Għ/c³) at a time. One step costs ln 2 · kT_Hawking (Lean: `one_bit_energy_ln2`). The first version used one nat (4Għ/c³) by mistake, which gave 21 Hz; it is kept as superseded | Gravitational-wave spectroscopy of merger ringdowns and searches for late "echoes" (LIGO, Virgo, KAGRA, and future Einstein Telescope, Cosmic Explorer). A clean, smooth ringdown with no comb at the predicted spacing, at high signal-to-noise, would count against A2 |
 | P15 | **Black holes give back their information.** Their radiation starts carrying it after 29.3% of the mass is gone, 64.6% of the way through their life (the Page time) | Finite bits (A2) and unitary evolution: the radiation's entanglement can only grow until half the bits have left, then it must fall | Not directly testable with astrophysical black holes; testable in analog black holes and in quantum simulations of evaporation |
 
 ## Correction: the first version of P1 was wrong

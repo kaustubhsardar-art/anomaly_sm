@@ -5,11 +5,11 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-207-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-210-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
-Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **207 machine-checked theorems and zero gaps**:
+Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **210 machine-checked theorems and zero gaps**:
 
 - **Time, space and the speed of light**, which aren't put in. Time emerges from a universe that, as a whole, never changes.
 - **Wormholes = entanglement (ER = EPR)**, and a proof that you still can't use them to send messages.
@@ -51,7 +51,7 @@ A theory that only explains the past can't lose. This one sticks its neck out, w
 
 Bolder ones (each was predicted before by an existing idea; see the [honest scorecard](docs/PREDICTIONS.md#honest-scorecard-who-predicted-these-first) for who, and what the package adds):
 
-- **Black holes ring like a comb** (an old idea from Bekenstein and Mukhanov, which the bit rule forces). Horizons are made of whole bits, so a merger's ringdown should carry evenly spaced lines, about 21 Hz apart for a LIGO-sized black hole, right in the band LIGO can hear.
+- **Black holes ring like a comb** (an old idea from Bekenstein and Mukhanov, which the bit rule forces). Horizons are made of whole bits, so a merger's ringdown should carry evenly spaced lines, about 15 Hz apart (one qubit per step, versus about 23 Hz if horizon units were three-state) for a LIGO-sized black hole, right in the band LIGO can hear.
 - **Black holes born in the Big Bang, weighing about as much as a mountain, should be exploding right now.**
 - **Black holes can't fade away smoothly.** The last one leaves as a single quantum.
 - **No 1-metre device can ever store more than about 10⁷⁰ bits, and 1 kg can compute at most about 5 × 10⁵⁰ operations per second.**

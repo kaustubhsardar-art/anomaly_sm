@@ -19,8 +19,12 @@ theorem area_rate (G c M : ℝ) :
   have := ((hasDerivAt_pow 2 M).const_mul (16 * π * G ^ 2)).div_const (c ^ 4)
   convert this using 1; ring
 
-/-- P14 (the frequency comb): by A2 the horizon gains or loses area one bit at
-    a time, ΔA = 4Għ/c³. The energy of one step, c²ΔA/(dA/dM), is exactly
+/-- SUPERSEDED (kept as a regression test). This first version used
+    ΔA = 4Għ/c³ as "one bit". That step is one nat of entropy (ΔS = k_B), not
+    one bit (ΔS = k_B ln 2), so the comb spacing it gives is too wide by 1/ln 2.
+    The corrected step is `one_bit_energy_ln2` below.
+
+    P14 (old): the horizon gains or loses area ΔA = 4Għ/c³ at a time. The energy of one step, c²ΔA/(dA/dM), is exactly
     ħc³/(8πGM) = kT_Hawking. So black holes emit and ring at evenly spaced
     frequencies ω = n · c³/(8πGM), not a smooth spectrum. -/
 theorem one_bit_energy (G c M ħ : ℝ) (hG : G ≠ 0) (hc : c ≠ 0) (hM : M ≠ 0) :
@@ -70,5 +74,49 @@ theorem page_time_fraction :
   have hi : sqrt 2 < (1415 : ℝ) / 1000 := by rw [sqrt_lt' (by norm_num)]; norm_num
   rw [e]
   constructor <;> linarith
+
+/-- P14 (corrected): A2 makes each cell a qubit, so the horizon changes one bit
+    at a time, ΔS = k_B ln 2, i.e. ΔA = 4 ln 2 · Għ/c³. The energy of one step is
+    ln 2 · ħc³/(8πGM) = ln 2 · kT_Hawking. This is Bekenstein–Mukhanov area
+    quantization with the degeneracy fixed to g = 2. -/
+theorem one_bit_energy_ln2 (G c M ħ : ℝ) (hG : G ≠ 0) (hc : c ≠ 0) (hM : M ≠ 0) :
+    c ^ 2 * (4 * log 2 * G * ħ / c ^ 3) / (32 * π * G ^ 2 * M / c ^ 4) =
+      log 2 * (ħ * c ^ 3 / (8 * π * G * M)) := by
+  have hπ : π ≠ 0 := pi_ne_zero
+  field_simp
+  ring
+
+/-- P14 (corrected size): for a 60-solar-mass remnant the spacing
+    f = ln 2 · c³/(16π²GM) lies between 14 and 16 Hz. -/
+theorem comb_ln2_band :
+    (14 : ℝ) < log 2 * ((2998 * 10 ^ 5) ^ 3 / (16 * π ^ 2 * (6674 / 10 ^ 14) * (60 * 1989 * 10 ^ 27))) ∧
+      log 2 * ((2998 * 10 ^ 5) ^ 3 / (16 * π ^ 2 * (6674 / 10 ^ 14) * (60 * 1989 * 10 ^ 27))) < (16 : ℝ) := by
+  have h1 := pi_gt_d2
+  have h2 := pi_lt_d2
+  have l1 := log_two_gt_d9
+  have l2 := log_two_lt_d9
+  set f := (2998 * 10 ^ 5 : ℝ) ^ 3 / (16 * π ^ 2 * (6674 / 10 ^ 14) * (60 * 1989 * 10 ^ 27)) with hf
+  have hpos : 0 < 16 * π ^ 2 * (6674 / 10 ^ 14 : ℝ) * (60 * 1989 * 10 ^ 27) := by positivity
+  have flo : (2125 : ℝ) / 100 < f := by rw [hf, lt_div_iff₀ hpos]; nlinarith
+  have fhi : f < (2165 : ℝ) / 100 := by rw [hf, div_lt_iff₀ hpos]; nlinarith
+  constructor <;> nlinarith
+
+/-- What only this theory fixes: Bekenstein–Mukhanov leave the degeneracy g
+    free (spacing ln g · kT/ħ). Hod and loop-gravity proposals use g = 3. A2
+    forces g = 2, so the two predictions differ by log 3 / log 2 ≈ 1.58, about
+    15 Hz versus 23 Hz for a 60-solar-mass remnant. -/
+theorem bits_vs_trits : log 2 < log 3 ∧ (3 : ℝ) / 2 < log 3 / log 2 := by
+  have h2 : 0 < log 2 := log_pos (by norm_num)
+  refine ⟨log_lt_log (by norm_num) (by norm_num), ?_⟩
+  rw [lt_div_iff₀ h2]
+  have : (3 / 2) * log 2 = log (2 ^ (3 / 2 : ℝ)) := by
+    rw [log_rpow (by norm_num)]
+  rw [this]
+  apply log_lt_log (by positivity)
+  have : (2 : ℝ) ^ (3 / 2 : ℝ) = 2 * sqrt 2 := by
+    rw [show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, rpow_add (by norm_num), rpow_one, sqrt_eq_rpow]
+  rw [this]
+  have : sqrt 2 < (1415 : ℝ) / 1000 := by rw [sqrt_lt' (by norm_num)]; norm_num
+  linarith
 
 end EmergentPhysics.New
