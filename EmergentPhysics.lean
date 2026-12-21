@@ -20,3 +20,4 @@ import EmergentPhysics.KnownPhysics.NobelPrizes
 import EmergentPhysics.KnownPhysics.StrongDerivations
 import EmergentPhysics.KnownPhysics.OLED
 import EmergentPhysics.ExternalClaims.SmithianFoldPreprint
+import EmergentPhysics.PassesBenchmark

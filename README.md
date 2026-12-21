@@ -5,10 +5,11 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-157-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-161-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
+![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
-Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **157 machine-checked theorems and zero gaps**:
+Start with three rules. A computer proof checker ([Lean 4](https://lean-lang.org)) then derives, with **161 machine-checked theorems and zero gaps**:
 
 - 🌌 **Time, space and the speed of light**, which aren't put in. Time emerges from a universe that, as a whole, never changes.
 - 🕳️ **Wormholes = entanglement (ER = EPR)**, and a proof that you still can't use them to send messages.
@@ -36,6 +37,13 @@ flowchart LR
 3. **Consistency.** The quantum theory on the cells must not contradict itself, and nature uses the smallest content that works.
 
 Plus one clearly labeled hypothesis for gravity. Everything else is a theorem.
+
+## Two things in one repo
+
+1. **🧪 `ToEBenchmark`: a test suite for *any* theory of everything.** Ten tests every candidate must pass: no gauge anomalies, the observed particle charges, neutral atoms, 3 colors, 3 generations, Newton's law, attractive gravity, E² − p² = m², valid correlations, and a Bell-inequality violation. It depends only on Mathlib, so anyone can plug in their own theory. It also proves that known-wrong theories fail: quarks-only charge, local hidden variables, four colors.
+2. **🌌 `EmergentPhysics`: our candidate theory**, with a proof that it passes the whole suite (`ours_passes`).
+
+Got a theory of everything? Build a `Candidate` and prove `Passes`. The suite can't tell derived outputs from typed-in ones, so readers judge that from how the instance is built.
 
 ## Why trust it?
 
@@ -70,7 +78,9 @@ If it prints `Build completed successfully`, your computer has just re-checked e
 | 🧪 [EmergentPhysics/](EmergentPhysics) | The Lean proofs |
 
 ```
+ToEBenchmark/      the theory-agnostic test suite (Spec.lean)
 EmergentPhysics/
+  PassesBenchmark  our theory passes the suite
   Foundations/     the axioms and what emerges: space, time, causality, entropy, conservation
   ParticlePhysics/ anomalies, Higgs, charges, colors, generations
   Derivations/     gravity, review fixes, open problems with mechanisms
@@ -83,6 +93,10 @@ EmergentPhysics/
 Open problems are listed in [docs/THEORY.md](docs/THEORY.md#coverage-map-how-each-area-of-physics-fits). The best contributions turn a **Mechanism** row into a **Derived** one, or find a new failure (a SUPERSEDED test) that forces a better theory. Lean checks every pull request in CI.
 
 If this made you think, ⭐ star the repo so others can find it.
+
+## License
+
+Dual licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
 
 ---
 

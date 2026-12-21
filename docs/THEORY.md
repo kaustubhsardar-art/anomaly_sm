@@ -2,6 +2,10 @@
 
 Every claim is a Lean theorem. GREEN = proved. SUPERSEDED = an earlier version Lean disproved (the counterexample is itself a proved theorem, kept as a regression test). Nothing is failing.
 
+## The benchmark
+
+`ToEBenchmark/Spec.lean` is a theory-agnostic test suite: a `Candidate` lists what any theory of everything must output, and `Passes` lists ten tests it must meet. `EmergentPhysics.PassesBenchmark.ours_passes` proves this theory passes all ten. The suite also proves that a quarks-only charge assignment, any local hidden-variable theory, and a four-color theory fail.
+
 ## The theory in one sentence
 
 The universe is a network of tiny quantum cells that only talk to their neighbors. Space, time, the speed of light and conservation laws come out of that network, entanglement (ER bridges) gives space its shape, and gravity is the statistics of the information those bridges carry.

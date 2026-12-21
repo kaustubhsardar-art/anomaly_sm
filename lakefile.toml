@@ -1,6 +1,9 @@
 name = "emergent_physics"
 version = "0.1.0"
-defaultTargets = ["emergent_physics"]
+defaultTargets = ["ToEBenchmark", "EmergentPhysics", "emergent_physics"]
+
+[[lean_lib]]
+name = "ToEBenchmark"
 
 [[lean_lib]]
 name = "EmergentPhysics"
