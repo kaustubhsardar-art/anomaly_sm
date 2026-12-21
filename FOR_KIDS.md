@@ -1,98 +1,99 @@
-# What is this project? (for kids)
+# The universe as tiny boxes: explained for kids
 
 ## The big question
 
-Scientists have rules for how things work. One set of rules covers tiny things like atoms. Another set covers huge things like planets and gravity. The two sets don't fit together yet. A "theory of everything" would be one rulebook that works for everything, tiny and huge.
-
-Nobody has found it yet. This project is a way to *build* rulebooks carefully and check them.
-
-## Even 1 + 1 = 2
-
-We asked the robot to check 1 + 1 = 2. It took one step, because the robot builds numbers by counting: 1 is "one after zero", and 2 is "one after one after zero". About 100 years ago, two famous thinkers needed hundreds of pages to prove the same thing by hand.
-
-## Our idea, as a story
-
-Imagine the universe is made of tiny boxes, too small to ever see. Each box can hold one little secret.
-
-1. **Boxes only whisper to their neighbors.** That's why nothing can go faster than light: news has to hop box by box.
-2. **Some boxes are secret twins.** Twin boxes are joined by an invisible thread (a tiny wormhole). The thread makes the twins match, but you can't use it to send a message.
-3. **Each box can have only one twin.** One best friend per box.
-4. **Boxes pass marbles (electric charge) to neighbors.** No marble is ever lost or made from nothing, and you can't give a marble you don't have.
-5. **The tiny particles have charges that balance perfectly**, like a see-saw. The robot found the only way they can balance, once we know the electron has a charge, is exactly the way real particles are.
-
-From these few rules, the robot showed that the speed limit, the marble-counting rules and the balanced charges all follow. Then we built a tiny pretend universe with 4 boxes and checked that every rule works there together, so the rules never fight each other.
-
-What we can't explain yet: why things fall (gravity), and why particles weigh what they do. That's the next adventure.
+Scientists have one set of rules for tiny things like atoms, and another for huge things like planets. They don't fit together yet. A "theory of everything" would be one rulebook for everything. Nobody has found it, so this project tries to build one, very carefully.
 
 ## The robot checker
 
-We use a computer program called **Lean**. Think of Lean as a very strict robot teacher.
+We use a computer program called **Lean**. Think of it as a super strict robot teacher. You write a rule and every step of why it's true, and the robot checks **every single step**. If one step is wrong, it says "No!" It never gets tired, and it can't be fooled by a step that just sounds good.
 
-- You write a rule, like "if you push a ball, it speeds up."
-- You write the steps showing why it's true.
-- The robot checks **every single step**. If one step is wrong, it says "No!"
+Even 1 + 1 = 2? The robot checks it in one step, because it builds numbers by counting: 2 is "one after one after zero". About 100 years ago, two famous thinkers needed hundreds of pages to prove the same thing by hand.
 
-The robot never gets tired, and it can't be tricked by a step that sounds good but isn't.
-
-## Test first, then fix
-
-We play a game like a science detective:
+## Guess, test, fix
 
 1. **Guess** a rule.
 2. **Test** it with the robot.
-3. If the robot finds a problem, we **fix the rule** and test again.
-4. We keep the old wrong guess in a notebook, so we never make that mistake again. We call those **SUPERSEDED**, which means "replaced by a better idea".
+3. If the robot finds a problem, **fix the rule** and test again.
+4. Keep the wrong guess in the notebook, marked **SUPERSEDED** ("replaced by a better idea"), so we never make that mistake again.
 
-## What we checked so far
+## Our idea, as a story
 
-**Building blocks (Standard Model).** Everything is made of tiny particles, like LEGO bricks. The bricks have "charges" that must balance perfectly, or the universe breaks. The robot checked that they balance. It also found that the balance *only* works with the charges we actually see in nature, once we remember that electrons have a charge.
+Imagine the universe is made of tiny boxes, far too small to see. Each box holds one little secret.
 
-**The speed limit.** Imagine space is a giant checkerboard. Each turn, a square can only talk to its neighbors. So news can only travel one square per turn. That's a speed limit, and in our universe the speed limit is the speed of light. The robot proved the speed limit comes *out of* the checkerboard rule. We didn't have to add it.
+1. **Boxes only whisper to their neighbors.** News has to hop box by box. That's why nothing goes faster than light.
+2. **Some boxes are secret twins**, joined by an invisible thread (a tiny wormhole). The twins always match, but you can't send a message along the thread. Our first guess allowed messages, and the robot showed that would break the speed limit, so we fixed it.
+3. **Each box can have only one twin.** One best friend per box. Our first guess allowed two, and the robot caught it.
+4. **Boxes pass marbles (electric charge) to their neighbors.** No marble is ever lost or made from nothing, and you can't give away a marble you don't have.
+5. **The tiny particles have charges that balance perfectly**, like a see-saw. The robot found there's only one way to balance them, and it's exactly the way real particles are.
+6. **Each bubble of space can only hold so many secrets**, like a jar that only fits so many marbles. Things fall because the universe likes to spread its secrets out. That's gravity, and the robot checked it gives Newton's famous law.
+7. **There are exactly 3 "colors" of quark.** Not because we chose 3, but because with any other number, atoms wouldn't be neutral.
+8. **Up close, everything is boxes. From far away, it looks smooth**, like a picture made of pixels.
 
-**Magic tunnels (ER = EPR).** Some physicists think two "entangled" particles (twins that always match) are joined by a tiny tunnel through space. Our first guess let messages travel through the tunnel faster than light. The robot said "No! That breaks the speed limit." So we fixed it: the tunnel connects the shape of space, but you can't send messages through it.
+We also built a little pretend universe and checked that the rules all work there together, so they never fight each other. Then we checked the box and marble rules on rings of boxes of every size, not just one small example.
 
-**Sharing secrets (entropy).** Each square can share a secret with only **one** other square, like a best friend. Our first guess let a square have two best friends at once. The robot caught that, so we fixed it.
+## Space and time
 
-**Old familiar rules.** The robot also checked rules you may learn in school:
-- **Speed of light:** nothing can go faster, even if you add speeds together.
-- **Newton:** if you push something, it pushes back just as hard. Push a ball steadily and it keeps speeding up.
-- **Electricity:** two charges push or pull each other equally. Batteries and wires follow simple adding rules.
-- **Radioactivity:** some atoms slowly change into others. After a set time, called the half-life, exactly half are left.
+- **Space** is how the boxes are connected. Two boxes are far apart if news needs many hops to get between them.
+- **Time** is the number of turns. Each turn, every box looks at its neighbors and updates. There's no "between turns".
 
-**Checking someone else's claim.** Another researcher said their theory explains a special number in nature (about 137.036) perfectly. The robot showed that the number fits, but a much simpler fraction fits too. So fitting the number doesn't prove their theory is right. We did borrow one good idea from them: when stuff moves from square to square, none of it is ever lost or made from nothing. The robot proved that too.
+## The four forces
 
-## Passing marbles (flux)
+| Force | What it does | In our story |
+|---|---|---|
+| Gravity | Makes things fall, keeps planets in orbit | Secrets spreading out (rule 6) |
+| Electromagnetism | Magnets, electricity, light | Marbles passed between boxes |
+| Weak force | Makes some atoms slowly change (radioactivity) | One kind of quark turning into another |
+| Strong force | Glues quarks together inside atoms | The 3 quark colors |
 
-Picture each square holding marbles. Each turn, squares pass marbles to their neighbors. The robot checked lots of marble rules:
+**Why is gravity so weak?** A tiny fridge magnet can hold up a paper clip against the pull of the whole Earth! Between two tiny particles, gravity is less than a billionth of a billionth of a billionth of a billionth as strong as electricity. In our story, that's because ordinary particles are incredibly light compared with the "heaviest possible tiny thing", the Planck mass.
 
-- If I give you a marble, you get exactly that marble. Nothing appears or disappears, so the total number of marbles never changes, no matter how many turns you play.
-- If you draw a fence around some squares, the marbles inside only change by what crosses the fence.
-- If you play the turn backwards, everything goes back the way it was.
-- A square with no neighbors keeps its marbles.
+## Passing marbles
 
-Our first guess let a square give away a marble it didn't have, so it ended up with "minus one" marbles. That's silly, so we added a rule: you can't give away more marbles than you hold. Then the robot proved nobody ever goes below zero.
+The robot checked lots of marble rules:
+
+- The total number of marbles never changes, no matter how many turns you play.
+- Draw a fence around some boxes: the marbles inside change only by what crosses the fence.
+- Play a turn backwards and everything goes back the way it was.
+- Push and pull: when two things bump, each pushes the other just as hard. That's the same marble rule, with "push" instead of marbles.
 
 ## Famous discoveries
 
-The robot also checked the math behind discoveries that won the Nobel Prize:
+The robot checked the math behind discoveries that won the Nobel Prize:
 
-- **Light comes in packets** (Planck, Einstein). Brighter-colored light has more energy per packet.
+- **Light comes in packets** (Planck, Einstein), and those packets let us measure nature's tiniest constant.
 - **Atoms have energy steps** (Bohr). When an electron steps down, the atom gives off light.
-- **Antimatter** (Dirac). The math had a second answer, and it turned out to be real: antiparticles.
+- **Antimatter** (Dirac). The math had a second answer, and it was real.
 - **Feynman's paths.** A particle "tries" every path at once. Paths can add up (bright) or cancel out (dark), like waves in a pool.
-- **The Higgs.** Picture a ball resting in the dip of a sombrero hat. That resting spot gives particles their mass.
-- **Spooky twins** (2022 prize). Normal rules can score at most 2 in a special game. Quantum twins score about 2.83, and real experiments agree with the quantum score.
+- **The Higgs.** A ball resting in the dip of a sombrero hat. That resting spot gives particles their mass.
+- **Spooky twins** (2022 prize). Normal rules can score at most 2 in a special game. Quantum twins score about 2.83, and real experiments agree with quantum.
 
-## One universe where everything works
+## Black holes
 
-Rules can fight each other. If they do, no universe could follow all of them. So we built a tiny toy universe (4 squares, 2 tunnels, 1 marble and the real particle charges), and the robot checked that it follows **every** rule at once. That proves our rules don't fight.
+Squeeze stuff too tightly and the jar of secrets gets completely full: that's a black hole. Squish the whole Earth and it becomes a black hole about the size of a marble (9 millimetres)! Near a black hole, clocks run slower, and at its edge they stop. When two black holes crash together, their surface can only grow.
+
+## The Big Bang
+
+Far-away galaxies are all moving away from us, and the farther they are, the faster they go. The robot showed this is the only rule that looks the same from every galaxy. Play the movie backwards and everything was squeezed together about 14 billion years ago. That's the Big Bang.
+
+## Checking someone else's claim
+
+Another researcher said their theory explains a special number in nature (about 137.036). The robot showed the number fits, but a much simpler fraction fits too, so fitting alone doesn't prove the theory. We did borrow one good idea from them: nothing is ever lost or made from nothing as stuff moves between boxes.
 
 ## Being our own toughest critic
 
-We also checked our own work like a strict teacher would. We found some tests were too easy, like checking that 2 + 3 = 3 + 2 and calling it physics. We fixed the worst ones, marked the easy ones "weak", and wrote down honestly which big things our idea doesn't explain yet.
+We checked our own work like a strict teacher. Some tests were too easy, like checking 2 + 3 = 3 + 2 and calling it physics. We replaced every one of those with a real test and wrote down honestly what's still missing.
+
+## What we still can't explain
+
+- Why particles weigh exactly what they do
+- The special number 137
+- Dark matter and dark energy, the invisible stuff that seems to fill space
+- Einstein's full gravity equations (we only get Newton's simpler version)
+- Why the very first turn happened
+
+These are the next adventures.
 
 ## The most important lesson
 
-The robot can tell us our steps are **correct**. It can't tell us our starting rules are **real**. Only experiments in the real world can do that.
-
-So this isn't the final theory of everything. It's a careful, honest way to build one, one checked step at a time.
+The robot can tell us our steps are **correct**. It can't tell us our starting rules are **real**. Only experiments can do that. So this isn't the final answer. It's a careful, honest way to build one, one checked step at a time.

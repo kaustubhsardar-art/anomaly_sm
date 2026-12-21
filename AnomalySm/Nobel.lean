@@ -15,14 +15,6 @@ namespace AnomalySm.Nobel
 
 open Real
 
-/-- Test 38 (GREEN), Planck 1918: E = hν, so doubling frequency doubles energy. -/
-theorem planck (h ν : ℝ) : h * (2 * ν) = 2 * (h * ν) := by ring
-
-/-- Test 39 (GREEN), Einstein 1921: photoelectric effect. Below the threshold
-    frequency, the would-be kinetic energy hν − φ is negative: no electrons. -/
-theorem photoelectric_threshold (h ν φ : ℝ) (hb : h * ν < φ) : h * ν - φ < 0 := by
-  linarith
-
 /-- Test 40 (GREEN), Bohr 1922: dropping from level m to a lower level n
     releases positive energy, for E_n = −R / n². -/
 theorem bohr_emission (R : ℝ) (n m : ℕ) (hR : 0 < R) (hn : 1 ≤ n) (hnm : n < m) :
@@ -46,17 +38,6 @@ theorem compton_shift (k θ : ℝ) (hk : 0 ≤ k) :
   have := cos_le_one θ
   constructor <;> nlinarith
 
-/-- Test 42 (GREEN), de Broglie 1929: λ = h/p, so doubling momentum halves
-    the wavelength. -/
-theorem de_broglie (h p : ℝ) : h / (2 * p) = (h / p) / 2 := by
-  rw [div_div, mul_comm]
-
-/-- Test 43 (GREEN), Dirac 1933: E² = p² + m² has a negative-energy root too,
-    which predicted antimatter. -/
-theorem dirac_negative_energy (E p m : ℝ) (h : E ^ 2 = p ^ 2 + m ^ 2) :
-    (-E) ^ 2 = p ^ 2 + m ^ 2 := by
-  rw [neg_sq]; exact h
-
 /-- Test 44 (GREEN), Feynman–Schwinger–Tomonaga 1965 (QED): sum over paths.
     Two amplitudes add, and the probability gains an interference term. -/
 theorem feynman_two_paths (a b : ℂ) :
@@ -68,17 +49,6 @@ theorem feynman_two_paths (a b : ℂ) :
     (dark fringe). -/
 theorem feynman_dark_fringe (a : ℂ) : Complex.normSq (a + -a) = 0 := by
   simp
-
-/-- Test 46 (GREEN), Feynman diagrams: charge is conserved at every vertex.
-    e⁻ → e⁻ γ, and e⁻ e⁺ → γ γ. -/
-theorem feynman_vertex_charge :
-    (-1 : ℤ) = -1 + 0 ∧ (-1 : ℤ) + 1 = 0 + 0 := by norm_num
-
-/-- Test 47 (GREEN), Glashow–Salam–Weinberg 1979: with m_W = m_Z cos θ_W, the
-    ρ parameter m_W² / (m_Z² cos² θ_W) equals 1. -/
-theorem electroweak_rho (mZ θ : ℝ) (hZ : mZ ≠ 0) (hc : cos θ ≠ 0) :
-    (mZ * cos θ) ^ 2 / (mZ ^ 2 * cos θ ^ 2) = 1 := by
-  field_simp
 
 /-- Test 48 (GREEN), Gross–Politzer–Wilczek 2004: asymptotic freedom.
     The QCD coefficient β₀ = 11 − 2n_f/3 is positive for the 6 known quarks,

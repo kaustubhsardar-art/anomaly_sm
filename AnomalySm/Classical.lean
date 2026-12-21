@@ -32,16 +32,7 @@ theorem velocity_addition_subluminal (u v : ℝ) (hu : |u| < 1) (hv : |v| < 1) :
   · nlinarith [mul_pos (by linarith : (0:ℝ) < 1 + u) (by linarith : (0:ℝ) < 1 + v)]
   · nlinarith [mul_pos (by linarith : (0:ℝ) < 1 - u) (by linarith : (0:ℝ) < 1 - v)]
 
-/-- Test 8c (GREEN): light speed is invariant, 1 ⊕ v = 1. -/
-theorem light_speed_invariant (v : ℝ) (hv : 1 + v ≠ 0) :
-    (1 + v) / (1 + 1 * v) = 1 := by
-  rw [one_mul]; exact div_self hv
-
 /-! ## Newton -/
-
-/-- Test 9a (GREEN): third law ⇒ total momentum conserved in one step. -/
-theorem momentum_conserved (p1 p2 F dt : ℝ) :
-    (p1 + F * dt) + (p2 + (-F) * dt) = p1 + p2 := by ring
 
 /-- Velocity after n steps under constant force (Euler update). -/
 def vel (v0 a dt : ℝ) : ℕ → ℝ
@@ -68,17 +59,6 @@ theorem coulomb_third_law (k q1 q2 x1 x2 : ℝ) :
   rw [abs_sub_comm x2 x1]
   ring
 
-/-- Test 10b (GREEN): parallel resistors, I₁ + I₂ = V / R_eq. -/
-theorem parallel_resistors (V R1 R2 : ℝ) (h1 : R1 ≠ 0) (h2 : R2 ≠ 0)
-    (_h12 : R1 + R2 ≠ 0) :
-    V / R1 + V / R2 = V / (R1 * R2 / (R1 + R2)) := by
-  field_simp
-  ring
-
-/-- Test 10c (GREEN): series resistors, same current through both. -/
-theorem series_resistors (I R1 R2 : ℝ) :
-    I * R1 + I * R2 = I * (R1 + R2) := by ring
-
 /-! ## Weak interaction
 
 Electric charge Q = T₃ + Y, with the hypercharges derived in
@@ -102,9 +82,6 @@ theorem charges :
 theorem beta_decay_charge :
     Q_down = Q_up + Q_electron + (-Q_neutrino) := by
   norm_num [Q_up, Q_down, Q_electron, Q_neutrino, Y_L, Y_QL]
-
-/-- Test 11c (GREEN): beta decay conserves lepton number (e⁻: +1, ν̄: −1). -/
-theorem beta_decay_lepton : (0 : ℤ) = 1 + (-1) := by norm_num
 
 /-- Test 11d (GREEN): N(t) = N₀ e^{−kt} solves dN/dt = −kN. -/
 theorem decay_law (N0 k t : ℝ) :

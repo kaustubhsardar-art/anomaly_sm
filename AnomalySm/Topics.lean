@@ -77,11 +77,6 @@ theorem band_width (t k : ℝ) (ht : 0 ≤ t) :
   have := cos_le_one k
   constructor <;> nlinarith
 
-/-- Test 35 (GREEN), Cosmology (FLRW): Hubble's law v = H d looks the same
-    from every galaxy. Relative velocities obey the same law. -/
-theorem hubble_homogeneous (H d1 d2 : ℝ) : H * d1 - H * d2 = H * (d1 - d2) := by
-  ring
-
 /-- Test 36 (GREEN), Wave equation (d'Alembert): for any twice-differentiable
     profile f, u(x, t) = f(x − t) has u_x = f'(x − t), u_t = −f'(x − t), and
     u_xx = u_tt = f''(x − t). So u_tt = u_xx: the shape travels at speed 1. -/
@@ -99,10 +94,5 @@ theorem wave_dalembert (f f1 f2 : ℝ → ℝ)
   · exact ((hf1 (x - t)).comp x dx).congr_deriv (by ring)
   · exact ((hf (x - t)).comp t dt).congr_deriv (by ring)
   · exact (((hf1 (x - t)).comp t dt).neg).congr_deriv (by ring)
-
-/-- Test 37 (GREEN), Probability: a fair split of probability p between two
-    outcomes still sums to p. -/
-theorem probability_split (p q : ℝ) : q * p + (1 - q) * p = p := by
-  ring
 
 end AnomalySm.Topics

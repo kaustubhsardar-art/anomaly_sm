@@ -9,3 +9,7 @@ import AnomalySm.More
 import AnomalySm.Topics
 import AnomalySm.Model
 import AnomalySm.Nobel
+import AnomalySm.Fixes
+import AnomalySm.Strong
+import AnomalySm.Explain
+import AnomalySm.Coupling

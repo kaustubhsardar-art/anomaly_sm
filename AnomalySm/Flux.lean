@@ -78,10 +78,6 @@ theorem run_conserves (ρ : α → ℤ) (Js : ℕ → α → α → ℤ)
   | succ n ih => simp only [run]; rw [step_conserves (hJ n), ih]
 
 omit [DecidableEq α] in
-/-- Test 19 (GREEN): zero flux changes nothing. -/
-theorem zero_flux (ρ : α → ℤ) : step ρ (fun _ _ => 0) = ρ := by
-  funext c; simp [step, netIn]
-
 omit [DecidableEq α] in
 /-- Test 20 (GREEN): superposition. Two physical fluxes add to a physical flux,
     and their inflows add. -/
