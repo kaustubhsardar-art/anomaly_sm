@@ -1,0 +1,29 @@
+# Honest review (v24)
+
+A self-review of where the project stands. Written to be read by a skeptic.
+
+## What Lean does and does not check
+
+Lean checks that each conclusion follows from its stated hypotheses. It does not check that the hypotheses are true physics. Of 264 theorems in EmergentPhysics, 59 are one-tactic checks (arithmetic, `decide`, `norm_num`); the rest have longer proofs, though some of those are still algebra once the physics is put in as a hypothesis. Run `scripts/classify_theorems.py` for the current split.
+
+## Main weaknesses
+
+1. **The rules are three ideas joined, not one mechanism.** Rule 1 is close to causal set theory, rule 2 to holographic and entanglement bounds, rule 3 to anomaly-free model building. Nothing yet builds the Standard Model as dynamics on the cell graph. The theory says which gauge theory is consistent and cheapest; it does not show the cells produce it.
+2. **One qubit per cell clashed with fields at a point.** Three generations need 90 fermionic modes per point. v24 fixes this by making a field site a cluster of at least 90 cells (test 124), which also makes the field lattice at least 4.48 cell lengths across.
+3. **Fewest states looked chosen after the fact.** It was picked knowing the answer. v24 gives it a reason: under rule 2 every state costs cells, so fewest states is cheapest information (124c). It is still checked only within U(1) × SU(2) × SU(N) and SU(5).
+4. **Several key steps are cited.** Jacobson's derivation of Einstein's equations, the Unruh temperature, Page's greybody data, Cartan's classification, Weinberg's operator, Sorkin's √V argument.
+5. **Some results have free order-one factors.** Λ ~ 1/√V is right to a factor of 3, but the coefficient is not fixed. Primordial black hole abundance is not predicted.
+6. **Predictions mostly concern scales no experiment reaches soon.** The comb (N1) needs ringdown precision far beyond current detectors; the lightest black hole (N2) is Planck scale. Neutrinoless double-beta decay is the nearest test, and it is shared with many theories.
+
+## What changed in v24
+
+- Field sites are cell clusters (124, 124b), resolving weakness 2.
+- Fewest states justified by information cost (124c).
+- The relic question is now a count (124d, 124e): relics are stable only if a site holds more than about 530 qubits. Fermions give 90. A rough quantum-link count adds about 33 for the gauge fields (one link per direction, about 1, 4 and 6 qubits for U(1), SU(2) and SU(3) rishons) and about 4 for the Higgs, near 127 in total, well short of 530. So N2b stands, with the caveat that the link truncation is a choice.
+- A theorem classifier separates one-tactic checks from longer proofs.
+
+## What a referee would ask next
+
+- Build one gauge field as a quantum link model on the cell graph and show it has the right continuum limit.
+- Prove that the rules' random graph has Myrheim-Meyer dimension 4, not just that the estimator works in 2D.
+- Search gauge groups outside the current family, or prove the 15-state minimum in general.

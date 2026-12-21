@@ -131,6 +131,7 @@ The gap sizes are measured properties of the molecules, not predictions.
 | `ClockCausality` | 120 causality holds relative to an internal clock; the step count is a clock reading |
 | `Dimension` | 122 half of all 2D orders relate a given pair; 122b, 122c Myrheim-Meyer fraction 1/2 in 2D, 1/10 in 4D |
 | `Jacobson` | 123 Einstein's equations from horizon thermodynamics, G fixed by the cell area |
+| `Sites` | 124 a field site needs at least 90 cells; 124b spacing at least 4.48 cells; 124c fewest states is cheapest information; 124d relic threshold; 124e last quantum fits with fermions alone |
 | `Unimodular` | 115 with minimal content only hypercharge is an anomaly-free U(1), so rule 3 turns U(3) into SU(3); 115b hypercharge itself passes |
 | `OpenProblems` | 102 top Yukawa near 1; 103 α from electroweak couplings; 104 a right-handed neutrino, if added, has Y = 0 (conditional); 105 vacuum energy accelerates expansion; 106 Friedmann equation; 107 a finite past has a first event; 107b SUPERSEDED (records-based); 107c first moment for record-ordered sets; 107d first moment from clock capacity |
 | `OLED` | 108 red, green and blue emitters are visible; 109 gap window; 110 recombination conserves charge; 111 wider gap is bluer |
@@ -189,6 +190,7 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 - v14 to v15: rule 1 restated as an interaction graph (no space or time assumed); U(3) to SU(3) derived from anomaly freedom (115, 115b); input H derived from rule 2 and the second law (116); A4 partly reduced to a minimality check against Cartan's classification (117, 117b). Remaining assumption: one gauge factor of each of three kinds.
 - v15 to v16: within the SU(n) family, the minimality of SU(2) and SU(3) is proved from scratch (118 to 118g); only the cross-family comparison still cites Cartan.
 - v16 to v17: orthogonal and symplectic families handled (119 to 119c). Cited: completeness of the classification and the exceptional algebras. Open: why one gauge factor of each of three kinds.
+- v23 to v24: field sites are clusters of at least 90 cells (124, 124b); fewest states justified by information cost (124c); relic stability reduced to a qubit count, threshold about 530 per site against about 127 estimated (124d, 124e); honest review in REVIEW.md; theorem classifier.
 - v22 to v23: gravity via Jacobson, G from the cell area (123); A4 dropped as an input, the gauge group picked by fewest states within the searched family; second law and the cell area stated as the only premise and scale.
 - v21 to v22: dark matter changed to primordial black holes (D3); D1, D2 superseded; gravity back to the standard entropic limit.
 - v20 to v21: the graph measures its own dimension (122 to 122c); abelian search; 16-state bound extended to SU(2) × U(1)ᵏ.

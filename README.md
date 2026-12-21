@@ -3,13 +3,17 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-262-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-267-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
 This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of everything can be run through. `EmergentPhysics` is one candidate, an experiment: start from three short rules about a universe made of qubits, plus one stated assumption about each cell's algebra, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
 
-It has 262 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
+It has 267 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
+
+## What this is, and is not
+
+It is a set of rules plus Lean proofs that the listed results follow from them and from the stated physics inputs. It is not yet a dynamical theory: nothing here builds the Standard Model as dynamics on the cell graph. Of the theorems, about a quarter are one-tactic numeric checks (`scripts/classify_theorems.py`). The weaknesses are listed in [docs/REVIEW.md](docs/REVIEW.md).
 
 ## Starting assumptions
 
@@ -23,7 +27,7 @@ The question behind each rule is the same: what is the least you have to assume 
 
 **Rule 2. Finite capacity.** A finite region holds finite information.
 - Why: infinite information in a box would collapse into a black hole, and black hole entropy is finite (Bekenstein). The smallest unit that can hold information and be quantum is one qubit.
-- Form: each cell is one qubit, so it can share at most one bit of entanglement.
+- Form: each cell is one qubit, so it can share at most one bit of entanglement. A point of the Standard Model needs 90 fermionic modes, so a field site is a cluster of at least 90 cells (test 124).
 - Gives: limits on entanglement, the area law, and with the second law, black-hole thermodynamics and gravity (Jacobson, test 123).
 
 **Rule 3. Consistency, then economy.** The theory must not contradict itself, and among consistent options it takes the smallest.
@@ -35,7 +39,7 @@ The question behind each rule is the same: what is the least you have to assume 
 
 **One scale:** the cell area ℓ². Gravity follows Jacobson (1995): heat flow equals temperature times entropy change on every local horizon, with the Unruh temperature, gives Einstein's equations, and full cells fix Newton's constant by ℓ² = 4 ln 2 · Għ/c³ (test 123). Test 116 is the same relation read backwards, not a second result.
 
-**The gauge group is chosen, not assumed.** Rule 3 asks for anomaly freedom, chirality, one Higgs that gives every fermion its mass and an unbroken U(1), then the fewest states and then the smallest group. Among U(1) × SU(2) × SU(N) and SU(5) this picks the Standard Model: colourless theories exist (24 630 found by scripts/colorless_search.py) but need at least 16 states (121, 121b), the Standard Model needs 15, and SU(5) also 15 but is twice as large. The 16-state bound holds for SU(2) × U(1)ᵏ too, and a U(1) × U(1) search finds nothing (scripts/abelian_search.py). The small-group facts used are proved (118 to 119c); the completeness of Cartan's classification and the exceptional algebras are cited. The old cell-algebra input ℂ ⊕ ℍ ⊕ M₃(ℂ) (A4) is now a check: its symmetry group, cut by anomaly freedom (C3, 115), is the group rule 3 picks.
+**The gauge group is chosen, not assumed.** Rule 3 asks for anomaly freedom, chirality, one Higgs that gives every fermion its mass and an unbroken U(1), then the fewest states and then the smallest group. Fewest states is not taste: under rule 2 every state costs cells (124c). Among U(1) × SU(2) × SU(N) and SU(5) this picks the Standard Model: colourless theories exist (24 630 found by scripts/colorless_search.py) but need at least 16 states (121, 121b), the Standard Model needs 15, and SU(5) also 15 but is twice as large. The 16-state bound holds for SU(2) × U(1)ᵏ too, and a U(1) × U(1) search finds nothing (scripts/abelian_search.py). The small-group facts used are proved (118 to 119c); the completeness of Cartan's classification and the exceptional algebras are cited. The old cell-algebra input ℂ ⊕ ℍ ⊕ M₃(ℂ) (A4) is now a check: its symmetry group, cut by anomaly freedom (C3, 115), is the group rule 3 picks.
 
 **Open:** a proof over every gauge group, not only the family searched; masses and couplings beyond the few listed below; how many primordial black holes formed (they are the dark matter candidate, D3); one-bit relics are ruled out (N2b, N2c). Full list under Open research problems in THEORY.md.
 
