@@ -43,6 +43,17 @@ We play a game like a science detective:
 
 **Checking someone else's claim.** Another researcher said their theory explains a special number in nature (about 137.036) perfectly. The robot showed that the number fits, but a much simpler fraction fits too. So fitting the number doesn't prove their theory is right. We did borrow one good idea from them: when stuff moves from square to square, none of it is ever lost or made from nothing. The robot proved that too.
 
+## Passing marbles (flux)
+
+Picture each square holding marbles. Each turn, squares pass marbles to their neighbors. The robot checked lots of marble rules:
+
+- If I give you a marble, you get exactly that marble. Nothing appears or disappears, so the total number of marbles never changes, no matter how many turns you play.
+- If you draw a fence around some squares, the marbles inside only change by what crosses the fence.
+- If you play the turn backwards, everything goes back the way it was.
+- A square with no neighbors keeps its marbles.
+
+Our first guess let a square give away a marble it didn't have, so it ended up with "minus one" marbles. That's silly, so we added a rule: you can't give away more marbles than you hold. Then the robot proved nobody ever goes below zero.
+
 ## The most important lesson
 
 The robot can tell us our steps are **correct**. It can't tell us our starting rules are **real**. Only experiments in the real world can do that.

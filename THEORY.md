@@ -5,14 +5,14 @@ Each test is a Lean theorem. SUPERSEDED = an earlier theory version that Lean di
 Status: every test passes; nothing is failing.
 GREEN = proved and part of the current theory.
 
-## Current theory (v3)
+## Current theory (v4)
 
 1. Substrate: cells on a graph; each tick a cell reads only itself and causal neighbors (`Local`).
 2. ER = EPR: entangled pairs are joined by bridges that belong to the emergent geometry, not to causation.
 3. Matter: one generation Q, u^c, d^c, L, e^c; gauge anomalies must cancel.
 4. Observation: the electron is charged (e ≠ 0).
 5. Entropy of a region = number of ER bridges crossing its boundary. Cells are qubits, so bridges are monogamous (each cell ends at most one bridge).
-6. Charge moves only by antisymmetric flux between cells, so total charge is exactly conserved.
+6. Charge moves only by antisymmetric flux along links, and no cell sends out more than it holds. Total charge is exactly conserved and never negative.
 
 ## Test log
 
@@ -37,6 +37,22 @@ GREEN = proved and part of the current theory.
 | 12b | A 5-digit-denominator fraction 11320955/82613 also lies in the band, so a band match alone is not evidence | GREEN | `Zenodo.small_fraction_in_band` |
 | 13a | Preprint [1] claim adopted: exact local conservation on the lattice (antisymmetric flux conserves total charge) | GREEN | `Zenodo.charge_conserved` |
 | 13b | A non-antisymmetric flux conserves charge | SUPERSEDED by 13a: creates one unit from nothing | `Zenodo.nonantisymmetric_flux_fails` |
+| 14 | No cell sends charge to itself | GREEN | `Flux.self_flux_zero` |
+| 15 | Discrete divergence (Gauss) theorem: a region's gain = flux through its boundary | GREEN | `Flux.gauss_region` |
+| 16 | Kirchhoff current law: total divergence is zero | GREEN | `Flux.netIn_sum_zero` |
+| 17 | One tick conserves total charge | GREEN | `Flux.step_conserves` |
+| 18 | Conservation over any number of ticks, flux may change each tick | GREEN | `Flux.run_conserves` |
+| 19 | Zero flux changes nothing | GREEN | `Flux.zero_flux` |
+| 20 | Superposition: physical fluxes add, inflows add | GREEN | `Flux.superposition` |
+| 21 | Time reversal: the reversed flux undoes a tick | GREEN | `Flux.time_reversal` |
+| 22 | A sealed region keeps its charge | GREEN | `Flux.sealed_region` |
+| 23 | Locality: a cell with no links keeps its charge | GREEN | `Flux.isolated_cell` |
+| 24a | Antisymmetry alone keeps charge ≥ 0 | SUPERSEDED by 24b: pulls 1 unit from an empty cell | `Flux.nonneg_fails` |
+| 24b | Outflow ≤ charge held ⇒ charge stays ≥ 0 | GREEN | `Flux.nonneg_preserved` |
+| 25 | Mass–energy: E² − p² = m² (rest: E = mc²) | GREEN | `More.energy_momentum` |
+| 26 | Harmonic oscillator energy is constant | GREEN | `More.oscillator_energy` |
+| 27 | Equal-mass elastic collision conserves momentum and energy | GREEN | `More.equal_mass_collision` |
+| 28 | Kirchhoff voltage law for one loop | GREEN | `More.kirchhoff_voltage` |
 
 ## Revisions
 
@@ -46,6 +62,7 @@ GREEN = proved and part of the current theory.
 - v2 → v3 (entropy): bridges must be monogamous. An arbitrary bridge graph lets one qubit hold two bits of entanglement.
 
 - v3 (charge): adopted exact local conservation from [1] as an axiom on flux.
+- v3 → v4 (charge): added the outflow bound. Antisymmetry alone allows negative charge.
 
 ## Open tests (next)
 
