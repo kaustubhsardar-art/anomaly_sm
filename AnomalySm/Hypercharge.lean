@@ -20,7 +20,7 @@ def AnomalyFree (q u d l e : ℤ) : Prop :=
   6*q^3 + 3*u^3 + 3*d^3 + 2*l^3 + e^3 = 0            -- U(1)³
 
 /-- Theory v1 claim: anomaly freedom alone gives SM charges (up to u ↔ d).
-    RED: false. Counterexample q = 0, u = 1, d = -1, l = 0, e = 0. -/
+    SUPERSEDED by v2: false. Counterexample q = 0, u = 1, d = -1, l = 0, e = 0. -/
 theorem v1_fails :
     ¬ ∀ q u d l e : ℤ, AnomalyFree q u d l e →
       (u = -4*q ∧ d = 2*q) ∨ (u = 2*q ∧ d = -4*q) := by

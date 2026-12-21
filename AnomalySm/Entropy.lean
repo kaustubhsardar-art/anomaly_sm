@@ -57,7 +57,7 @@ theorem S_empty (bridges : Finset (α × α)) : S bridges ∅ = 0 := by
 Cells are qubits, so one cell holds at most one bit of entanglement:
 `S {c} ≤ 1`.
 
-Theory v2 (any bridge graph). RED: one cell bridged to two partners. -/
+Theory v2 (any bridge graph). SUPERSEDED by v3: one cell bridged to two partners. -/
 
 theorem v2_monogamy_fails :
     ¬ ∀ (bridges : Finset (Fin 3 × Fin 3)) (c : Fin 3), S bridges {c} ≤ 1 := by

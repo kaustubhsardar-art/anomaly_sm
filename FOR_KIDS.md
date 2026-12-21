@@ -1,0 +1,50 @@
+# What is this project? (for kids)
+
+## The big question
+
+Scientists have rules for how things work. One set of rules covers tiny things like atoms. Another set covers huge things like planets and gravity. The two sets don't fit together yet. A "theory of everything" would be one rulebook that works for everything, tiny and huge.
+
+Nobody has found it yet. This project is a way to *build* rulebooks carefully and check them.
+
+## The robot checker
+
+We use a computer program called **Lean**. Think of Lean as a very strict robot teacher.
+
+- You write a rule, like "if you push a ball, it speeds up."
+- You write the steps showing why it's true.
+- The robot checks **every single step**. If one step is wrong, it says "No!"
+
+The robot never gets tired, and it can't be tricked by a step that sounds good but isn't.
+
+## Test first, then fix
+
+We play a game like a science detective:
+
+1. **Guess** a rule.
+2. **Test** it with the robot.
+3. If the robot finds a problem, we **fix the rule** and test again.
+4. We keep the old wrong guess in a notebook, so we never make that mistake again. We call those **SUPERSEDED**, which means "replaced by a better idea".
+
+## What we checked so far
+
+**Building blocks (Standard Model).** Everything is made of tiny particles, like LEGO bricks. The bricks have "charges" that must balance perfectly, or the universe breaks. The robot checked that they balance. It also found that the balance *only* works with the charges we actually see in nature, once we remember that electrons have a charge.
+
+**The speed limit.** Imagine space is a giant checkerboard. Each turn, a square can only talk to its neighbors. So news can only travel one square per turn. That's a speed limit, and in our universe the speed limit is the speed of light. The robot proved the speed limit comes *out of* the checkerboard rule. We didn't have to add it.
+
+**Magic tunnels (ER = EPR).** Some physicists think two "entangled" particles (twins that always match) are joined by a tiny tunnel through space. Our first guess let messages travel through the tunnel faster than light. The robot said "No! That breaks the speed limit." So we fixed it: the tunnel connects the shape of space, but you can't send messages through it.
+
+**Sharing secrets (entropy).** Each square can share a secret with only **one** other square, like a best friend. Our first guess let a square have two best friends at once. The robot caught that, so we fixed it.
+
+**Old familiar rules.** The robot also checked rules you may learn in school:
+- **Speed of light:** nothing can go faster, even if you add speeds together.
+- **Newton:** if you push something, it pushes back just as hard. Push a ball steadily and it keeps speeding up.
+- **Electricity:** two charges push or pull each other equally. Batteries and wires follow simple adding rules.
+- **Radioactivity:** some atoms slowly change into others. After a set time, called the half-life, exactly half are left.
+
+**Checking someone else's claim.** Another researcher said their theory explains a special number in nature (about 137.036) perfectly. The robot showed that the number fits, but a much simpler fraction fits too. So fitting the number doesn't prove their theory is right. We did borrow one good idea from them: when stuff moves from square to square, none of it is ever lost or made from nothing. The robot proved that too.
+
+## The most important lesson
+
+The robot can tell us our steps are **correct**. It can't tell us our starting rules are **real**. Only experiments in the real world can do that.
+
+So this isn't the final theory of everything. It's a careful, honest way to build one, one checked step at a time.

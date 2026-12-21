@@ -4,7 +4,7 @@ A test-driven, machine-checked physics framework in Lean 4 + Mathlib.
 
 Each physical claim is a Lean theorem. When a claim fails, Lean proves the
 counterexample, the theory is revised, and the failure stays as a regression
-test. See [THEORY.md](THEORY.md) for the current theory and the full test log.
+test. See [THEORY.md](THEORY.md) for the current theory and the full test log, and [FOR_KIDS.md](FOR_KIDS.md) for a plain-language explanation.
 
 Covered so far:
 

@@ -54,7 +54,7 @@ theorem light_cone (S : Substrate) (hL : Local S) :
 Entangled pairs are joined by an Einstein–Rosen bridge.
 
 Theory v1 (naive): a bridge is just another causal link, so a cell may read
-its entangled partner. RED: this signals faster than light. -/
+its entangled partner. SUPERSEDED by v2: this signals faster than light. -/
 
 /-- Two cells, no causal links, entangled with each other. -/
 def naiveER : Substrate where
