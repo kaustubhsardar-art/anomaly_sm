@@ -35,3 +35,4 @@ import EmergentPhysics.Foundations.ClockCausality
 import EmergentPhysics.Derivations.Dimension
 import EmergentPhysics.Derivations.Jacobson
 import EmergentPhysics.Derivations.Sites
+import EmergentPhysics.Derivations.QuantumLink

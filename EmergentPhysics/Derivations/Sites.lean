@@ -27,7 +27,7 @@ theorem site_needs_90_cells (k : ℕ) (h : 2 ^ 90 ≤ 2 ^ k) : 90 ≤ k :=
   (Nat.pow_le_pow_iff_right (by norm_num)).mp h
 
 /-- Test 124b (GREEN): 90 cells in three dimensions span at least 4.48 cell
-    lengths, so the field lattice is coarser than the cell lattice. -/
+    lengths, so the field lattice is coarser than the cell lattice.  Note (v25): a count of cells, not a frame-dependent cutoff; still valid. -/
 theorem site_spacing (a : ℝ) (ha : 0 < a) (h : 90 ≤ a ^ 3) : 4.48 < a := by
   by_contra hc; have hc := not_lt.mp hc
   have : a ^ 3 ≤ 4.48 ^ 3 := by gcongr
@@ -43,7 +43,7 @@ theorem fewer_states_fewer_cells (s₁ s₂ : ℕ) (h : s₁ < s₂) : 2 * 3 * s
     energies (cell length 2√(log 2) ≈ 1.665 Planck lengths). If a > 8.1, i.e.
     more than about 530 qubits per site, it falls below the 0.235 Planck masses
     the last bit needs, the last emission is forbidden, and one-bit black holes
-    are stable relics. -/
+    are stable relics.  SUPERSEDED (v25): this uses a regular-lattice cutoff, which picks a preferred frame and contradicts rule 1's random sprinkling. Relics stay ruled out by N2b alone. -/
 theorem relic_threshold (a : ℝ) (ha : 8.1 < a) : π / (1.66 * a) < 0.235 := by
   have hp := pi_lt_d2
   rw [div_lt_iff₀ (by positivity)]; nlinarith
@@ -51,7 +51,7 @@ theorem relic_threshold (a : ℝ) (ha : 8.1 < a) : π / (1.66 * a) < 0.235 := by
 /-- Test 124e (GREEN): with fermions alone (4.48 < a < 8) the last quantum
     still fits, so N2b stands unless gauge and Higgs fields push a past 8. Whether
     they do needs a finite-dimensional (quantum link) form of the gauge fields,
-    which rule 2 requires; that count is open. -/
+    which rule 2 requires; that count is open.  SUPERSEDED (v25): this uses a regular-lattice cutoff, which picks a preferred frame and contradicts rule 1's random sprinkling. Relics stay ruled out by N2b alone. -/
 theorem last_quantum_fits (a : ℝ) (h1 : 4.48 < a) (h2 : a < 8) : 0.235 < π / (1.67 * a) := by
   have hp := pi_gt_d2
   rw [lt_div_iff₀ (by positivity)]; nlinarith

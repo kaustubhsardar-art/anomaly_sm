@@ -286,7 +286,7 @@ theorem flat_rotation (G M a0 r v : ℝ) (hr : 0 < r) (hG : 0 < G) (hM : 0 < M) 
     momentum, giving a maximum momentum. The GUP of Adler, Chen and Santiago
     needs [x, p] = iħ(1 + βp²) with β > 0, which is what stops Hawking emission
     and leaves a relic. The cells give β < 0, so the relic route is closed:
-    checked, not assumed. Here x = kℓ/2. -/
+    checked, not assumed. Here x = kℓ/2.  SUPERSEDED (v25): this uses a regular-lattice cutoff, which picks a preferred frame and contradicts rule 1's random sprinkling. Relics stay ruled out by N2b alone. -/
 theorem lattice_shrinks_uncertainty (x : ℝ) (h1 : -(π / 2) ≤ x) (h2 : x ≤ π / 2) :
     cos x = Real.sqrt (1 - sin x ^ 2) ∧ cos x ≤ 1 := by
   refine ⟨?_, cos_le_one x⟩

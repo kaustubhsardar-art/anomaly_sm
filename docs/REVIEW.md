@@ -19,7 +19,7 @@ Lean checks that each conclusion follows from its stated hypotheses. It does not
 
 - Field sites are cell clusters (124, 124b), resolving weakness 2.
 - Fewest states justified by information cost (124c).
-- The relic question is now a count (124d, 124e): relics are stable only if a site holds more than about 530 qubits. Fermions give 90. A rough quantum-link count adds about 33 for the gauge fields (one link per direction, about 1, 4 and 6 qubits for U(1), SU(2) and SU(3) rishons) and about 4 for the Higgs, near 127 in total, well short of 530. So N2b stands, with the caveat that the link truncation is a choice.
+- (Superseded in v25: the next item used a regular-lattice momentum cutoff, which has a preferred frame and contradicts rule 1. Relics stay ruled out by N2b.) The relic question is now a count (124d, 124e): relics are stable only if a site holds more than about 530 qubits. Fermions give 90. A rough quantum-link count adds about 33 for the gauge fields (one link per direction, about 1, 4 and 6 qubits for U(1), SU(2) and SU(3) rishons) and about 4 for the Higgs, near 127 in total, well short of 530. So N2b stands, with the caveat that the link truncation is a choice.
 - A theorem classifier separates one-tactic checks from longer proofs.
 
 ## What a referee would ask next
@@ -27,3 +27,9 @@ Lean checks that each conclusion follows from its stated hypotheses. It does not
 - Build one gauge field as a quantum link model on the cell graph and show it has the right continuum limit.
 - Prove that the rules' random graph has Myrheim-Meyer dimension 4, not just that the estimator works in 2D.
 - Search gauge groups outside the current family, or prove the 15-state minimum in general.
+
+## v25
+
+- A gauge field built on the cells: the U(1) quantum link model, with Gauss's law preserved (125), flux kept in one qubit (125b) and charge conserved (125c). First dynamics on the cells, in one dimension and for U(1) only.
+- N2c and 124d, 124e superseded: they used a frame-dependent momentum cutoff, which rule 1 forbids.
+- Nearest new test: random sprinkling has no preferred frame, so the speed of light must not depend on photon energy at any order. Gamma-ray timing (LHAASO, CTA, Fermi) tests this now; current bounds put any linear effect above the Planck energy, consistent so far. Any detection rules the theory out. Causal set theory makes the same prediction.
