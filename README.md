@@ -6,15 +6,15 @@ The theory: the universe is a network of tiny quantum cells that only talk to th
 
 Every physical claim is a Lean theorem. When a claim fails, Lean proves the counterexample, the theory is revised, and the failed version stays as a regression test.
 
-- **136 theorems, 0 `sorry`, 0 warnings.** Only Lean's standard axioms are used.
-- **9 rules** (axioms), each justified by a test showing what breaks without it.
+- **142 theorems, 0 `sorry`, 0 warnings.** Only Lean's standard axioms are used.
+- **3 axioms + 1 hypothesis.** Locality, finite capacity, and consistency with minimality; the other rules are derived from them in Lean.
 - **One concrete universe** satisfies the core rules at once, so they are consistent.
 
 ## Read next
 
 | File | What it is |
 |---|---|
-| [THEORY.md](THEORY.md) | The nine rules, a coverage map of all physics areas (derived, mechanism or open), the full test log and the skeptic review |
+| [THEORY.md](THEORY.md) | The three axioms, the nine rules derived from them, a coverage map of all physics areas (derived, mechanism or open), the full test log and the skeptic review |
 | [FOR_KIDS.md](FOR_KIDS.md) | The same ideas explained for a curious child |
 
 ## What is covered
@@ -45,7 +45,7 @@ lake build
 | `Entropy` | Bridge-count entropy and monogamy |
 | `Flux` | Charge transport on the lattice |
 | `Classical`, `More`, `Topics`, `Nobel`, `Strong` | Laws the theory must reproduce |
-| `Fixes`, `Explain` | Theory fixes and rules 7–9 |
+| `Axioms`, `Fixes`, `Explain` | Theory fixes and rules 7–9 |
 | `Model`, `Zenodo` | A concrete consistent universe; tests of an external preprint's claims |
 
 ## Limits

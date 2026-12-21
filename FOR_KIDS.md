@@ -30,6 +30,8 @@ Imagine the universe is made of tiny boxes, far too small to see. Each box holds
 7. **There are 3 "colors" of quark and 3 families of particles.** The number of colors has to be odd, or the math breaks, and it has to be at least 2, or quarks would fly apart. Three is the smallest number that works. For families, you need at least 3 so that matter can beat antimatter in the early universe. Otherwise everything would have cancelled out, and we wouldn't be here!
 8. **Up close, everything is boxes. From far away, it looks smooth**, like a picture made of pixels.
 
+**Only three of these are true starting rules.** Boxes only whisper to their neighbors (step 1). Each box holds only one secret (step 3). And nature uses the simplest set of particles that doesn't break the math (steps 5 and 7). The robot proved the other steps follow from those three: the no-message threads, the marble rules and the box-pixel picture all come out by themselves. Only the "secrets spreading out" idea behind gravity is still a guess.
+
 We also built a little pretend universe and checked that the rules all work there together, so they never fight each other. Then we checked the box and marble rules on rings of boxes of every size, not just one small example.
 
 ## Space and time
