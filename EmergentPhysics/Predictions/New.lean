@@ -243,7 +243,7 @@ theorem last_bit_boltzmann (G ħ c M : ℝ) (hG : 0 < G) (hħ : 0 < ħ) (hc : 0 
     exp_log (by positivity)]
   norm_num
 
-/-! ## Dark matter as an entropy effect (candidate)
+/-! ## Dark matter as an entropy effect (candidate, SUPERSEDED by D3)
 
 Rules + physics, a candidate, not a derivation. Verlinde (2016,
 arXiv:1611.02269) argues that in a de Sitter universe the entropy of the
@@ -292,5 +292,28 @@ theorem lattice_shrinks_uncertainty (x : ℝ) (h1 : -(π / 2) ≤ x) (h2 : x ≤
   refine ⟨?_, cos_le_one x⟩
   have hc : 0 ≤ cos x := cos_nonneg_of_mem_Icc ⟨h1, h2⟩
   rw [← cos_sq', Real.sqrt_sq hc]
+
+/-! ## Dark matter, revised: primordial black holes
+
+D1 and D2 are SUPERSEDED as the dark matter account. They are correct algebra,
+but entropic MOND-like gravity fails on galaxy clusters and the CMB peaks, and
+no change to gravity alone can fix the CMB: the third peak needs pressureless
+non-baryonic matter at recombination, and models that fit it (AeST, Skordis and
+Zlosnik 2021) add new fields, which breaks minimality. Gravity goes back to the
+standard limit of the entropic step.
+
+Dark matter is now taken to be primordial black holes in the asteroid-mass
+window, 10¹⁷ to 10²² g, still open in observations. They add no fields or
+particles and act as cold dark matter for the CMB and clusters. What is not
+predicted: their abundance, an initial condition. -/
+
+/-- Test D3 (GREEN): a 10¹⁷ g (10¹⁴ kg) black hole lives longer than 10²⁵ s,
+    using the photon-only lifetime 5120πG²M³/(ħc⁴), against a cosmic age of
+    4.4 × 10¹⁷ s. So the light end of the window survives to today. -/
+theorem pbh_survives :
+    (10:ℝ) ^ 25 < 5120 * π * (6.674e-11) ^ 2 * (1e14) ^ 3 / (1.0546e-34 * 299792458 ^ 4) := by
+  have hp := pi_gt_d2
+  rw [lt_div_iff₀ (by positivity)]
+  nlinarith
 
 end EmergentPhysics.New
