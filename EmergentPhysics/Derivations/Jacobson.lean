@@ -100,4 +100,23 @@ theorem raychaudhuri_integrated (θ A : ℝ → ℝ) (R : ℝ)
   have hc := is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt) (fun t => (hd t).deriv) s 0
   simp only [hA0] at hc; norm_num at hc; linarith
 
+/-- Test 123d (GREEN): the Unruh spectrum is exactly Planck. For an observer
+    with acceleration a, the Bogoliubov weights α = |α|², β = |β|² of a mode of
+    frequency Ω obey α − β = 1 (normalization) and β = e^(−x) α with
+    x = 2πΩc/a (analytic continuation across the horizon, cited). Then
+    β = 1/(eˣ − 1): a thermal occupation at T = ħa/(2πck). -/
+theorem unruh_planck (α β x : ℝ) (hx : 0 < x) (hnorm : α - β = 1) (hratio : β = exp (-x) * α) :
+    β = 1 / (exp x - 1) := by
+  have he : exp (-x) * exp x = 1 := by rw [← exp_add]; simp
+  have hgt : 1 < exp x := one_lt_exp_iff.mpr hx
+  have hne : exp x - 1 ≠ 0 := by linarith
+  have hα : α * (exp x - 1) = exp x := by
+    have : α - exp (-x) * α = 1 := by rw [← hratio]; exact hnorm
+    have h2 : (α - exp (-x) * α) * exp x = exp x := by rw [this, one_mul]
+    nlinarith [he]
+  rw [hratio, eq_div_iff hne]
+  calc exp (-x) * α * (exp x - 1) = exp (-x) * (α * (exp x - 1)) := by ring
+    _ = exp (-x) * exp x := by rw [hα]
+    _ = 1 := he
+
 end EmergentPhysics.Jacobson

@@ -50,3 +50,9 @@ Lean checks that each conclusion follows from its stated hypotheses. It does not
 - The Raychaudhuri step of Jacobson's argument is integrated (123c); only the linearized Raychaudhuri equation and the Unruh temperature stay cited.
 - Primordial black hole abundance: the cells' own fluctuations make none (D4). D3 now needs an outside input. This weakens the dark matter account; it does not rescue it.
 - Still open: a proof over every gauge group (the 15-state minimum in general), and masses and couplings beyond the few derived. Neither has a route in sight here.
+
+## v29
+
+- The Unruh temperature is now proved from the Bogoliubov relations (123d): the occupation is exactly 1/(eˣ − 1). Only the ratio β/α = e^(−2πΩc/a), from analytic continuation, stays cited.
+- Electroweak masses: the photon stays massless, m_Z² = (g² + g'²)v²/4 and m_W²/m_Z² = cos²θ_W (129 to 129c). The couplings themselves are inputs.
+- Still cited after v29: the linearized Raychaudhuri equation, the Bogoliubov ratio, Page's greybody numbers, Cartan's classification, Weinberg's operator, Sorkin's coefficient.
