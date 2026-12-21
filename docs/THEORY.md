@@ -85,7 +85,7 @@ See [PREDICTIONS.md](PREDICTIONS.md). The new ones (N1 to N4) are Rules + physic
 | Particle masses | Open | m = y·v/√2 with v = 246 GeV; the top quark's y is about 1. The other y are not predicted | 102 |
 | Fine-structure constant | Open | Fixed by the two electroweak couplings, whose values are not predicted | 12a, 12b, 103 |
 | Dark matter | Open | Not explained. If a right-handed neutrino were added it would have Y = 0, but minimality adds none. Sterile keV dark matter is in any case strongly constrained by X-ray and Lyman-alpha data | 65, 104 (conditional) |
-| Dark energy | Rules + physics | Cell-number fluctuations give Λ ~ 1/√V, within a factor of 1000 of the measured value | 105, P2 |
+| Dark energy | Rules + physics | Cell-number fluctuations give Λ ~ 1/√V, within a factor of 3 (P2b, using the Hubble volume) of the measured value | 105, P2, P2b |
 | Einstein's field equations | Open | Newton's law and the Friedmann equation are derived; the full tensor equations are not formalized | 71, 106 |
 
 ### The four forces
@@ -218,5 +218,5 @@ Unsolved in the field, or needing a formalization effort far larger than this pr
 | 3+1D space from a random graph | C2 assumes a flat background, 1+1D only |
 | Different clocks agreeing | Causality relative to one clock proved (120) |
 | Dark matter | Not predicted |
-| Size of Λ | Within a factor of 1000 |
+| Size of Λ | Within a factor of 3 (P2b) |
 | Comb with all species and greybody | Rate over spacing about 0.33 with Page's greybody data (N1d, coefficient cited) |

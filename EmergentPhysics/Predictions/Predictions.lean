@@ -90,7 +90,7 @@ A random sprinkling of N cells has count fluctuations of size √N. The vacuum
 energy this leaves is Λ ~ 1/√V in Planck units, where V is the spacetime
 volume of the observable universe, about 10²⁴⁰ (Sorkin, 1987). -/
 
-/-- Test P2 (prediction): Λ ~ 1/√V with V = 10²⁴⁰ gives 10⁻¹²⁰, within a factor
+/-- Test P2 (prediction, SUPERSEDED by P2b: V = 10²⁴⁰ was too rough): Λ ~ 1/√V with V = 10²⁴⁰ gives 10⁻¹²⁰, within a factor
     of 1000 of the measured Λ ≈ 2.9 × 10⁻¹²² (Planck units). Naive quantum field
     theory is off by about 10¹²⁰. -/
 theorem lambda_from_fluctuations :
@@ -99,6 +99,22 @@ theorem lambda_from_fluctuations :
   norm_num
 
 /-! ## Old P2: constant dark energy -/
+
+/-- Test P2b (prediction, GREEN): the sharper version of P2. Take V = t⁴ with t the
+    Hubble time, 1/H₀ ≈ 8.4 × 10⁶⁰ Planck times (H₀ ≈ 68 km/s/Mpc). Then
+    Λ ~ 1/√V = 1/t² lies between a third of the measured 2.9 × 10⁻¹²² and the
+    measured value itself: within a factor of 3. The order-one coefficient in
+    Λ ~ 1/√V is not fixed by the argument (Sorkin), so this is an
+    order-of-magnitude match, now a tight one. -/
+theorem lambda_from_hubble_volume (t : ℚ) (h1 : 84 * 10 ^ 59 ≤ t) (h2 : t ≤ 85 * 10 ^ 59) :
+    29 / 10 ^ 123 < 3 * (1 / t ^ 2) ∧ 1 / t ^ 2 < 29 / 10 ^ 123 := by
+  have ht : 0 < t := by linarith
+  have hsq1 : (84 * 10 ^ 59 : ℚ) ^ 2 ≤ t ^ 2 := by nlinarith
+  have hsq2 : t ^ 2 ≤ (85 * 10 ^ 59 : ℚ) ^ 2 := by nlinarith
+  have hp : 0 < t ^ 2 := by positivity
+  constructor
+  · rw [mul_one_div, div_lt_div_iff₀ (by norm_num) hp]; nlinarith
+  · rw [div_lt_div_iff₀ hp (by norm_num)]; nlinarith
 
 /-- If vacuum energy were exactly constant, then: constant vacuum energy (ρ̇ = 0) in an expanding
     universe (H ≠ 0) forces pressure p = −ρ: equation of state w = −1 exactly.

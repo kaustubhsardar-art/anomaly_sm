@@ -3,13 +3,13 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-250-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-251-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
 This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of everything can be run through. `EmergentPhysics` is one candidate, an experiment: start from three short rules about a universe made of qubits, plus one stated assumption about each cell's algebra, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
 
-It has 250 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
+It has 251 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
 
 ## Starting assumptions
 
@@ -77,7 +77,7 @@ These use the rules plus physics: Bekenstein-Mukhanov area quantization, full ho
 Others predicted these first, so they are tests the theory must pass rather than discoveries.
 
 - Light travels at the same speed at every energy (frame independence proved only in 1+1D, for Poisson count statistics).
-- Dark energy is about 10⁻¹²⁰ in Planck units, within a factor of 1000 of the measured value, and drifts slowly.
+- Dark energy is about 10⁻¹²² in Planck units, within a factor of 3 (P2b, using the Hubble volume) of the measured value, and drifts slowly.
 - Neutrinos are their own antiparticles (Majorana): minimality adds no right-handed neutrino, so masses come from the Weinberg operator, and neutrinoless double-beta decay happens.
 - Protons do not decay through new forces.
 - There are no charged Higgs bosons and no fourth generation of matter (the second is confirmed).

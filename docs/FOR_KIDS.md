@@ -83,7 +83,7 @@ Was there a first moment? A moment is one reading of the universe's clock, and t
 ## Guesses that could prove us wrong
 
 - Light travels at the same speed whatever its energy. Our first guess said very energetic light is slightly slower. Telescopes showed it isn't, and Lean showed boxes in neat rows would break Einstein's rules. That is why the boxes are scattered like sand.
-- Dark energy, which makes the universe grow faster, comes from the boxes being scattered at random. We got its size right to within a factor of 1000, and we predict it changes very slowly.
+- Dark energy, which makes the universe grow faster, comes from the boxes being scattered at random. We got its size right to within a factor of 3, and we predict it changes very slowly.
 - Neutrinos are their own mirror twins.
 - Protons never fall apart.
 - When two black holes crash, they ring like a bell, but with evenly spaced notes, like the teeth of a comb, about 15 per second apart for the ones our detectors hear. If the notes are too blurry, we would not see the comb even if it is there.
