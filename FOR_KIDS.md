@@ -6,6 +6,20 @@ Scientists have rules for how things work. One set of rules covers tiny things l
 
 Nobody has found it yet. This project is a way to *build* rulebooks carefully and check them.
 
+## Our idea, as a story
+
+Imagine the universe is made of tiny boxes, too small to ever see. Each box can hold one little secret.
+
+1. **Boxes only whisper to their neighbors.** That's why nothing can go faster than light: news has to hop box by box.
+2. **Some boxes are secret twins.** Twin boxes are joined by an invisible thread (a tiny wormhole). The thread makes the twins match, but you can't use it to send a message.
+3. **Each box can have only one twin.** One best friend per box.
+4. **Boxes pass marbles (electric charge) to neighbors.** No marble is ever lost or made from nothing, and you can't give a marble you don't have.
+5. **The tiny particles have charges that balance perfectly**, like a see-saw. The robot found the only way they can balance, once we know the electron has a charge, is exactly the way real particles are.
+
+From these few rules, the robot showed that the speed limit, the marble-counting rules and the balanced charges all follow. Then we built a tiny pretend universe with 4 boxes and checked that every rule works there together, so the rules never fight each other.
+
+What we can't explain yet: why things fall (gravity), and why particles weigh what they do. That's the next adventure.
+
 ## The robot checker
 
 We use a computer program called **Lean**. Think of Lean as a very strict robot teacher.

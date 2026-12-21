@@ -5,6 +5,49 @@ Each test is a Lean theorem. SUPERSEDED = an earlier theory version that Lean di
 Status: every test passes; nothing is failing. `Model.v4_consistent` builds a universe where all v4 axioms hold at once, so the theory is consistent.
 GREEN = proved and part of the current theory.
 
+## The theory explained
+
+**In one sentence:** the universe is a huge network of tiny quantum cells that only talk to their neighbors; space, the speed of light, and conservation laws come out of that, and entanglement is the glue that gives space its shape.
+
+### What exists
+
+There is no smooth space at the bottom. There are only **cells**, like pixels, each holding a small amount of quantum information (a qubit). Cells are joined by two kinds of connection:
+
+- **Links** connect neighbors. Information and charge travel only along links.
+- **Bridges** (Einstein–Rosen bridges) connect entangled cells. They are the ER = EPR idea: entanglement and tiny wormholes are the same thing.
+
+### The six rules (axioms) and why each is there
+
+| Rule | Plain meaning | Why we need it | What Lean derives from it |
+|---|---|---|---|
+| 1. Locality | Each tick, a cell reads only itself and its linked neighbors | Without it, anything could affect anything instantly | A maximum speed (light cone), tests 3 and 23 |
+| 2. ER = EPR | Bridges belong to geometry, not to cause and effect | Lean showed bridges used as links allow faster-than-light messages (test 4a) | No signaling (4b); bridges only make space "shorter" (4c) |
+| 3. Matter | One generation of quarks and leptons; gauge anomalies cancel | Anomalies make a quantum theory inconsistent | The charge pattern of real particles (1, 2b, 11) |
+| 4. Observation | The electron has electric charge | Rule 3 alone allows a fake solution where only quarks are charged (test 2a) | Unique hypercharge ratios, so u = +2/3, d = −1/3, e = −1 |
+| 5. Monogamy | A qubit cell can be bridged to at most one partner | Lean showed otherwise one qubit stores two bits (test 7a) | Entropy behaves like real entanglement entropy (5, 6, 7b) |
+| 6. Flux | Charge moves along links, what leaves one cell arrives at the next, and no cell gives more than it has | Otherwise charge appears from nothing (13b) or goes negative (24a) | Conservation, Gauss and Kirchhoff laws, time reversal (13a, 14–24b) |
+
+### How the familiar laws fit in
+
+The rules above describe the deep level. The usual laws of physics are tested as the large-scale behavior that any working theory must reproduce:
+
+- **Relativity** (tests 8, 25): a top speed exists by rule 1; the boost and E² − p² = m² are checked as the continuum description.
+- **Newton, waves, oscillators, orbits** (9, 26, 27, 31–33, 36): the everyday limit.
+- **Electricity** (10, 28): rule 6 is Kirchhoff's current law on the network.
+- **Quantum and Nobel results** (38–53): photons, atoms, antimatter, Feynman's sum over paths, the Higgs, and Bell's test. Bell (52–53) is where nature picks quantum mechanics over local hidden variables, which fits rule 2: bridges correlate but never signal.
+
+### Why we believe the rules don't contradict each other
+
+`Model.v4_consistent` builds one complete toy universe (4 cells in a ring, 2 bridges, 1 unit of moving charge, 1 particle generation) and proves that every rule holds in it at once. If the rules contradicted each other, no such universe could exist.
+
+### What the theory does not explain yet
+
+- **Gravity's dynamics.** Bridges shape distance, but we have not derived Einstein's equations.
+- **Numbers of nature.** It predicts charge ratios, but not masses or the fine-structure constant.
+- **The continuum limit.** The familiar laws are checked separately, not yet derived from the cells.
+
+Lean guarantees the reasoning is correct. Only experiments can decide whether the rules describe our universe.
+
 ## Current theory (v4)
 
 1. Substrate: cells on a graph; each tick a cell reads only itself and causal neighbors (`Local`).
@@ -56,10 +99,10 @@ GREEN = proved and part of the current theory.
 | 29–30 | Optics: crossed polarizers block light; Malus intensity ≤ input | GREEN | `Topics.malus_crossed`, `malus_bound` |
 | 31 | Orbits: Kepler's third law for a circular orbit | GREEN | `Topics.kepler_third` |
 | 32 | Damped oscillator: damping never speeds a body up | GREEN | `Topics.damping_slows` |
-| 33 | Pendulum: small-angle period has no mass term (true by construction) | GREEN | `Topics.pendulum_mass_free` |
+| 33 | Pendulum: θ = A cos(√(g/L) t) solves m L θ'' = −m g θ for every mass, and repeats after 2π√(L/g); mass drops out of the derivation | GREEN | `Topics.pendulum_solves`, `pendulum_period` |
 | 34 | Tight-binding chain: band energy lies in [−2t, 2t] | GREEN | `Topics.band_width` |
 | 35 | FLRW cosmology: Hubble's law looks the same from every galaxy | GREEN | `Topics.hubble_homogeneous` |
-| 36 | Wave equation: a linear profile f(x − t) moves at speed 1 | GREEN | `Topics.wave_travels` |
+| 36 | Wave equation (d'Alembert): for any twice-differentiable f, u = f(x − t) satisfies u_tt = u_xx | GREEN | `Topics.wave_dalembert` |
 | 37 | Probability: splitting a probability conserves it | GREEN | `Topics.probability_split` |
 | 38 | Nobel 1918, Planck: E = hν | GREEN | `Nobel.planck` |
 | 39 | Nobel 1921, Einstein: no photoelectrons below threshold | GREEN | `Nobel.photoelectric_threshold` |
