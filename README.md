@@ -3,13 +3,13 @@
 [![Lean Action CI](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kaustubhsardar-art/lean4-physics-theory-of-everything/actions/workflows/lean_action_ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-4-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-yes-purple)
-![Theorems](https://img.shields.io/badge/theorems-300-brightgreen)
+![Theorems](https://img.shields.io/badge/theorems-302-brightgreen)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
 
 This repo has two parts. `ToEBenchmark` is a test suite any proposed theory of everything can be run through. `EmergentPhysics` is one candidate, an experiment: start from three short rules about a universe made of qubits, plus one stated assumption about each cell's algebra, and see how much known physics can be derived from them, with every step checked by the [Lean 4](https://lean-lang.org) proof assistant. When a version of the theory failed a test, it was changed, and the failing version was kept as a regression test.
 
-It has 300 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
+It has 302 theorems (count with `scripts/count_theorems.sh`), no `sorry`, and only Lean's standard axioms.
 
 ## What this is, and is not
 
@@ -32,7 +32,7 @@ The question behind each rule is the same: what is the least you have to assume 
 
 **Rule 3. Consistency, then economy.** The theory must not contradict itself, and among consistent options it takes the smallest.
 - Why: a gauge anomaly breaks the symmetry that removes unphysical states, so the theory gives negative probabilities. Choosing the smallest content is what makes the theory predict rather than fit.
-- Form: no gauge anomalies, chiral matter, one Higgs field, a neutral vacuum; among such theories, the fewest states, then the smallest gauge group.
+- Form: no gauge anomalies, chiral matter, one Higgs field, a neutral vacuum; among such theories, the smallest representation for each field, then the fewest states, then the smallest gauge group.
 - Gives: the gauge group (by fewest states), particle charges, 3 colors, 3 generations, Majorana neutrinos.
 
 **Premise used beyond the rules:** the second law. An equilibrium horizon has maximum entropy, so every horizon cell holds a full bit (test 116).

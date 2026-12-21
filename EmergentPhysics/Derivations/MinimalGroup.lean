@@ -224,5 +224,33 @@ theorem two_doublets_vectorlike (y₁ y₂ : ℤ) (h : y₁ + y₂ = 0) : y₂ =
 theorem colorless_states (nd : ℕ) (heven : nd % 2 = 0) (hpos : 0 < nd) (hne2 : nd ≠ 2) :
     15 < 2 * nd + 2 * nd := by omega
 
+/-! ## A counterexample to "fewest states" alone (v36)
+
+Allowing SU(2) triplets, scripts/triplet_search.py finds a colourless theory
+with 9 states: singlets with 2Y = −6, −4, doublets with 2Y = 3, 5, and a triplet
+with 2Y = −2. It is anomaly free, passes Witten's test, is chiral, and a Higgs
+with 2Y = 1 gives every charged state a mass (one neutral state stays massless,
+like a neutrino). So "fewest states" alone would pick it over the Standard
+Model's 15. The principle is repaired by asking first that every field take
+the smallest representation (a singlet or a fundamental), then the fewest
+states. That rules out the triplet, and 121b then applies. This first step is a
+new, stated assumption. -/
+
+/-- The 9-state theory: SU(2) dimension, 2Y, and SU(2) index scaled so that
+    T(2) = 1 and T(3) = 4. -/
+def nine : List (ℤ × ℤ × ℤ) := [(1, -6, 0), (1, -4, 0), (2, 3, 1), (2, 5, 1), (3, -2, 4)]
+
+/-- Test 121c (GREEN): the 9-state theory has 9 states, and its gravitational,
+    cubic and SU(2)² U(1) anomalies vanish, with an even number of doublets. -/
+theorem nine_state_anomaly_free :
+    (nine.map (fun f => f.1)).sum = 9 ∧
+    (nine.map (fun f => f.1 * f.2.1)).sum = 0 ∧
+    (nine.map (fun f => f.1 * f.2.1 ^ 3)).sum = 0 ∧
+    (nine.map (fun f => f.2.2 * f.2.1)).sum = 0 ∧
+    (nine.filter (fun f => f.1 = 2)).length % 2 = 0 := by decide
+
+/-- Test 121d (GREEN): 9 < 15, so fewest states alone fails. -/
+theorem nine_beats_fifteen : (9 : ℕ) < 15 := by norm_num
+
 end EmergentPhysics.MinimalGroup
 

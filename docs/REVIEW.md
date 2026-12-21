@@ -82,3 +82,7 @@ What remains cited or open, and why it stays that way here:
 | Masses and couplings | No mechanism in the rules fixes them; open in every approach |
 | How primordial black holes formed (D4) | The rules give no early-universe spectrum |
 | Continuum limit of the cell gauge fields | Needs renormalization theory; open in lattice gauge theory too |
+
+## v36
+
+- A real failure found: with SU(2) triplets allowed, a colourless theory with 9 states (two singlets, two doublets, one triplet) is anomaly free, chiral and massive through one Higgs (121c, 121d). Fewest states alone would choose it over the Standard Model. The principle now asks first for the smallest representation per field. That is an added assumption, and it should be judged as one.
