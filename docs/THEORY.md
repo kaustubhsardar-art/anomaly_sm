@@ -142,7 +142,7 @@ The gap sizes are measured properties of the molecules, not predictions.
 | `Flux` | 14 no self flux; 15 Gauss; 16 Kirchhoff current; 17, 18 conservation; 20 superposition; 21 time reversal; 22 sealed region; 23 isolated cell; 24a SUPERSEDED; 24b non-negative counts |
 | `Textbook` | 0 1 + 1 = 2; 25 E² − p² = m²; 26 oscillator energy; 27 elastic collision; 28 Kirchhoff voltage |
 | `PhysLeanTopics` | 29, 30 Malus; 31 Kepler; 32 damping; 33 pendulum; 34 band width; 36 d'Alembert |
-| `Mirror` | M1 to M5b: Greene-Plesser mirror of the quintic, counting core (126 monomials, h²¹ = 101, c₁ = 0, χ = −200, mirror h²¹ = 1, χ flips) |
+| `Mirror` | M1 to M7e: Greene-Plesser mirror of the quintic (126 monomials, h²¹ = 101, c₁ = 0, χ = −200, mirror h²¹ = 1, invariance criterion, Batyrev lattice counts giving (1, 101) and (101, 1)); only Batyrev's formula is cited |
 | `NobelPrizes` | 40 Bohr; 41 Compton; 44, 45 Feynman paths; 48 asymptotic freedom; 49 Higgs vacuum; 50 neutrino oscillation; 51 Hawking area bound; 52, 53 CHSH |
 | `ReviewFixes` | 54 speed reached; 55 steady-state Kirchhoff; 56 charges from unit; 56b weak-decay charges; 57 neutral atoms; 58 area law; 59 strong subadditivity; 60 boost composition; 61 unitarity; 62 Pauli; 63 Bell no-signaling; 64 CHSH 2√2 reached; 65 a right-handed neutrino, if added, has Y = 0 (conditional); 66 model entanglement |
 | `StrongDerivations` | only invariant speed; N-body momentum; resistor bounds; allowed decays; μ → eγ forbidden; QED charge conservation; steady iff; Hubble's law forced; Markov probability; Planck below classical; Millikan; Bohr from de Broglie; Dirac mass gap; W mass from Higgs; 67 gravity weak; 68 Earth as a black hole; 69 time dilation; 70 Hubble age |
