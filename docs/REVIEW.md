@@ -1,88 +1,98 @@
-# Honest review (v24)
+# Honest review (v36)
 
-A self-review of where the project stands. Written to be read by a skeptic.
+A self-review of where the project stands, written to be read by a skeptic. The current state comes first; the history of each version is at the end.
 
 ## What Lean does and does not check
 
-Lean checks that each conclusion follows from its stated hypotheses. It does not check that the hypotheses are true physics. Of 264 theorems in EmergentPhysics, 59 are one-tactic checks (arithmetic, `decide`, `norm_num`); the rest have longer proofs, though some of those are still algebra once the physics is put in as a hypothesis. Run `scripts/classify_theorems.py` for the current split.
+Lean checks that each conclusion follows from its stated hypotheses. It does not check that the hypotheses are true physics. `scripts/classify_theorems.py` finds 299 theorem and lemma declarations in EmergentPhysics, of which 68 are one-tactic checks (arithmetic, `decide`, `norm_num` and similar) and 231 have longer proofs. Some longer proofs are still algebra once the physics is put in as a hypothesis. The README count (302, from `scripts/count_theorems.sh`) uses a slightly different pattern; CI keeps that one in sync.
 
-## Main weaknesses
+## Main weaknesses now
 
-1. **The rules are three ideas joined, not one mechanism.** Rule 1 is close to causal set theory, rule 2 to holographic and entanglement bounds, rule 3 to anomaly-free model building. Nothing yet builds the Standard Model as dynamics on the cell graph. The theory says which gauge theory is consistent and cheapest; it does not show the cells produce it.
-2. **One qubit per cell clashed with fields at a point.** Three generations need 90 fermionic modes per point. v24 fixes this by making a field site a cluster of at least 90 cells (test 124), which also makes the field lattice at least 4.48 cell lengths across.
-3. **Fewest states looked chosen after the fact.** It was picked knowing the answer. v24 gives it a reason: under rule 2 every state costs cells, so fewest states is cheapest information (124c). It is still checked only within U(1) × SU(2) × SU(N) and SU(5).
-4. **Several key steps are cited.** Jacobson's derivation of Einstein's equations, the Unruh temperature, Page's greybody data, Cartan's classification, Weinberg's operator, Sorkin's √V argument.
-5. **Some results have free order-one factors.** Λ ~ 1/√V is right to a factor of 3, but the coefficient is not fixed. Primordial black hole abundance is not predicted.
-6. **Predictions mostly concern scales no experiment reaches soon.** The comb (N1) needs ringdown precision far beyond current detectors; the lightest black hole (N2) is Planck scale. Neutrinoless double-beta decay is the nearest test, and it is shared with many theories.
+1. **The gauge group needs an added assumption.** Fewest states alone fails: a colourless theory with 9 states (two singlets, two doublets, one SU(2) triplet) is anomaly free, chiral and massive through one Higgs (121c, 121d), so fewest states picks it over the Standard Model's 15. The repair, asking first for the smallest representation per field, is an assumption and should be judged as one. Two candidate principles that might replace it were tested and fail: asymptotic freedom (both theories pass) and information cost (the 9-state theory is cheaper). Requiring an unbroken non-abelian force would exclude it, but that is also a new assumption.
+2. **The search is not over every gauge group.** The 15-state minimum is checked within U(1) × SU(2) × SU(N), SU(5) and the colourless searches in `scripts/`. A general proof needs Cartan's classification and all representations.
+3. **The rules are three ideas joined, not one mechanism.** Gauge fields now live on the cell graph (125 to 128), but nothing shows the cells produce the Standard Model's dynamics in the continuum. The continuum limit is open, as it is in lattice gauge theory.
+4. **Some results keep free order-one factors.** Λ ~ 1/√V is right to within a factor of 3, and the coefficient depends on convention (about 0.36 or 9.1 against about 2.1 measured). No argument fixes it.
+5. **Dark matter is weak.** Verlinde-style emergent gravity failed on clusters and the CMB and was dropped. Primordial black holes survive (D3), but the cells make none (D4), so their origin is an outside input.
+6. **Masses and couplings are inputs.** The electroweak relations (129 to 129c) are derived; the couplings are not. A crude Higgs mass estimate gives about 420 GeV, which is wrong, so it is not claimed.
+7. **Predictions mostly concern scales no experiment reaches soon.** The nearest tests are no energy-dependent light speed (gamma-ray timing, shared with causal set theory) and neutrinoless double-beta decay (Majorana neutrinos, shared with many theories). The comb (N1) needs ringdown or absorption precision far beyond current detectors.
 
-## What changed in v24
+## Still cited, and why
 
-- Field sites are cell clusters (124, 124b), resolving weakness 2.
-- Fewest states justified by information cost (124c).
-- (Superseded in v25: the next item used a regular-lattice momentum cutoff, which has a preferred frame and contradicts rule 1. Relics stay ruled out by N2b.) The relic question is now a count (124d, 124e): relics are stable only if a site holds more than about 530 qubits. Fermions give 90. A rough quantum-link count adds about 33 for the gauge fields (one link per direction, about 1, 4 and 6 qubits for U(1), SU(2) and SU(3) rishons) and about 4 for the Higgs, near 127 in total, well short of 530. So N2b stands, with the caveat that the link truncation is a choice.
-- A theorem classifier separates one-tactic checks from longer proofs.
+| Item | Why it stays cited here |
+|---|---|
+| Cartan's classification | Thousands of lines of Lie theory; a community Mathlib project. The rank 1 and 2 facts used are proved (118 to 119c) |
+| Page's greybody numbers | Quoted for comparison only; the comb result no longer needs them (N1f to N1i) |
+| Sorkin's order-one coefficient for Λ | No known argument fixes it, in this theory or in causal set theory |
+| Origin of primordial black holes | The rules give no early-universe spectrum |
+
+Gravity's chain from the cells to Einstein's equations (Jacobson, Unruh, Raychaudhuri, Bogoliubov) has no cited step left; see the v27 to v32 notes below.
 
 ## What a referee would ask next
 
-- Build one gauge field as a quantum link model on the cell graph and show it has the right continuum limit.
-- Prove that the rules' random graph has Myrheim-Meyer dimension 4, not just that the estimator works in 2D.
-- Search gauge groups outside the current family, or prove the 15-state minimum in general.
+- A principle that excludes the 9-state theory without being chosen to do so.
+- A proof of the minimum over every gauge group, or a counterexample with fewer than 9 states under the current assumptions.
+- The continuum limit of the cell gauge fields, and Myrheim-Meyer dimension 4 for the rules' random graph (only the estimator is proved, 122 to 122c).
 
-## v25
+## History
 
-- A gauge field built on the cells: the U(1) quantum link model, with Gauss's law preserved (125), flux kept in one qubit (125b) and charge conserved (125c). First dynamics on the cells, in one dimension and for U(1) only.
-- N2c and 124d, 124e superseded: they used a frame-dependent momentum cutoff, which rule 1 forbids.
-- Nearest new test: random sprinkling has no preferred frame, so the speed of light must not depend on photon energy at any order. Gamma-ray timing (LHAASO, CTA, Fermi) tests this now; current bounds put any linear effect above the Planck energy, consistent so far. Any detection rules the theory out. Causal set theory makes the same prediction.
+### v24
 
-## v26
+- Field sites are clusters of at least 90 cells (124, 124b), so one qubit per cell no longer clashes with 90 fermionic modes per point.
+- Fewest states justified by information cost (124c). v36 later showed this does not single out the Standard Model.
+- Relic count (124d, 124e), superseded in v25.
+- A theorem classifier separates one-tactic checks from longer proofs.
 
-- The U(1) gauge field now runs on any finite cell graph, so on the random graph of rule 1 itself (126, 126b).
-- Not fixed, and why: SU(2) and SU(3) links need rishon constructions; the continuum limit needs analysis this project does not have; proving Jacobson, Unruh, Page or Cartan in Lean is beyond a single project. These stay listed as open.
+### v25
 
-## v27
+- U(1) quantum link model on the cells: Gauss's law preserved (125), flux in one qubit (125b), charge conserved (125c).
+- N2c, 124d and 124e superseded: they used a frame-dependent momentum cutoff, which rule 1 forbids.
+- New test: no preferred frame, so the speed of light must not depend on photon energy. Current gamma-ray bounds are consistent; any detection rules the theory out.
 
-- Weakness 1: SU(2) and SU(3) gauge invariance on cell links, for hopping (127) and Wilson loops (127b), any unitary group. Still missing: the finite-dimensional (rishon) form of non-abelian links and the continuum limit.
-- Weakness 4: the algebraic core of Jacobson's derivation is proved in 3+1D (123b): a symmetric tensor that vanishes on every null vector is a multiple of the metric. Still cited: the Unruh temperature, the Raychaudhuri step, Page's greybody numbers, Cartan's classification. Each needs analysis (Fourier transforms on accelerated paths, wave scattering, Lie theory) on a scale this project cannot reach yet.
+### v26
 
-## v28
+- The U(1) gauge field runs on any finite cell graph (126, 126b).
 
-- Non-abelian links made finite with rishons (128, 128b): about 4.3 qubits per SU(3) link and 2.6 per SU(2) link, consistent with the site estimate above.
-- The Raychaudhuri step of Jacobson's argument is integrated (123c); only the linearized Raychaudhuri equation and the Unruh temperature stay cited.
-- Primordial black hole abundance: the cells' own fluctuations make none (D4). D3 now needs an outside input. This weakens the dark matter account; it does not rescue it.
-- Still open: a proof over every gauge group (the 15-state minimum in general), and masses and couplings beyond the few derived. Neither has a route in sight here.
+### v27
 
-## v29
+- SU(2) and SU(3) gauge invariance on cell links for hopping (127) and Wilson loops (127b).
+- Jacobson's algebraic core in 3+1D (123b): a symmetric tensor vanishing on every null vector is a multiple of the metric.
 
-- The Unruh temperature is now proved from the Bogoliubov relations (123d): the occupation is exactly 1/(eˣ − 1). Only the ratio β/α = e^(−2πΩc/a), from analytic continuation, stays cited.
-- Electroweak masses: the photon stays massless, m_Z² = (g² + g'²)v²/4 and m_W²/m_Z² = cos²θ_W (129 to 129c). The couplings themselves are inputs.
-- Still cited after v29: the linearized Raychaudhuri equation, the Bogoliubov ratio, Page's greybody numbers, Cartan's classification, Weinberg's operator, Sorkin's coefficient.
+### v28
 
-## v30
+- Non-abelian links made finite with rishons (128, 128b): about 4.3 qubits per SU(3) link and 2.6 per SU(2) link.
+- The Raychaudhuri step integrated (123c).
+- The cells' own fluctuations make no primordial black holes (D4).
 
-- Closed: the Bogoliubov ratio, now proved from the horizon continuation (123e, 123f), so the Unruh temperature needs no cited step beyond the mode form λ^(iw).
-- Closed: Weinberg's operator, now shown the unique dimension-5 term by checking all fermion pairs (130c), for hypercharge and colour; SU(2) and Lorentz structure not checked.
-- Still cited: the linearized Raychaudhuri equation (needs Lorentzian geometry, absent from Mathlib), Page's greybody numbers (numerical scattering), Cartan's classification (a Mathlib-scale project), Sorkin's order-one coefficient (not fixed by any argument known).
+### v29
 
-## v31
+- Unruh occupation 1/(eˣ − 1) from the Bogoliubov relations (123d).
+- Electroweak masses: massless photon, m_Z² = (g² + g'²)v²/4, m_W²/m_Z² = cos²θ_W (129 to 129c).
 
-- Closed: the linearized Raychaudhuri equation, derived from geodesic deviation by matrix algebra (123g, 123h), plus the full form with shear and rotation (123i). Curvature enters only through the deviation equation ξ'' = −Rξ, which is how curvature is measured. Gravity's chain from the cells to Einstein's equations now has no cited step except that definition and the mode form λ^(iw).
+### v30
 
-## v32
+- Bogoliubov ratio from the horizon continuation (123e, 123f).
+- Weinberg's operator is the unique dimension-5 term for hypercharge and colour (130c); SU(2) and Lorentz structure not checked.
 
-- Closed: the Unruh mode form, from the accelerated observer's path (123j, 123k). The Unruh temperature now has no cited step.
+### v31
 
-What remains cited or open, and why it stays that way here:
+- Linearized Raychaudhuri equation from geodesic deviation (123g, 123h), and the full form with shear and rotation (123i).
 
-| Item | Why it cannot be closed in this project |
-|---|---|
-| Page's greybody numbers (N1d) | Closed in v35 for the comb: photons by geometric optics (N1f to N1h) and gravitons bounded the same way (N1i). Page's exact values are still quoted for comparison |
-| Cartan's classification | Thousands of lines of Lie theory; a community Mathlib project |
-| Sorkin's order-one coefficient for Λ | No known argument fixes it, in this theory or in causal set theory |
-| A 15-state minimum over every gauge group | Needs the classification plus all representations; open research |
-| Masses and couplings | No mechanism in the rules fixes them; open in every approach |
-| How primordial black holes formed (D4) | The rules give no early-universe spectrum |
-| Continuum limit of the cell gauge fields | Needs renormalization theory; open in lattice gauge theory too |
+### v32
 
-## v36
+- Unruh mode form from the accelerated observer's path (123j, 123k). The Unruh temperature has no cited step.
 
-- A real failure found: with SU(2) triplets allowed, a colourless theory with 9 states (two singlets, two doublets, one triplet) is anomaly free, chiral and massive through one Higgs (121c, 121d). Fewest states alone would choose it over the Standard Model. The principle now asks first for the smallest representation per field. That is an added assumption, and it should be judged as one.
+### v33
+
+- N1 clarified as absorption lines, not quasinormal tones. This theory's area step, Hod's and Maggiore's shown distinct (N1e).
+
+### v34
+
+- Photon greybody from the photon sphere (N1f to N1h), within a few percent of Page.
+
+### v35
+
+- Comb resolvability shown without Page's numbers (N1i). CI checks for `sorry` and a stale theorem count.
+
+### v36
+
+- Fewest states fails against the 9-state triplet theory (121c, 121d); repaired by the smallest-representation assumption. See weakness 1.
