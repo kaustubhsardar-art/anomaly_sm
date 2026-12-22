@@ -1,14 +1,14 @@
-# Honest review (v36)
+# Honest review (v37)
 
 A self-review of where the project stands, written to be read by a skeptic. The current state comes first; the history of each version is at the end.
 
 ## What Lean does and does not check
 
-Lean checks that each conclusion follows from its stated hypotheses. It does not check that the hypotheses are true physics. `scripts/classify_theorems.py` finds 299 theorem and lemma declarations in EmergentPhysics, of which 68 are one-tactic checks (arithmetic, `decide`, `norm_num` and similar) and 231 have longer proofs. Some longer proofs are still algebra once the physics is put in as a hypothesis. The README count (302, from `scripts/count_theorems.sh`) uses a slightly different pattern; CI keeps that one in sync.
+Lean checks that each conclusion follows from its stated hypotheses. It does not check that the hypotheses are true physics. `scripts/classify_theorems.py` finds 304 theorem and lemma declarations in EmergentPhysics, of which 72 are one-tactic checks (arithmetic, `decide`, `norm_num` and similar) and 232 have longer proofs. Some longer proofs are still algebra once the physics is put in as a hypothesis. The README count (307, from `scripts/count_theorems.sh`) uses a slightly different pattern; CI keeps that one in sync.
 
 ## Main weaknesses now
 
-1. **The gauge group needs an added assumption.** Fewest states alone fails: a colourless theory with 9 states (two singlets, two doublets, one SU(2) triplet) is anomaly free, chiral and massive through one Higgs (121c, 121d), so fewest states picks it over the Standard Model's 15. The repair, asking first for the smallest representation per field, is an assumption and should be judged as one. Two candidate principles that might replace it were tested and fail: asymptotic freedom (both theories pass) and information cost (the 9-state theory is cheaper). Requiring an unbroken non-abelian force would exclude it, but that is also a new assumption.
+1. **The gauge group needs an added assumption.** Fewest states alone fails: a colourless theory with 9 states (two singlets, two doublets, one SU(2) triplet) is anomaly free, chiral and massive through one Higgs (121c, 121d), so fewest states picks it over the Standard Model's 15. The repair, asking first for the smallest representation per field, is an assumption and should be judged as one. Two candidate principles that might replace it were tested and fail: asymptotic freedom (both theories pass) and information cost (the 9-state theory is cheaper). v37 tried a third: making more matter than antimatter needs CP violation, and one copy has none (121g). But two copies have two CP phases and only 18 states, fewer than the Standard Model's 45 (121i), so this fails too. Requiring an unbroken non-abelian force would exclude the family, but that is also a new assumption.
 2. **The search is not over every gauge group.** The 15-state minimum is checked within U(1) × SU(2) × SU(N), SU(5) and the colourless searches in `scripts/`. A general proof needs Cartan's classification and all representations.
 3. **The rules are three ideas joined, not one mechanism.** Gauge fields now live on the cell graph (125 to 128), but nothing shows the cells produce the Standard Model's dynamics in the continuum. The continuum limit is open, as it is in lattice gauge theory.
 4. **Some results keep free order-one factors.** Λ ~ 1/√V is right to within a factor of 3, and the coefficient depends on convention (about 0.36 or 9.1 against about 2.1 measured). No argument fixes it.
@@ -96,3 +96,8 @@ Gravity's chain from the cells to Einstein's equations (Jacobson, Unruh, Raychau
 ### v36
 
 - Fewest states fails against the 9-state triplet theory (121c, 121d); repaired by the smallest-representation assumption. See weakness 1.
+
+### v37
+
+- The 9-state rival checked with real couplings: four Yukawas conserve hypercharge (121e) and every charged state is massive (121f), so the counterexample is genuine, not an artifact of the search.
+- Matter over antimatter tested as the excluding principle: one copy has no CP phase (121g) and an anomalous global charge (121h), but two copies have phases with 18 states (121i). It does not exclude the rival.

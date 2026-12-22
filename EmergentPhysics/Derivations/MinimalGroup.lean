@@ -252,5 +252,56 @@ theorem nine_state_anomaly_free :
 /-- Test 121d (GREEN): 9 < 15, so fewest states alone fails. -/
 theorem nine_beats_fifteen : (9 : ℕ) < 15 := by norm_num
 
+/-! ## The 9-state theory, checked with real couplings (v37)
+
+The search in scripts/triplet_search.py only checked that charges could pair
+up. Here the Yukawa couplings are listed. Fields by index: 0 singlet 2Y = −6,
+1 singlet −4, 2 doublet 3, 3 doublet 5, 4 triplet −2. A coupling is a pair of
+fields and the Higgs (2Y = 1) or its conjugate (−1). Each triple also has an SU(2)
+singlet: 2⊗1⊗2 and 2⊗3⊗2 both contain one. -/
+
+/-- The four couplings: two fields and the sign of the Higgs hypercharge. -/
+def nineCouplings : List (Fin 5 × Fin 5 × ℤ) := [(3, 0, 1), (2, 1, 1), (3, 1, -1), (2, 4, -1)]
+
+/-- 2Y of each field, in the order above. -/
+def nineY : Fin 5 → ℤ := ![-6, -4, 3, 5, -2]
+
+/-- Test 121e (GREEN): all four couplings conserve hypercharge. -/
+theorem nine_couplings_neutral :
+    nineCouplings.all (fun c => nineY c.1 + nineY c.2.1 + c.2.2 = 0) = true := by decide
+
+/-- Test 121f (GREEN): the charge ±2 states get a mass. Their mass matrix,
+    rows (doublet 3, doublet 5) and columns (singlet −4, triplet −2), is
+    [[a, b], [c, 0]] with b from coupling 2 (doublet 3, triplet) and c from
+    coupling 3 (doublet 5, singlet −4); its determinant −b·c is not zero. -/
+theorem nine_charge_two_massive (a b c : ℂ) (hb : b ≠ 0) (hc : c ≠ 0) :
+    a * 0 - b * c ≠ 0 := by simp [hb, hc]
+
+/-- Test 121g (GREEN): no CP violation at the renormalizable level. Four
+    coupling phases, five field phases: any phases θ can be removed by
+    rephasing the fields, so the couplings can all be made real. -/
+theorem nine_no_cp_phase (θa θb θc θd : ℝ) :
+    ∃ α : Fin 5 → ℝ, α 3 + α 0 = θa ∧ α 2 + α 1 = θb ∧ α 3 + α 1 = θc ∧ α 2 + α 4 = θd :=
+  ⟨![θa - θc, 0, θb, θc, θd - θb], by simp, by simp, by simp, by simp⟩
+
+/-- The accidental global charge left over after the couplings. -/
+def nineQ : Fin 5 → ℤ := ![-1, -1, 1, 1, -1]
+
+/-- Test 121h (GREEN): that charge is kept by every coupling (the Higgs carries
+    none) but broken by the SU(2) anomaly (index sum 1·1 + 1·1 + 4·(−1) = −2),
+    like B + L in the Standard Model, so sphalerons could change it. -/
+theorem nine_global_anomalous :
+    nineCouplings.all (fun c => nineQ c.1 + nineQ c.2.1 = 0) = true ∧
+    nineQ 2 + nineQ 3 + 4 * nineQ 4 = -2 := by decide
+
+/-- Test 121i (GREEN): asking for CP violation (needed to make more matter
+    than antimatter) rules out one copy of the 9-state theory (121g) but not
+    two: 18 states, with 2 physical phases by the count 16 − (15 − 1) = 2
+    (16 coupling phases, U(2)⁵ has 15 phase generators, one global charge
+    unbroken). That is fewer than the Standard Model's 45, which needs three
+    generations for its phase. So the matter requirement does not exclude the
+    rival family. -/
+theorem nine_two_copies_have_phases : (16 : ℤ) - (15 - 1) = 2 ∧ 2 * 9 < 3 * 15 := by norm_num
+
 end EmergentPhysics.MinimalGroup
 

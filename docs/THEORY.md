@@ -192,6 +192,7 @@ Lean proves the reasoning is valid. Whether the rules describe our universe is f
 - v14 to v15: rule 1 restated as an interaction graph (no space or time assumed); U(3) to SU(3) derived from anomaly freedom (115, 115b); input H derived from rule 2 and the second law (116); A4 partly reduced to a minimality check against Cartan's classification (117, 117b). Remaining assumption: one gauge factor of each of three kinds.
 - v15 to v16: within the SU(n) family, the minimality of SU(2) and SU(3) is proved from scratch (118 to 118g); only the cross-family comparison still cites Cartan.
 - v16 to v17: orthogonal and symplectic families handled (119 to 119c). Cited: completeness of the classification and the exceptional algebras. Open: why one gauge factor of each of three kinds.
+- v36 to v37: the 9-state rival checked with its real Yukawa couplings, so it is genuine (121e, 121f). It has no CP phase (121g) but an SU(2)-anomalous global charge (121h). Asking for matter over antimatter excludes one copy, not two: 18 states with 2 phases, fewer than the Standard Model's 45 (121i). The smallest-representation assumption stays.
 - v35 to v36: fewest states alone fails, a 9-state colourless theory with an SU(2) triplet passes every test (121c, 121d); repaired by asking for the smallest representation per field first, a stated assumption.
 - v34 to v35: comb resolvability shown without Page's numbers (N1i); CI checks for sorry and a stale theorem count.
 - v33 to v34: photon greybody derived from the photon sphere (N1f to N1h), matching Page within a few percent.
