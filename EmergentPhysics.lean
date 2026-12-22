@@ -19,6 +19,7 @@ import EmergentPhysics.Derivations.Closures2
 import EmergentPhysics.KnownPhysics.Classical
 import EmergentPhysics.KnownPhysics.Textbook
 import EmergentPhysics.KnownPhysics.PhysLeanTopics
+import EmergentPhysics.KnownPhysics.Mirror
 import EmergentPhysics.KnownPhysics.NobelPrizes
 import EmergentPhysics.KnownPhysics.StrongDerivations
 import EmergentPhysics.KnownPhysics.OLED
