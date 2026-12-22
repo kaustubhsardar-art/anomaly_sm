@@ -23,7 +23,7 @@ Imagine the universe is made of boxes far too small to see. They are scattered a
 
 1. **A box is only affected by the boxes next to it.** News has to hop from box to box, which is why nothing travels faster than light.
 2. **Each box holds one bit**, the smallest piece of information there is: a yes or a no.
-3. **Nature uses the simplest set of particles whose math doesn't break.** "Simplest" means the fewest kinds of particle. That choice picks the three non-gravity forces we see. We used to assume them; now the rule picks them, though we have only checked the most likely candidates, not every possible one.
+3. **Nature uses the simplest set of particles whose math doesn't break.** "Simplest" means the fewest kinds of particle. Together with one extra rule (each particle comes in the smallest group it can), that choice picks the three non-gravity forces we see. Without the extra rule, a smaller made-up world with 9 kinds of particle would win. We have checked the most likely candidates, not every possible one.
 
 We also use one fact everyone already trusts: things settle into their most mixed-up state (the second law). And one size: how big a box is. The size of a box sets how strong gravity is.
 
@@ -45,7 +45,7 @@ Time is stranger. Think of a flip-book: every page is already printed, and nothi
 
 ## Gravity
 
-A region of space can only hold so many bits, like a jar that fits only so many marbles. Adding a few ideas from heat and energy that scientists already know, this gives Newton's law of gravity.
+A region of space can only hold so many bits, like a jar that fits only so many marbles. Adding a few ideas from heat and energy that scientists already know, this gives Newton's law of gravity, and then Einstein's full equations for how space bends.
 
 Gravity is very weak. A fridge magnet holds up a paper clip against the pull of the whole Earth. In our picture, that is because ordinary particles are extremely light compared with the heaviest possible tiny thing, the Planck mass.
 
@@ -78,8 +78,8 @@ Was there a first moment? A moment is one reading of the universe's clock, and t
 
 - Why each particle weighs exactly what it does.
 - Why the number 137 has the value it has.
-- What dark matter is. Our rules don't explain it. (The idea that a chargeless neutrino is dark matter is not part of our theory, and telescope data already rule out most versions of it.)
-- Einstein's full equations for gravity. We have the part that describes how the whole universe expands.
+- What dark matter is. Our best guess is lots of small black holes made when the universe was very young, but our rules don't say how they got made. (A chargeless neutrino is not our answer, and telescopes already rule out most versions of that idea.)
+- Why nature picked these particular forces. Our rules allow a smaller set of particles too, so we had to add one more rule (each particle comes in the smallest group it can) to get the real world. We would like to find out why that rule is true.
 
 ## Guesses that could prove us wrong
 
